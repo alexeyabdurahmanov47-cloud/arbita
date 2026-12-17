@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Arbita: маршруты и транспорт</title>
+<meta name="claude:search" content="Сайт Arbita: планировщик маршрутов по Ташкенту на метро, автобусе, машине, велосипеде и пешком. На первом экране красная 3D-машина едет на зрителя при прокрутке, дальше идут реальная карта города, расчёт времени в пути, маршрут без ступеней и ИИ-помощник. Тёмная вечерняя палитра, стекло, параллакс. Похоже на карты с навигатором, route planner, journey planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06191d;--ink:#f3f0df;--mut:#a9bfbc;--teal:#35bfae;--red:#ef4a2a;--lit:#f4f6ec;--dk:#10282c;--disp:Unbounded,"Arial Black",Arial,sans-serif;--ez:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}html{overflow-x:clip;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}button,input,select{font:inherit;color:inherit}a{color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}h1 em,h2 em{font-style:normal}
+h2{font-size:clamp(28px,4vw,50px)}h3{font-size:clamp(20px,2vw,27px)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.glass{background:rgba(9,38,43,.62);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);position:relative}
+.glass::before,.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(260px circle at var(--gx,20%) var(--gy,0%),rgba(255,214,178,.95),rgba(53,191,174,.4) 45%,rgba(243,240,223,.12) 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:25px;border:0;background:var(--red);color:#fff;font-weight:700;text-decoration:none;position:relative;overflow:hidden;--gl:239,74,42}
+.btn,#ai,.ctl button,#cf button,#pop button,.qs button{transform:translateY(var(--ly,0px)) scale(var(--sc,1));transition:transform .45s var(--ez),background .35s,box-shadow .5s var(--ez)}
+.btn .i{transition:transform .45s var(--ez)}.btn.g{background:rgba(9,38,43,.55);box-shadow:inset 0 0 0 1px rgba(243,240,223,.35);color:var(--ink);--gl:53,191,174}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none}
+#h .btn:not(.g)::before{animation:shine 7s 2.500s var(--ez) infinite}@keyframes shine{0%{transform:translateX(-120%) skewX(-18deg)}18%,100%{transform:translateX(310%) skewX(-18deg)}}
+@media(hover:hover){.btn:hover:not(:disabled){--ly:-3px;box-shadow:0 14px 36px -8px rgba(var(--gl),.85),0 0 22px rgba(var(--gl),.4)}.btn.g:hover{background:rgba(9,38,43,.85);box-shadow:inset 0 0 0 1px var(--teal),0 12px 34px -8px rgba(var(--gl),.7)}.btn:hover:not(:disabled)::before{transform:translateX(310%) skewX(-18deg);transition:transform .95s var(--ez)}.btn:hover .i{transform:translateX(4px)}}
+.btn:active:not(:disabled),#ai:active,.ctl button:active,#cf button:active,#pop button:active,.qs button:active{--sc:.96;transition-duration:.12s}
+/* текст: градиент, маска, размытие, вариативный вес */
+.gt,.wi.gt{background:linear-gradient(95deg,#ffe3c4,#ff9a6c 55%,#62e2d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gt.an{background-image:linear-gradient(95deg,#ffe3c4,#ff8f61,#62e2d0,#ffe3c4,#ff8f61);background-size:320% 100%;animation:flow 9s ease-in-out infinite alternate}@keyframes flow{to{background-position:100% 0}}
+.wd{display:inline-block;white-space:nowrap;vertical-align:top}.wi{display:inline-block;padding-bottom:.14em;margin-bottom:-.14em}.wi i{font-style:normal;transition:font-weight .35s ease-out}
+.mk .wd{clip-path:inset(-.12em -1em -.02em)}.mk .wi{transform:translateY(125%)}.mk.go .wi{transform:none;transition:transform 1.1s cubic-bezier(.33,1,.5,1) calc(var(--n)*70ms + var(--d,0ms))}
+.bl{opacity:0;filter:blur(10px);translate:0 14px}.bl.go{opacity:1;filter:blur(0);translate:0 0;transition:opacity .9s ease-out var(--d,0ms),filter .9s ease-out var(--d,0ms),translate 1.1s cubic-bezier(.33,1,.5,1) var(--d,0ms)}
+@keyframes bf{from{opacity:0;filter:blur(10px);translate:0 14px}}
+.pre{opacity:0;translate:0 34px}.rv,.tilt.rv{transition:opacity .7s ease-out var(--d,0ms),translate .9s var(--ez) var(--d,0ms)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gl,#flash{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}#gl{z-index:0}#flash{background:var(--lit);opacity:0;pointer-events:none;z-index:1}
+#prog{position:fixed;z-index:60;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--teal),#ffb07a,var(--red));transform:scaleX(0);transform-origin:0 0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-metro" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M9 21l2-4M15 21l-2-4M9 13.6h.01M15 13.6h.01M12 3v7"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M7.5 14h.01M16.5 14h.01M7 17v2.5M17 17v2.5M9 4v0"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5.2A2.5 2.5 0 0 1 8.300 5h7.400A2.500 2.500 0 0 1 18 6.800L20 12v4zM4 12h16M5.500 16v2.500M18.500 16v2.500M7.500 14h.01M16.500 14h.01"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.800"/><circle cx="18" cy="16" r="3.800"/><path d="M6 16l4-7h5l3 7M10 9l3.500 7H6M8.500 9h3M15 9l-.8-2.500h2.300"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.200" r="1.700"/><path d="M8 21l3-6.500M15.500 21l-2-5-2.500-2 1.200-5.500L8.500 10 7 13M12.200 8.500l2.500 3 3 .8"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v15M4.500 15.500L8 19l3.500-3.500M16 20V5M12.500 8.500L16 5l3.500 3.500"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.500-6 6.500-11a6.500 6.500 0 0 0-13 0c0 5 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.200"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.500V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"/><path d="M8.500 10h.01M12 10h.01M15.500 10h.01"/></symbol>
+</defs></svg>
+<style>
+header{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px max(16px,3vw);pointer-events:none}header>*{pointer-events:auto}
+.logo{font:900 20px/44px var(--disp);text-decoration:none;letter-spacing:-.03em;transition:color .3s,font-weight .45s var(--ez)}.logo:hover{font-weight:400}
+#nav{display:flex;border-radius:24px;padding:4px}#nav a{position:relative;z-index:1;text-decoration:none;line-height:40px;padding:0 18px;font-weight:600;font-size:15px}#nav a[aria-current]{color:#fff}
+#magic{position:absolute;left:0;top:4px;height:40px;border-radius:20px;background:var(--red);opacity:0;transition:transform .42s cubic-bezier(.3,1.35,.5,1),width .35s var(--ez),opacity .25s}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}.lit .logo{color:var(--dk)}
+@media(max-width:820px){#nav{display:none}}@media(min-width:821px){header .btn{visibility:hidden}}
+#top{position:relative;height:460vh;z-index:2;pointer-events:none}#top .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#top a{pointer-events:auto}
+#h{position:absolute;left:max(16px,3vw);right:max(16px,3vw);bottom:clamp(22px,5vh,48px);display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+#h h1{font-size:clamp(25px,3.500vw,48px);max-width:17em}#h h1 span{display:block;overflow:hidden;padding-bottom:.1em}#h h1 b{display:block;font-weight:inherit;animation:up 1s var(--ez) backwards}#h h1 span:nth-child(2) b{animation-delay:.08s}#h p{font-size:clamp(16px,1.300vw,19px);max-width:34em;margin-top:-8px;animation:bf .8s .2s ease-out backwards}#h div{animation:bf .8s .35s ease-out backwards}@keyframes up{from{transform:translateY(110%) rotate(3deg);font-weight:500}}
+#h::before{content:"";position:absolute;z-index:-1;left:-8vw;bottom:-12vh;width:min(1000px,120vw);height:calc(100% + 24vh);background:radial-gradient(closest-side,rgba(4,20,24,.82),rgba(4,20,24,.5) 50%,transparent)}#h div{display:flex;flex-wrap:wrap;gap:12px}
+#hm{position:absolute;left:50%;top:15vh;width:min(92vw,900px);text-align:center;font:700 clamp(24px,3.800vw,50px)/1.1 var(--disp);letter-spacing:-.02em;opacity:0;text-shadow:0 2px 30px rgba(4,22,26,.7)}
+main{overflow-x:clip}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas><div id="flash"></div><div id="prog"></div>
+<header><a class="logo" href="#top">ARBITA</a><nav id="nav" class="glass" aria-label="Разделы"><i id="magic"></i><a href="#route">Маршрут</a><a href="#way">Поездка</a><a href="#city">Город</a><a href="#end">О данных</a></nav><a class="btn" href="#route">Маршрут</a></header>
+<main>
+<section id="top"><div class="st"><div id="h"><h1><span><b>Маршруты по <em class="gt an">Ташкенту</em>:</b></span><span><b>метро, автобус, вело, пешком</b></span></h1><p>Arbita сравнит время в пути и покажет лучший вариант на карте.</p><div><a class="btn" href="#route">Построить маршрут <svg class="i"><use href="#i-go"/></svg></a><a class="btn g" href="#city">Когда выезжать</a></div></div><p id="hm">50 станций метро и все улицы города на одной карте</p></div></section>
+
+<style>
+#route{position:relative;z-index:3;margin-top:-100vh;height:100vh;height:100svh;min-height:690px;background:var(--lit);color:var(--dk);color-scheme:light;transform-origin:50% 50%;overflow:hidden}
+#map{position:absolute;inset:0;overflow:hidden}#map canvas{position:absolute;inset:0;width:100%;height:100%}.mo{touch-action:pan-y;cursor:grab}.mo:active{cursor:grabbing}#map.on .mo{touch-action:none}#map.pick .mo{cursor:crosshair}.mb{transition:filter .4s;filter:saturate(.8) brightness(1.03)}
+#map.night .mb{filter:invert(.92) hue-rotate(172deg) saturate(.75) brightness(.95)}
+#map::after{content:"Нажмите, чтобы двигать карту";position:absolute;right:16px;top:72px;background:rgba(16,40,44,.86);color:#fff;font-size:14px;padding:6px 14px;border-radius:16px;pointer-events:none;transition:opacity .3s}#map.on::after{opacity:0}
+.osm{position:absolute;right:0;bottom:0;font-size:13px;background:rgba(255,255,255,.86);padding:2px 10px;border-radius:8px 0 0}
+.ctl{position:absolute;right:16px;top:50%;translate:0 -50%;display:grid;gap:8px}.ctl button{width:46px;height:46px;border:0;border-radius:14px;background:rgba(255,255,253,.9);color:var(--dk);display:grid;place-items:center;box-shadow:0 4px 16px rgba(16,40,44,.18);}@media(hover:hover){.ctl button:hover{--ly:-2px;box-shadow:0 8px 24px rgba(15,138,122,.45)}}.ctl button[aria-pressed=true]{background:var(--dk);color:#fff}
+#pop{position:absolute;translate:-50% -100%;background:#fff;border-radius:18px;padding:12px;width:220px;box-shadow:0 12px 40px rgba(16,40,44,.3)}#pop p{font-weight:600;font-size:15px;line-height:1.3;margin-bottom:10px}#pop div{display:flex;gap:8px}#pop button{flex:1;min-height:44px;border:0;border-radius:12px;color:#fff;font-weight:700;background:#0b7567}#pop button+button{background:#cf3a1c}
+#planner{position:absolute;left:max(16px,2vw);top:76px;bottom:20px;width:400px;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;background:rgba(250,252,246,.8);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 20px 60px -12px rgba(16,40,44,.35)}
+#planner .sc{overflow:auto;padding:20px;overscroll-behavior:contain;scrollbar-width:thin}#planner h2{font-size:24px;margin-bottom:14px}
+.ff{position:relative;display:grid;gap:8px}.f{position:relative}.f label{position:absolute;left:46px;top:7px;font-size:13px;color:#4b6265;pointer-events:none}.f input{width:100%;height:58px;border:1.500px solid transparent;border-radius:16px;background:#fff;padding:20px 52px 2px 46px;font-size:16px;font-weight:600;text-overflow:ellipsis;transition:border-color .2s}.f input:focus{outline:0;border-color:#0f8a7a}.f input[aria-invalid]{border-color:var(--red)}
+.f>b{position:absolute;left:12px;top:17px;width:24px;height:24px;border-radius:12px;background:#0f8a7a;color:#fff;font-size:14px;line-height:24px;text-align:center}.f+.f>b{background:#d83a34}
+.f>button{position:absolute;right:7px;top:7px;width:44px;height:44px;border:0;background:#e6efe9;border-radius:12px;display:grid;place-items:center;transition:background .2s,transform .4s var(--ez)}.f>button:hover{background:#cfe5dd}#swap.r{transform:rotate(180deg)}
+[data-state=locating] #loc .i{animation:pulse .8s infinite alternate}@keyframes pulse{to{transform:scale(1.3);color:#0f8a7a}}
+.f ul{position:absolute;z-index:5;left:0;right:0;top:62px;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(16,40,44,.28);overflow:auto;max-height:290px;padding:6px}.f li{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 10px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.3}.f li:hover,.f li[aria-selected=true]{background:#e3f1ec}.f li .i{color:#0f8a7a}
+.opts{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.opts select,.sw{height:46px;border:0;border-radius:14px;background:#fff;padding:0 12px;font-weight:600;font-size:15px}.opts select{font-size:16px}.sw{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;white-space:nowrap}.sw input{appearance:none;width:40px;height:24px;border-radius:12px;background:#a9bab6;position:relative;margin:0;flex:none;transition:background .25s;cursor:pointer}.sw input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.sw input:checked{background:#0f8a7a}.sw input:checked::after{transform:translateX(16px)}
+#go{width:100%;justify-content:center;position:relative;overflow:hidden;background:#cf3a1c}#go:disabled{background:var(--dk);opacity:1;cursor:progress}#go::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(53,191,174,.75),transparent);transform:translateX(-100%)}[data-state=scanning] #go::after,[data-state=locating] #go::after{animation:sw 1s linear infinite}@keyframes sw{to{transform:translateX(100%)}}[data-state=ready] #go{background:#0b7567;--gl:15,138,122}
+#status{font-size:14px;line-height:1.4;color:#3c5558;margin:10px 2px 8px;min-height:20px;font-variant-numeric:tabular-nums}[data-state=error] #status{color:#a82408;font-weight:600}
+#res li{animation:in .6s var(--ez) var(--d) backwards}@keyframes in{from{opacity:0;filter:blur(8px);transform:translateY(16px)}}
+.opt{width:100%;display:flex;gap:12px;align-items:center;text-align:start;border:0;background:transparent;border-radius:16px;padding:9px 10px;transition:background .2s}.opt:hover{background:rgba(255,255,255,.7)}.opt[aria-pressed=true]{background:#fff;box-shadow:0 6px 20px -8px rgba(16,40,44,.35)}
+.mi{width:40px;height:40px;border-radius:13px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.opt[aria-pressed=true] .mi{transform:scale(1.08) rotate(-4deg)}.on{flex:1;line-height:1.3}.on strong,.on small{display:block}.on small{font-size:13.500px;color:#4b6265}.on i{display:block;height:4px;border-radius:2px;margin-top:6px}.ot{font-weight:700;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}.ot em{display:block;font:600 13px/1.2 "Golos Text",sans-serif;color:#0b7567;white-space:normal;max-width:84px;margin-inline-start:auto}
+.nolift{font-size:14px;padding:10px;color:#3c5558}
+#steps{border-top:1px solid rgba(16,40,44,.14);margin-top:10px;padding-top:12px}.arr{font-size:15px;margin-bottom:8px}#steps li{display:flex;gap:12px;padding:5px 0;line-height:1.35;font-size:15px}#steps small{display:block;color:#4b6265;font-size:13.500px}.si{color:var(--c)}.note{font-size:13.500px;line-height:1.4;color:#4b6265;margin-top:8px}
+@media(max-width:899px){#route{height:auto;min-height:100svh;overflow:visible}#map{position:relative;height:56svh;min-height:340px}#planner{position:relative;left:0;top:0;bottom:0;width:auto;margin:-26px 0 0;border-radius:26px 26px 0 0;overflow:visible;background:var(--lit);-webkit-backdrop-filter:none;backdrop-filter:none}#planner .sc{overflow:visible;padding-bottom:96px}.osm{bottom:26px}#map::after{left:12px;right:auto;top:auto;bottom:38px}.ctl{right:12px}}
+@media(max-width:400px){.opts select{flex:1}}
+</style>
+<section id="route" aria-label="Планировщик маршрута">
+<div id="map"><canvas class="mb"></canvas><canvas class="mo" role="img" aria-label="Карта Ташкента с линиями метро и маршрутом"></canvas><p class="osm">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+<div class="ctl"><button id="zi" aria-label="Приблизить" title="Приблизить"><svg class="i"><use href="#i-plus"/></svg></button><button id="zo" aria-label="Отдалить" title="Отдалить"><svg class="i"><use href="#i-minus"/></svg></button><button id="loc2" aria-label="Показать, где я" title="Где я"><svg class="i"><use href="#i-loc"/></svg></button><button id="mt" aria-pressed="true" aria-label="Линии метро" title="Линии метро"><svg class="i"><use href="#i-metro"/></svg></button><button id="nt" aria-pressed="false" aria-label="Ночная карта" title="Ночная карта"><svg class="i"><use href="#i-moon"/></svg></button></div>
+<div id="pop" hidden><p></p><div><button data-k="A">Отсюда</button><button data-k="B">Сюда</button></div></div></div>
+<div id="planner" data-state="idle"><div class="sc"><h2>Куда едем?</h2><form id="pf" autocomplete="off"><div class="ff">
+<div class="f"><b>А</b><label for="from">Откуда</label><input id="from" role="combobox" aria-expanded="false" aria-controls="from-l" aria-autocomplete="list"><button type="button" id="loc" aria-label="Определить моё место" title="Моё место"><svg class="i"><use href="#i-loc"/></svg></button><ul id="from-l" role="listbox" hidden></ul></div>
+<div class="f"><b>Б</b><label for="to">Куда</label><input id="to" role="combobox" aria-expanded="false" aria-controls="to-l" aria-autocomplete="list"><button type="button" id="swap" aria-label="Поменять точки местами" title="Поменять местами"><svg class="i"><use href="#i-swap"/></svg></button><ul id="to-l" role="listbox" hidden></ul></div></div>
+<div class="opts"><select id="when" aria-label="Время выезда"></select><label class="sw"><input type="checkbox" id="acc">Без ступеней</label></div>
+<button class="btn" id="go"><span>Построить маршрут</span></button></form><p id="status" role="status">Выберите две точки: в полях или прямо на карте.</p><ul id="res"></ul><div id="steps"></div></div></div>
+</section>
+
+<style>
+#way{position:relative;z-index:3;background:var(--bg)}#way .st{padding:84px 0 40px;display:flex;flex-direction:column;gap:26px}#way h2{padding:0 max(16px,5vw);max-width:20em}
+#track{display:flex;gap:22px;padding:0 max(16px,5vw);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 16px}#way.pin .st{position:sticky;top:0;height:100vh;overflow:hidden;padding-bottom:30px}#way.pin #track{overflow:visible;flex:1;width:max-content}
+.pn{position:relative;flex:none;width:min(84vw,940px);height:min(66svh,560px);border-radius:30px;overflow:hidden;scroll-snap-align:center;isolation:isolate;background:var(--c);color:var(--t,#f3f0df)}#way.pin .pn{height:auto;width:min(74vw,1000px)}
+.pn svg.l{position:absolute;left:-12%;top:0;width:124%;height:100%;z-index:-1}.pn .tx{padding:clamp(20px,3vw,40px);max-width:520px}.pn p{margin-top:12px;max-width:34em}.pn h3{font-size:clamp(24px,3vw,40px)}
+@media(max-width:700px){.pn svg.l{left:-163%;width:300%}}
+#wp{height:3px;margin:0 max(16px,5vw);background:var(--teal);transform:scaleX(0);transform-origin:0 0;border-radius:2px}#way:not(.pin) #wp{display:none}
+.xf{position:absolute;left:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);bottom:clamp(16px,3vw,36px);display:grid;gap:8px}.xf li{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;font-weight:600;font-size:clamp(14px,1.400vw,17px);line-height:1.2}.xf li b{text-align:end;font-weight:600}.xf i{height:12px;border-radius:6px;margin:0 10px;background:linear-gradient(90deg,var(--a) 45%,#fff 45% 55%,var(--b) 55%)}
+.trn{animation:trn 9s cubic-bezier(.3,0,.5,1) infinite}@keyframes trn{0%{transform:translateX(1500px)}32%,62%{transform:none}100%{transform:translateX(-1900px)}}.whl{animation:rot 2.200s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes rot{to{transform:rotate(360deg)}}.bsw{animation:bob 1.100s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-2.500px)}}.win{animation:win 7s steps(1) infinite}@keyframes win{40%{opacity:.15}75%{opacity:1}}
+</style>
+<section id="way"><div class="st"><h2>Поездка складывается <em class="gt">из пяти решений</em></h2>
+<div id="track" tabindex="0" aria-label="Этапы поездки">
+<article class="pn" style="--c:#0c3a40"><svg class="l" data-px="-.09" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0a2c32"/><stop offset="1" stop-color="#2c7a78"/></linearGradient></defs><path fill="url(#g1)" d="M0 0h1200v560H0z"/><circle cx="1090" cy="170" r="40" fill="#ffd9b0"/><g fill="#0d3b42"><path d="M0 400h130v160H0zM150 340h110v220H150zM280 420h160v140H280zM1030 330h170v230h-170z"/></g></svg>
+<svg class="l" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#071f24" d="M660 190h330v370H660z"/><path fill="#0b2c32" d="M990 190l46 24v346h-46z"/><path fill="#103e45" d="M650 180h350v14H650z"/><g fill="#ffbe82"><path d="M690 226h44v48h-44zM850 226h44v48h-44zM770 300h44v48h-44zM926 300h36v48h-36zM690 374h44v48h-44zM850 448h44v48h-44z"/></g><g fill="#1a5058"><path d="M770 226h44v48h-44zM926 226h36v48h-36zM690 300h44v48h-44zM850 300h44v48h-44zM770 374h44v48h-44zM926 374h36v48h-36zM690 448h44v48h-44zM926 448h36v48h-36z"/></g><g class="win"><path fill="#ffd9b0" d="M850 374h44v48h-44z"/><path fill="#071f24" d="M866 392a7 7 0 1 1 12 0l7 30h-26z"/></g><path fill="#04161a" d="M0 530h1200v30H0z"/></svg>
+<div class="tx"><h3>Час выезда</h3><p>С 8 до 9 утра и с 17 до 19 вечера дорога на машине или автобусе заметно длиннее. Иногда проще сдвинуть выход на полчаса, чем искать объезд.</p></div></article>
+<article class="pn" style="--c:#f0b48c;--t:#10282c"><svg class="l" data-px="-.09" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#f3bd97" d="M0 0h1200v560H0z"/><circle cx="930" cy="250" r="90" fill="#fbe3cb"/><path fill="#e59a75" d="M0 330h90v-60h80v90h120v-130h70v130h150v-60h110v60h140v-100h90v100h130v-50h80v50h140v200H0z"/></svg>
+<svg class="l" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#5d4a48" d="M0 486h1200v74H0z"/><path fill="#c98566" d="M0 462h1200v26H0z"/><g><path fill="#10282c" d="M250 270h270v12H250zM262 282h8v182h-8zM500 282h8v182h-8z"/><path fill="#fff" opacity=".35" d="M270 290h230v120H270z"/><path fill="#0f8a7a" d="M290 426h190v10H290z"/><path fill="#10282c" d="M300 436h6v28h-6zM464 436h6v28h-6z"/><path fill="#2468c9" d="M212 250h34v34h-34z"/><path fill="#10282c" d="M227 284h5v180h-5z"/><g fill="#fff"><path d="M219 258h20v13h-20z"/></g></g>
+<g class="bsw"><rect x="610" y="262" width="430" height="206" rx="22" fill="#ef4a2a"/><path fill="#b93015" d="M610 420h430v30a18 18 0 0 1-18 18H628a18 18 0 0 1-18-18z"/><path fill="#12363c" d="M626 286h62v140h-62zM704 286h86v86h-86zM800 286h86v86h-86zM896 286h62v140h-62zM970 286h56v86h-56z"/><path fill="#fff" opacity=".2" d="M704 286h40l-40 60zM800 286h40l-40 60zM970 286h30l-30 46z"/><path fill="#ef4a2a" d="M655 286h4v140h-4zM925 286h4v140h-4z"/><path fill="#fff3d6" d="M610 404h14v22h-14z"/></g><g fill="#10282c"><circle cx="704" cy="468" r="30"/><circle cx="950" cy="468" r="30"/></g><g fill="#c9d3cf"><circle cx="704" cy="468" r="13"/><circle cx="950" cy="468" r="13"/></g></svg>
+<div class="tx"><h3>Дорога до остановки</h3><p>До километра быстрее пройти пешком. Дальше выгоднее автобус до станции метро: пересадка в течение часа стоит дешевле новой поездки.</p></div></article>
+<article class="pn" style="--c:#123c7a"><svg class="l" data-px="-.05" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b2a5c"/><stop offset="1" stop-color="#2f7fbf"/></linearGradient></defs><path fill="url(#g3)" d="M0 0h1200v560H0z"/><g transform="translate(0 92) scale(1 .8)"><g fill="none" stroke="#7cc3e6" stroke-width="3" opacity=".55"><path d="M60 300a90 90 0 0 1 180 0M260 300a90 90 0 0 1 180 0M460 300a90 90 0 0 1 180 0M660 300a90 90 0 0 1 180 0M860 300a90 90 0 0 1 180 0M1060 300a90 90 0 0 1 180 0"/></g><g fill="#bfe6f5"><circle cx="150" cy="288" r="34"/><circle cx="350" cy="288" r="34"/><circle cx="550" cy="288" r="34"/><circle cx="750" cy="288" r="34"/><circle cx="950" cy="288" r="34"/><circle cx="1150" cy="288" r="34"/></g><g fill="none" stroke="#123c7a" stroke-width="3"><path d="M150 262v52M124 288h52M132 270l36 36M168 270l-36 36M350 262v52M324 288h52M332 270l36 36M368 270l-36 36M550 262v52M524 288h52M532 270l36 36M568 270l-36 36M750 262v52M724 288h52M732 270l36 36M768 270l-36 36M950 262v52M924 288h52M932 270l36 36M968 270l-36 36"/></g></g></svg>
+<svg class="l" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#06193a" d="M0 350h1200v150H0z"/><g class="trn"><rect x="110" y="346" width="1010" height="138" rx="20" fill="#e9eef0"/><path fill="#2468c9" d="M110 438h1010v22H110z"/><g fill="#12294d"><path d="M140 368h70v56h-70zM300 368h90v56h-90zM480 368h90v56h-90zM660 368h90v56h-90zM840 368h90v56h-90zM1020 368h74v56h-74z"/></g><g fill="#ffe3b8"><path d="M306 374h78v44h-78zM486 374h78v44h-78zM666 374h78v44h-78zM846 374h78v44h-78z"/></g><g fill="#c3ccd0" stroke="#8b989d" stroke-width="2"><path d="M222 362h66v118h-66zM402 362h66v118h-66zM582 362h66v118h-66zM762 362h66v118h-66zM942 362h66v118h-66z"/></g></g><path fill="#d9e6ea" d="M0 496h1200v64H0z"/><path fill="#ffc24b" d="M0 496h1200v8H0z"/><g fill="#0e3166"><path d="M232 130h36v366h-36zM632 130h36v366h-36zM1032 130h36v366h-36z"/><path d="M214 130h72v16h-72zM614 130h72v16h-72zM1014 130h72v16h-72z"/></g></svg>
+<div class="tx"><h3>Спуститься в метро</h3><p>Под землёй нет пробок. В час пик поезда Чиланзарской линии идут каждые 1,5–2 минуты, а Кольцевой каждые 7–8, поэтому её лучше закладывать с запасом.</p></div></article>
+<article class="pn" style="--c:#f4f6ec;--t:#10282c"><div class="tx"><h3>Пересадка</h3><p>Линии метро встречаются в пяти местах. Названия станций на одном узле разные, запомните пару.</p></div><ul class="xf"><li style="--a:#d83a34;--b:#2468c9"><b>Пахтакор</b><i></i><span>Алишера Навои</span></li><li style="--a:#d83a34;--b:#2f9a48"><b>Сквер Амира Темура</b><i></i><span>Юнус Раджаби</span></li><li style="--a:#2468c9;--b:#2f9a48"><b>Айбек</b><i></i><span>Минг Урик</span></li><li style="--a:#2468c9;--b:#d99a00"><b>Дустлик</b><i></i><span>Технопарк</span></li><li style="--a:#d83a34;--b:#d99a00"><b>Чинор</b><i></i><span>Кипчак</span></li></ul></article>
+<article class="pn" style="--c:#0f8a7a"><svg class="l" data-px="-.09" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#0d7a6c" d="M0 0h1200v560H0z"/><path fill="#0b6a5e" d="M0 360q120-80 260-20t260-30 280 20 400-40v270H0z"/><g fill="#084f47"><path d="M150 250h10v230h-10zM430 230h10v250h-10zM1060 240h10v240h-10z"/><ellipse cx="155" cy="230" rx="56" ry="84"/><ellipse cx="435" cy="214" rx="62" ry="94"/><ellipse cx="1065" cy="220" rx="60" ry="90"/></g></svg>
+<svg class="l" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#063a35" d="M0 476h1200v84H0z"/><path fill="#ef4a2a" d="M0 496h1200v40H0z"/><g fill="#fff"><path d="M60 513h60v6H60zM220 513h60v6h-60zM380 513h60v6h-60zM540 513h60v6h-60zM940 513h60v6h-60zM1100 513h60v6h-60z"/></g><g transform="translate(640 300)"><g fill="none" stroke="#f3f0df" stroke-width="7"><g class="whl"><circle cx="50" cy="150" r="54"/><path stroke-width="2" d="M50 96v108M-4 150h108M12 112l76 76M88 112l-76 76"/></g><g class="whl"><circle cx="250" cy="150" r="54"/><path stroke-width="2" d="M250 96v108M196 150h108M212 112l76 76M288 112l-76 76"/></g><path stroke="#ffb07a" d="M50 150l58-84h94l48 84M108 66l36 84H50M144 150l58-84M100 50l8 16M202 66l-10-30h26"/></g><path stroke="#f3f0df" stroke-width="10" stroke-linecap="round" d="M84 48h34" fill="none"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#10282c" stroke-width="20" d="M106 34l46 54-10 56"/><path stroke="#ffd9b0" stroke-width="13" d="M134-34l34 40 34 26"/><path stroke="#ef4a2a" stroke-width="34" d="M106 22l28-58"/></g><circle cx="148" cy="-76" r="20" fill="#ffd9b0"/><path fill="#10282c" d="M124-80a24 24 0 0 1 48-4z"/></g></svg>
+<div class="tx"><h3>Последний километр</h3><p>От станции удобно доехать на велосипеде: Arbita ведёт по улицам поменьше, в обход магистралей. Пешком это 12–15 минут.</p></div></article>
+</div><div id="wp"></div></div></section>
+
+<style>
+#city{position:relative;z-index:3;background:#0a2a30;padding:clamp(64px,9vw,120px) max(16px,5vw);overflow:hidden}#city::before{content:"";position:absolute;inset:0;background:radial-gradient(48vw 60vh at 85% 8%,rgba(239,74,42,.3),transparent 70%),radial-gradient(60vw 70vh at 8% 60%,rgba(53,191,174,.3),transparent 70%),radial-gradient(50vw 50vh at 70% 100%,rgba(255,176,122,.2),transparent 70%)}
+#city::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(255,214,178,.12),transparent 70%);background-attachment:fixed}
+.in{position:relative;z-index:1;max-width:1240px;margin:auto}.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px;perspective:1400px}
+.bx{grid-column:span 3;border-radius:28px;padding:clamp(20px,2.400vw,32px);background:rgba(6,25,29,.62);position:relative;display:flex;flex-direction:column}.bx.w{grid-column:span 4}.bx.n{grid-column:span 2}.tilt{transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d}.bx p{color:var(--mut);margin-top:8px}.bx h3 b{font-weight:inherit;color:#ffb07a}
+#load{display:flex;gap:4px;height:200px;margin-top:auto;padding-top:22px}#load button{flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}#load i{display:block;border-radius:6px;background:#2a7f7b;transition:background .2s,transform .3s var(--ez);transform-origin:50% 100%;min-height:8px}#load span{height:24px;font-size:13px;line-height:24px;color:var(--mut)}#load button:hover i{background:#59d3c3;transform:scaleY(1.04)}#load [aria-pressed=true] i{background:var(--red)}
+.iso{height:290px;transform:translateZ(70px);position:relative;margin-top:auto;transform-style:preserve-3d;perspective:900px}.iso svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotateX(50deg) rotateZ(-18deg) translateZ(var(--z));transition:transform .5s var(--ez)}.bx:hover .iso svg{transform:rotateX(50deg) rotateZ(-18deg) translateZ(calc(var(--z)*1.700))}.iso path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+#trips{width:100%;accent-color:var(--red);height:44px;margin:6px 0}#fares li{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 0}#fares i{grid-column:1/-1;height:8px;border-radius:4px;background:#2a7f7b;transition:width .35s var(--ez)}#fares .best i{background:var(--red)}#fares .best b::before{content:"выгоднее ";font-weight:500;color:#ffb07a}
+.sw.d{background:rgba(243,240,223,.1);margin-top:18px;flex:none;align-self:flex-start;height:50px}.lf{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.lf li{border-radius:14px;padding:5px 12px;font-size:15px;font-weight:600;color:#fff}
+.qs{display:grid;gap:8px;margin-top:18px}.qs button{border:0;text-align:start;min-height:48px;padding:8px 16px;border-radius:16px;background:rgba(243,240,223,.1);font-weight:600;font-size:16px;line-height:1.3}.qs button:hover{background:#cf3a1c;--ly:-2px;box-shadow:0 12px 30px -8px rgba(239,74,42,.75)}
+@media(max-width:900px){.bx,.bx.w,.bx.n{grid-column:1/-1}}
+#end{position:relative;z-index:2;height:190vh}#end .st{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:84px max(16px,5vw) 22px}
+.neon{position:relative;align-self:center;font:900 clamp(44px,12vw,170px)/1 var(--disp);letter-spacing:-.02em;color:#fff4e6;text-shadow:0 0 6px #ffb07a,0 0 26px var(--red),0 0 70px var(--red);animation:fl 8s infinite}.neon::before,.neon::after{content:"ARBITA";position:absolute;inset:0;opacity:0;text-shadow:none}.neon::before{color:#35e0cc;animation:gl 8s infinite}.neon::after{color:#ff5a36;animation:gl 8s infinite reverse}@keyframes fl{0%,44%,47%,50%,100%{opacity:1}45.500%{opacity:.35}48.500%{opacity:.6}}@keyframes gl{0%,44%,50%,100%{opacity:0;transform:none}45%{opacity:.85;transform:translate(-9px,3px);clip-path:inset(18% 0 52% 0)}46.500%{opacity:.85;transform:translate(8px,-2px);clip-path:inset(58% 0 12% 0)}48%{opacity:.7;transform:translate(-5px,0);clip-path:inset(38% 0 34% 0)}}
+.ft{border-radius:26px;padding:clamp(18px,2.400vw,30px);display:grid;grid-template-columns:auto 1.400fr 1.400fr;gap:18px 40px;font-size:15px;line-height:1.45;max-width:1240px;width:100%;margin:0 auto}.ft p{color:#d3dfdb}.ft h3{font-size:17px;margin-bottom:6px}.ft a{font-weight:600}.ft .btn{align-self:center}
+@media(max-width:820px){.ft{grid-template-columns:1fr;font-size:14px;gap:12px}.ft .btn{justify-self:start}}
+#dock{position:fixed;z-index:55;right:max(16px,2vw);bottom:30px}#ai{height:58px;padding:0 22px 0 18px;border-radius:29px;border:0;background:var(--dk);color:#fff;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 10px 34px rgba(0,0,0,.35),inset 0 0 0 1px rgba(243,240,223,.22)}#ai:hover{--ly:-3px;box-shadow:0 14px 38px -4px rgba(53,191,174,.6),inset 0 0 0 1px var(--teal)}#ai span{display:block;overflow:hidden;white-space:nowrap;max-width:130px;transition:max-width .35s var(--ez),opacity .25s,margin .35s}.deep #ai:not(:hover):not(:focus-visible) span{max-width:0;opacity:0;margin-left:-14px}#ai .i{color:var(--teal)}[data-s=think] #ai .i{animation:pulse .5s infinite alternate}
+#panel{position:absolute;right:0;bottom:70px;width:min(390px,calc(100vw - 32px));height:min(540px,72vh);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;background:rgba(8,32,37,.9);transform-origin:100% 100%;transform:scale(.86) translateY(20px);opacity:0;visibility:hidden;transition:transform .34s var(--ez),opacity .22s,visibility 0s .3s}.open #panel{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+#panel header{position:static;padding:14px 10px 10px 20px;pointer-events:auto}#panel h3{font-size:18px}#panel small{color:var(--mut);font-size:13px}#aix{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+#log{flex:1;overflow:auto;padding:4px 16px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}.m{white-space:pre-line;padding:10px 14px;border-radius:18px;max-width:88%;font-size:15.500px;line-height:1.42;overflow-wrap:anywhere;animation:in .3s var(--ez)}.m.ai{background:rgba(243,240,223,.12);border-bottom-left-radius:5px}.m.me{align-self:flex-end;background:#cf3a1c;border-bottom-right-radius:5px}.wait{animation:wt .8s infinite alternate}@keyframes wt{to{opacity:.5}}
+#cf{display:flex;gap:8px;padding:12px}#q{flex:1;height:48px;border-radius:24px;border:0;background:rgba(243,240,223,.14);padding:0 18px;font-size:16px}#q::placeholder{color:#b5c8c4}#cf button{width:48px;height:48px;border-radius:24px;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+@media(max-width:600px){#ai span{display:none}#ai{width:58px;padding:0;justify-content:center}#dock{bottom:18px}}
+</style>
+<section id="city"><div class="in"><h2>Ташкент по часам, по карману <em class="gt">и без ступеней</em></h2><div class="bento">
+<div class="bx w tilt rv"><h3>В <b id="lh"></b> <span id="lv"></span></h3><p>Нажмите на час, и планировщик пересчитает поездку. Это типичная картина буднего дня, не живые датчики.</p><div id="load" role="group" aria-label="Загрузка дорог по часам"></div></div>
+<div class="bx n tilt rv" style="--d:70ms"><h3>4 линии, 50 станций</h3><div class="iso" id="iso" aria-hidden="true"></div></div>
+<div class="bx tilt rv"><h3>Проезд: <b id="tn"></b></h3><input type="range" id="trips" min="4" max="180" value="66" aria-label="Поездок в месяц"><ul id="fares"></ul><p>Тарифы с 1 октября 2026 года: 2 500 сум картой, 3 000 сум наличными. Проездной на метро и автобус действует месяц.</p></div>
+<div class="bx tilt rv" style="--d:70ms"><h3>Маршрут без ступеней</h3><p>Подъёмники и лифты, о которых сообщали Минтранс и журналисты, есть на этих станциях. Они работают не всегда, уточняйте перед выездом.</p><ul class="lf"><li style="background:#b9312b">Дружба народов</li><li style="background:#b9312b">Буюк Ипак Йули</li><li style="background:#8a6200">Яшнобод</li><li style="background:#8a6200">Тузель</li><li style="background:#8a6200">Олмос</li><li style="background:#8a6200">Рохат</li></ul><label class="sw d"><input type="checkbox" id="acc2">Учитывать в маршрутах</label></div>
+<div class="bx rv tilt" style="grid-column:1/-1"><h3>Спросите словами</h3><p>Помощник сам найдёт точки, посчитает время на всех видах транспорта и покажет путь на карте.</p><div class="qs"><button data-ask="Как добраться от вокзала до телебашни к 18:00?">Как добраться от вокзала до телебашни к 18:00?</button><button data-ask="От Чорсу до Юнусабада на метро">От Чорсу до Юнусабада на метро</button><button data-ask="Сколько стоит проезд и какой проездной взять?">Сколько стоит проезд и какой проездной взять?</button></div></div>
+</div></div></section>
+<footer id="end"><div class="st"><p class="neon">ARBITA</p><div class="ft glass"><a class="btn" href="#route">Построить маршрут <svg class="i"><use href="#i-go"/></svg></a><div><h3>Откуда данные</h3><p>Карта и дороги: © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>. Станции и места: Wikidata. Тарифы: <a href="https://gov.uz/ru/mintrans/news/view/225119">Минтранс</a>.</p></div><div><h3>Насколько точно</h3><p>Время рассчитано по дорожной сети и типичной загрузке. Живых пробок, номеров автобусов и одностороннего движения в расчёте нет.</p></div></div></div></footer>
+</main>
+<div id="dock"><section id="panel" class="glass" aria-label="ИИ-помощник" inert><header><div><h3>Помощник Arbita</h3><small id="who">На связи круглосуточно</small></div><button id="aix" aria-label="Закрыть помощника"><svg class="i"><use href="#i-x"/></svg></button></header><div id="log" aria-live="polite"></div><form id="cf"><input id="q" aria-label="Сообщение помощнику" placeholder="От Чорсу до аэропорта в 8:00" autocomplete="off"><button aria-label="Отправить"><svg class="i"><use href="#i-go"/></svg></button></form></section><button id="ai" aria-expanded="false" aria-controls="panel"><svg class="i"><use href="#i-chat"/></svg><span>Спросить ИИ</span></button></div>
+<script>
+{
+/* Данные. Карта и дороги: © участники OpenStreetMap (ODbL). Координаты станций и мест: Wikidata (CC0). */
+const MAP={X0:2901939,Y0:1566292,W:4257,H:3225};
+const LINES=[
+ {id:'ch',name:'Чиланзарская',c:'#d83a34',hw:[2,4],s:'Чинор|41.20601|69.2195;Янгихаёт|41.21269|69.21467;Сергели|41.22104|69.20856;Узгариш|41.22727|69.20404;Чоштепа|41.23881|69.19568;Олмазор|41.25561|69.19601;Чиланзар|41.27455|69.20474;Мирзо Улугбек|41.28208|69.21245;Новза|41.29203|69.22334;Миллий бог|41.30428|69.23541;Дружба народов|41.31188|69.24139;Пахтакор|41.31779|69.25508;Мустакиллик майдони|41.31495|69.27106;Сквер Амира Темура|41.31216|69.28145;Хамид Олимжон|41.31777|69.29488;Пушкинская|41.32171|69.31124;Буюк Ипак Йули|41.32634|69.32777'},
+ {id:'uz',name:'Узбекистанская',c:'#2468c9',hw:[3,6],s:'Беруни|41.34543|69.20677;Тинчлик|41.33186|69.21993;Чорсу|41.32524|69.23206;Гафура Гуляма|41.32783|69.24698;Алишера Навои|41.32113|69.25471;Узбекистанская|41.3114|69.25341;Космонавтлар|41.30502|69.26534;Айбек|41.29869|69.27333;Ташкент|41.29214|69.28615;Машиностроителей|41.29944|69.30395;Дустлик|41.29354|69.32269'},
+ {id:'yu',name:'Юнусабадская',c:'#2f9a48',hw:[4,7],s:'Туркистон|41.37751|69.29602;Юнусабад|41.36664|69.29211;Шахристан|41.35384|69.2882;Бадамзар|41.3462|69.28595;Минор|41.32809|69.28366;Абдулла Кодирий|41.31941|69.28246;Юнус Раджаби|41.31231|69.28104;Минг Урик|41.29899|69.27302'},
+ {id:'ko',name:'Кольцевая',c:'#d99a00',hw:[7.5,11],s:'Технопарк|41.29457|69.32338;Яшнобод|41.29776|69.34974;Тузель|41.29206|69.35617;Олмос|41.28198|69.36032;Рохат|41.26554|69.36492;Янгиобод|41.25546|69.35809;Куйлюк|41.23739|69.32746;Матонат|41.24445|69.30834;Киёт|41.24447|69.29964;Толарик|41.2445|69.28488;Хонобод|41.23001|69.27044;Курувчилар|41.22136|69.25982;Турон|41.21069|69.23417;Кипчак|41.20539|69.22136'}];
+const XFER=[['Пахтакор','Алишера Навои'],['Сквер Амира Темура','Юнус Раджаби'],['Айбек','Минг Урик'],['Дустлик','Технопарк'],['Чинор','Кипчак']];
+/* Станции, где по открытым сообщениям установлены лифты или платформенные подъёмники */
+const LIFT={'Дружба народов':1,'Буюк Ипак Йули':1,'Яшнобод':1,'Тузель':1,'Олмос':1,'Рохат':1};
+const PLACES_RAW=`Базар Чорсу|41.3267|69.235|рынок chorsu
+Аэропорт Ташкент|41.2644|69.2652|airport аэропорта южный
+Железнодорожный вокзал Ташкент|41.2914|69.2869|северный вокзал поезд
+Вокзал Ташкент-Южный|41.259|69.2263|южный вокзал
+Ташкентская телебашня|41.3456|69.2846|телевышка tv
+Площадь Мустакиллик|41.3164|69.2668|независимости
+Сквер Амира Темура (памятник)|41.3112|69.2797|сквер центр тамерлан
+Комплекс Хазрати Имам|41.3374|69.2411|хаст имам хазрет мечеть
+Медресе Кукельдаш|41.3233|69.2361|
+Театр имени Алишера Навои|41.3092|69.2717|большой оперный габт
+Театр «Ильхом»|41.3183|69.2617|
+Русский драматический театр|41.3104|69.2725|
+Национальный драматический театр|41.3225|69.2452|хамзы
+Молодёжный театр Узбекистана|41.32|69.2558|
+Кукольный театр|41.3069|69.2611|
+Ташкентский цирк|41.3244|69.243|
+Хумо Арена|41.3077|69.2521|humo ледовая
+Стадион Пахтакор|41.3155|69.2602|
+Стадион Бунёдкор (Национальный)|41.2797|69.2125|миллий
+Парк Ташкент-Сити|41.3165|69.2484|tashkent city
+Дворец «Дружбы народов»|41.3086|69.2417|истиклол
+Парк Алишера Навои|41.3017|69.2407|миллий бог
+Ташкентский зоопарк|41.3403|69.3108|
+Ботанический сад|41.3439|69.3153|
+Аквапарк у телебашни|41.3403|69.2842|
+Мечеть Минор|41.3353|69.275|белая мечеть
+Парк Победы|41.3547|69.2233|
+Парк Ашхабад|41.3045|69.3007|
+Музей истории Узбекистана|41.3118|69.2693|
+Музей истории Тимуридов|41.3136|69.279|амира темура
+Музей искусств Узбекистана|41.3028|69.2778|
+Музей прикладного искусства|41.3011|69.2595|
+Музей железнодорожной техники|41.2947|69.2898|паровозы
+Музей природы|41.3011|69.2595|
+Политехнический музей|41.3073|69.2784|
+Планетарий|41.3264|69.2422|
+Национальная библиотека|41.3172|69.2747|навои
+Консерватория Узбекистана|41.3143|69.2549|
+Галерея изобразительного искусства|41.3156|69.2712|
+Дворец кино имени Навои|41.3192|69.2596|
+Дворец «Туркестан»|41.3209|69.2695|
+Отель «Узбекистан»|41.3114|69.2827|гостиница
+Ташкентские куранты|41.3096|69.2798|часы
+Монумент «Мужество»|41.3239|69.2722|землетрясение
+Центр исламской цивилизации|41.3353|69.2403|
+Национальный университет Узбекистана (НУУз)|41.3511|69.205|вузгородок нууз мирзо улугбека
+Технический университет (ТГТУ)|41.3524|69.207|тгту политех
+ТУИТ|41.3408|69.2867|информационных технологий tuit
+Вестминстерский университет|41.3069|69.2833|wiut
+Туринский политехнический университет|41.3507|69.221|ttpu
+Университет Инха|41.3385|69.3346|inha iut
+Университет мировой экономики и дипломатии|41.324|69.321|умэд
+Экономический университет (ТГЭУ)|41.3061|69.2544|нархоз
+Юридический университет (ТГЮУ)|41.3111|69.2775|тгюу
+Транспортный университет|41.2764|69.2822|ташиит
+Педагогический университет имени Низами|41.2731|69.2049|низами
+Университет мировых языков|41.285|69.1931|инъяз узгумя
+Филиал МГУ в Ташкенте|41.3003|69.2811|ломоносова
+Институт востоковедения|41.2984|69.2745|
+Аграрный университет|41.3622|69.3406|
+Финансовый институт|41.3241|69.2831|
+Архитектурно-строительный институт|41.3202|69.2616|таси
+Институт ирригации|41.3232|69.296|тиимсх
+Ташкентская медицинская академия|41.3594|69.1755|тма tma
+Педиатрический медицинский институт|41.354|69.3318|ташпми
+Военный госпиталь|41.3392|69.3306|
+Академия наук Узбекистана|41.3067|69.2867|
+Кадетский корпус|41.3103|69.3014|
+Школа № 60 имени Гёте|41.296|69.2784|
+Министерство иностранных дел|41.3072|69.2725|мид
+Верховный суд|41.3314|69.2439|
+Центральный банк|41.3086|69.2744|
+Римско-католический собор|41.3056|69.2958|костёл польский
+Успенский собор|41.2908|69.2788|церковь
+Лютеранская церковь|41.3108|69.2924|кирха
+Теннисный центр|41.3506|69.3436|
+Стадион Локомотив|41.3611|69.395|
+Аэропорт Ташкент-Хумо (Восточный)|41.3117|69.3917|
+Озеро Бахт|41.2678|69.3756|рохат
+Чигатайское кладбище|41.3408|69.2219|
+Боткинское кладбище|41.3069|69.315|
+Улица Шота Руставели|41.2803|69.248|
+Юнусабадский район|41.3519|69.2989|юнусабад центр
+Чиланзарский район|41.28|69.2194|чиланзар центр
+Мирзо-Улугбекский район|41.3333|69.3506|
+Яккасарайский район|41.2786|69.2456|
+Мирабадский район|41.276|69.2936|
+Яшнабадский район|41.2862|69.3236|
+Сергелийский район|41.222|69.214|сергели массив
+Бектемирский район|41.2378|69.3456|бектемир
+Учтепинский район|41.297|69.181|учтепа
+Алмазарский район|41.364|69.228|каракамыш
+Шайхантахурский район|41.327|69.211|`;
+
+/* 3D-сцена: машина, дорога, вечерний город. Чистый WebGL, без библиотек. */
+const Scene = (() => {
+  const cv = document.getElementById('gl');
+  const gl = cv.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) return null;
+  const small = Math.min(innerWidth, innerHeight) < 600;
+  // ---------- матрицы
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o };
+  const persp = (f, as, n, fa) => { const t = 1 / Math.tan(f / 2); return new Float32Array([t / as, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]) };
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], nrm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l) };
+  const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  // ---------- геометрия
+  const key = (k, z) => { let i = 0; while (i < k.length - 2 && z > k[i + 1][0]) i++; const p1 = k[i], p2 = k[i + 1], p0 = k[i - 1] || p1, p3 = k[i + 2] || p2; let t = Math.min(1, Math.max(0, (z - p1[0]) / (p2[0] - p1[0]))); const m1 = (p2[1] - p0[1]) / (p2[0] - p0[0] || 1) * (p2[0] - p1[0]), m2 = (p3[1] - p1[1]) / (p3[0] - p1[0] || 1) * (p2[0] - p1[0]); const t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * p1[1] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2[1] + (t3 - t2) * m2 };
+  function loft(fn, nu, nv, flip) {
+    const d = [], ix = [], e = 1e-3;
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+      const u = i / nu, v = j / nv, p = fn(u, v);
+      const a = sub(fn(Math.min(1, u + e), v), fn(Math.max(0, u - e), v)), b = sub(fn(u, v + e), fn(u, v - e));
+      let n = nrm(crs(a, b)); if (flip) n = n.map(x => -x); d.push(...p, ...n);
+    }
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; ix.push(a, b, a + 1, b, b + 1, a + 1) }
+    return mesh(d, ix);
+  }
+  function mesh(d, ix) {
+    const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+    return { vb, ib, n: ix.length };
+  }
+  const se = (a, n) => { const c = Math.cos(a), s = Math.sin(a); return [Math.sign(c) * Math.pow(Math.abs(c), 2 / n), Math.sign(s) * Math.pow(Math.abs(s), 2 / n)] };
+  // ---------- собственный low-poly седан: каждая грань со своей нормалью
+  function facets(tris, cen) {
+    const d = [], ix = []; for (const [a, b, c] of tris) { let n = nrm(crs(sub(b, a), sub(c, a))); const m = [0, 1, 2].map(k => (a[k] + b[k] + c[k]) / 3), o = cen(m); if (dot(n, sub(m, o)) < 0) n = n.map(x => -x); for (const p of [a, b, c]) { ix.push(ix.length); d.push(...p, ...n) } } return mesh(d, ix);
+  }
+  const mir = t => t.concat(t.map(f => f.map(([x, y, z]) => [-x, y, z]))), qd = (a, b, c, d, k) => k ? [[a, b, d], [b, c, d]] : [[a, b, c], [a, c, d]];
+  // z, низ, порог x, (бок x,y), (плечо x,y), (кромка x,y), (ребро капота x,y), ось y
+  const ST = [[-2.2, .42, .56, .70, .53, .74, .76, .68, .9, .4, .925, .93], [-2.06, .31, .70, .83, .46, .87, .75, .77, .975, .42, .99, .985], [-1.74, .25, .79, .92, .44, .95, .74, .8, .985, .46, .995, 1], [-1.36, .22, .82, .94, .43, .97, .75, .8, .965, .5, .98, .985], [-.95, .21, .82, .905, .42, .92, .72, .8, .95, .5, .96, .96], [-.4, .2, .82, .885, .41, .9, .7, .8, .935, .5, .94, .94], [.3, .2, .82, .885, .41, .9, .7, .79, .925, .5, .935, .93], [.9, .2, .82, .905, .42, .92, .715, .78, .915, .47, .95, .925], [1.38, .21, .82, .94, .43, .96, .72, .78, .885, .44, .925, .89], [1.72, .22, .8, .92, .43, .93, .695, .77, .835, .41, .87, .835], [1.98, .24, .73, .86, .42, .87, .65, .73, .755, .37, .785, .76], [2.13, .27, .62, .75, .42, .76, .61, .64, .685, .33, .705, .69], [2.2, .31, .52, .63, .42, .64, .58, .55, .635, .3, .65, .64]];
+  const ringOf = q => [[0, q[1], q[0]], [q[2], q[1], q[0]], [q[3], q[4], q[0]], [q[5], q[6], q[0]], [q[7], q[8], q[0]], [q[9], q[10], q[0]], [0, q[11], q[0]]];
+  const body = (() => { const t = [], r = ST.map(ringOf); for (let i = 0; i + 1 < r.length; i++) for (let k = 0; k < 6; k++) t.push(...qd(r[i][k], r[i + 1][k], r[i + 1][k + 1], r[i][k + 1], (i + k) & 1)); for (const e of [r[0], r.at(-1)]) { const c = [0, .55, e[0][2]]; for (let k = 0; k < 6; k++) t.push([c, e[k], e[k + 1]]) } return facets(mir(t), m => [0, .6, m[2] * .85]) })();
+  // кабина: точки стойки и крыши
+  const a0 = [.75, .915, 1.0], a1 = [.575, 1.315, .28], a2 = [.585, 1.385, -.22], a3 = [.57, 1.35, -.8], a4 = [.70, .985, -1.52], b0 = [.78, .925, .62], b1 = [.8, .935, -.3], b2 = [.79, .955, -1.0], cr = (p, h) => [0, p[1] + h, p[2]];
+  const c0 = [0, .935, 1.1], c1 = cr(a1, .035), c2 = cr(a2, .035), c3 = cr(a3, .035), c4 = [0, 1.0, -1.6];
+  const cabin = facets(mir([...qd(a0, a1, c1, c0), ...qd(a1, a2, c2, c1, 1), ...qd(a2, a3, c3, c2), ...qd(a3, a4, c4, c3, 1), [a0, b0, a1], [b0, a2, a1], [b0, b1, a2], [b1, a3, a2], [b1, b2, a3], [b2, a4, a3]]), m => [0, .95, m[2] * .6]);
+  const L3 = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t), off = (P, n, h) => P.map(p => p.map((v, i) => v + n[i] * h));
+  const glass = (() => { const t = [];
+    const pane = (P, h = .012) => { let n = nrm(crs(sub(P[1], P[0]), sub(P[2], P[0]))); const m = P.reduce((a, p) => a.map((v, i) => v + p[i] / P.length), [0, 0, 0]); if (dot(n, sub(m, [0, .9, m[2] * .5])) < 0) n = n.map(x => -x); const Q = off(P, n, h), c = off([m], n, h + .02)[0]; Q.forEach((p, i) => t.push([p, Q[(i + 1) % Q.length], c])) };
+    const ins = (q, u, v) => L3(L3(q[0], q[3], u), L3(q[1], q[2], u), v); // лобовое и заднее: половинами от оси
+    const ws = [a0, a1, c1, c0], rw = [a4, a3, c3, c4]; for (const w of [ws, rw]) for (const [u0, u1] of [[.1, .55], [.55, 1]]) for (const [v0, v1] of [[.06, .5], [.5, .93]]) pane([ins(w, u0, v0), ins(w, u1, v0), ins(w, u1, v1), ins(w, u0, v1)], .01);
+    const side = (z0, z1, y0, y1, cut0, cut1) => { const X = (y, z) => { const k = Math.min(1, Math.max(0, (y - .93) / (1.37 - .93))); return .795 - .215 * k }, p = (y, z) => [X(y, z) + .006, y, z]; const A = [p(y0, z0), p(y0, z1), p(y1, z1 + cut1), p(y1, z0 + cut0)], m = [0, 1, 2].map(k => (A[0][k] + A[1][k] + A[2][k] + A[3][k]) / 4); A.forEach((q, i) => t.push([q, A[(i + 1) % 4], [m[0] + .012, m[1], m[2]]])) };
+    side(.72, -.22, .965, 1.315, -.5, 0); side(-.3, -.98, .97, 1.325, 0, .12); side(-1.04, -1.3, .985, 1.2, .07, .16);
+    return facets(mir(t), m => [0, .9, m[2] * .5]) })();
+  const box = (x0, x1, y0, y1, z0, z1, k = 1) => { const c = (x, y, z) => [x, y, z], my = (y0 + y1) / 2, mz = (z0 + z1) / 2, A = [c(x0, y0, z0), c(x0, y0, z1), c(x0, y1, z1), c(x0, y1, z0)], B = A.map(p => [x1, my + (p[1] - my) * k, mz + (p[2] - mz) * k]); const t = [...qd(...A), ...qd(...B)]; for (let i = 0; i < 4; i++) t.push(...qd(A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i], i & 1)); return t };
+  const mirror = facets(mir(box(.9, 1.06, .985, 1.095, .5, .68, .72)), m => [Math.sign(m[0]) * .98, 1.04, .59]);
+  const trim = facets(mir([...box(.74, .95, .985, 1.01, .56, .62), ...box(.8, .925, .17, .235, -.98, .98, .9), ...box(0, .62, .255, .305, 1.9, 2.215, .92), ...box(0, .6, .33, .42, -2.2, -1.95, .92)]), m => Math.abs(m[1] - .99) < .05 ? [Math.sign(m[0]) * .85, .997, .59] : Math.abs(m[2]) < 1.2 ? [Math.sign(m[0]) * .86, .2, 0] : [Math.sign(m[0]) * .3, m[2] > 0 ? .28 : .375, m[2] > 0 ? 2.06 : -2.075]);
+  const R = .345;
+  const wheel = loft((u, v) => { // профиль покрышки от ступицы до внутренней кромки
+    const P = [[0, .115], [.06, .115], [.235, .085], [.25, .115], [.31, .12], [.345, .09], [.345, -.1], [.3, -.12], [0, -.12]];
+    const q = u * (P.length - 1), i = Math.min(P.length - 2, q | 0), f = q - i, r = P[i][0] + (P[i + 1][0] - P[i][0]) * f, x = P[i][1] + (P[i + 1][1] - P[i][1]) * f, a = v * Math.PI * 2;
+    return [x, Math.sin(a) * r, Math.cos(a) * r];
+  }, 40, 40);
+  const quad = mesh([-1, -1, 0, 0, 0, 1, 1, -1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, -1, 1, 0, 0, 0, 1], [0, 1, 2, 0, 2, 3]);
+  const ND = small ? 90 : 260, dust = (() => { const d = []; for (let i = 0; i < ND; i++) d.push(Math.random(), Math.random(), Math.random(), Math.random(), 0, 0); return mesh(d, [0]) })();
+  // ---------- шейдеры
+  const SKY = `
+  float sq(float x){return x*x;}
+  float h1(float n){return fract(sin(n*91.345)*47453.545);}
+  vec3 sky(vec3 d){float y=max(d.y,0.);
+    vec3 c=mix(vec3(.98,.56,.36),vec3(.16,.47,.48),smoothstep(0.,.13,y));
+    c=mix(c,vec3(.022,.12,.14),smoothstep(.07,.42,y));
+    c=mix(c,vec3(.008,.045,.055),smoothstep(.35,.95,y));
+    float g=max(dot(normalize(d),normalize(vec3(-.35*uDir,.0,-uDir))),0.);
+    c+=vec3(1.,.38,.16)*pow(g,14.)*.55*exp(-y*9.);return c;}`;
+  const V = `attribute vec3 p;attribute vec3 n;uniform mat4 uVP,uM;varying vec3 wp,wn,op;void main(){vec4 w=uM*vec4(p,1.);wp=w.xyz;wn=(uM*vec4(n,0.)).xyz;op=p;gl_Position=uVP*w;}`;
+  const H = `precision highp float;varying vec3 wp,wn,op;uniform vec3 uCam;uniform float uT,uDir,uRoad,uLight;`;
+  const prog = (vs, fs, name) => {
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(name, gl.getShaderInfoLog(o)); gl.attachShader(p, o) }
+    gl.bindAttribLocation(p, 0, 'p'); gl.bindAttribLocation(p, 1, 'n'); gl.linkProgram(p);
+    const u = {}; return { p, u: k => k in u ? u[k] : (u[k] = gl.getUniformLocation(p, k)) };
+  };
+  const pBg = prog(`attribute vec3 p;varying vec2 v;void main(){v=p.xy;gl_Position=vec4(p.xy,.9999,1.);}`, `precision highp float;varying vec2 v;uniform vec3 uR,uU,uF;uniform float uT,uDir;${SKY}
+  void main(){vec3 d=normalize(uF+uR*v.x+uU*v.y);vec3 c=sky(d);float az=atan(d.x*uDir,-d.z*uDir),el=d.y/length(d.xz);
+    // звёзды
+    vec2 sg=vec2(az,el)*90.;vec2 id=floor(sg);float r=h1(id.x*7.1+id.y*113.);vec2 f=fract(sg)-.5-vec2(r-.5,h1(r*9.)-.5)*.6;
+    c+=step(.93,r)*smoothstep(.09,.0,length(f))*smoothstep(.2,.6,el)*(.5+.5*sin(uT*1.4+r*60.))*vec3(.8,.95,.9);
+    // три слоя силуэтов города: дальние светлее
+    for(int i=0;i<3;i++){float k=float(i),w=mix(62.,24.,k/2.),x=az*w+k*13.,b=floor(x),q=h1(b+k*31.);
+      float ht=(.018+.055*q*q)*(1.+k*.35)+.004;vec3 col=mix(vec3(.36,.36,.34),vec3(.015,.07,.08),(k+.4)/2.4);
+      if(el<ht){c=mix(c,col,.96);vec2 wv=vec2(fract(x)*7.,el*w*7.);vec2 wi=floor(wv);float l=step(.76,h1(wi.x*3.+wi.y*17.+b*5.+k));
+        vec2 wf=abs(fract(wv)-.5);c+=l*step(wf.x,.26)*step(wf.y,.3)*step(1.,wi.y)*vec3(1.,.66,.34)*(.22+.28*k)*step(.06,fract(x))*step(fract(x),.94);}}
+    // телебашня
+    float tx=abs(az-.36),th=.31,ty=el/th;if(ty>0.&&ty<1.){float w=ty<.3?mix(.034,.008,ty/.3):mix(.0062,.0012,(ty-.3)/.7);
+      if(abs(ty-.52)<.028)w=.017;if(abs(ty-.36)<.014)w=.013;
+      float legs=ty<.28?step(.35,abs(tx/w))*step(tx,w):step(tx,w);c=mix(c,vec3(.012,.06,.07),legs);
+      if(abs(ty-.52)<.006)c+=step(tx,.017)*vec3(1.,.5,.25)*.8;}
+    c+=vec3(1.,.15,.08)*exp(-(tx*tx+(el-th)*(el-th))*9000.)*(.5+.5*sin(uT*2.));
+    c=mix(c,vec3(.55,.34,.26),exp(-abs(el)*55.)*.35);gl_FragColor=vec4(c,1.);}`, 'bg');
+  const pRoad = prog(V, H + SKY + `uniform float uCarZ;uniform vec2 uHead;
+  float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float n=dot(i,vec2(1.,57.));return mix(mix(h1(n),h1(n+1.),f.x),mix(h1(n+57.),h1(n+58.),f.x),f.y);}
+  void main(){vec2 q=vec2(wp.x,wp.z+uRoad);vec3 c=vec3(.028,.062,.07)*(.75+.5*ns(q*9.))*(.85+.3*ns(q*.7));
+    float ax=abs(wp.x),aa=.012+length(wp-uCam)*.0016;
+    float dash=step(fract(q.y/6.),.5);float ln=smoothstep(.07+aa,.07-aa,abs(ax-2.1))*dash+smoothstep(.06+aa,.06-aa,abs(ax-6.2));
+    c=mix(c,vec3(.82,.84,.74)*.62,ln*.85);
+    if(ax>7.2){c=mix(vec3(.03,.1,.1),vec3(.02,.05,.05),step(.5,fract(q.y*.5)));}
+    c=mix(c,vec3(.5,.5,.45),smoothstep(.16,.1,abs(ax-7.2))*.5);
+    // фары
+    for(int i=0;i<2;i++){float s=i==0?-.68:.68;vec2 l=vec2(wp.x-s*(1.+.0*s),(wp.z-uCarZ-2.2)*1.);float f=l.y;
+      float b=exp(-sq(l.x/(.55+abs(f)*.2)))*smoothstep(.0,1.2,f)*exp(-f*.16);c+=uHead.x*vec3(1.,.93,.74)*b*.75*(.8+.4*ns(q*9.));
+      float rr=-wp.z+uCarZ-2.2;c+=uHead.y*vec3(1.,.08,.03)*exp(-sq((wp.x-s)/(.6+abs(rr)*.25)))*smoothstep(0.,.8,rr)*exp(-rr*.55)*.6;}
+    // лужи отражают небо
+    vec3 v=normalize(wp-uCam);float fr=pow(1.-abs(v.y),5.);float wet=smoothstep(.35,.75,ns(q*.45));
+    vec3 rf=sky(vec3(v.x,abs(v.y)+.02*ns(q*14.),v.z));c+=rf*fr*(.25+.6*wet);
+    // фонари на асфальте
+    float lz=mod(q.y,18.)-9.;c+=vec3(1.,.62,.3)*exp(-(sq(ax-6.4)+lz*lz)*.16)*.2;
+    float sh=exp(-pow(ax/1.05,6.))*exp(-pow(abs(wp.z-uCarZ)/2.35,8.));c*=1.-.82*sh;
+    float d=length(wp-uCam);c=mix(c,vec3(.2,.25,.24),1.-exp(-d*d*.00016));gl_FragColor=vec4(c,mix(.8,.97,1.-fr));}`, 'road');
+  const CAR = H + SKY + `uniform float uKind,uSpin,uClip,uHeadI,uTail;
+  vec3 env(vec3 r){vec3 c=r.y>0.?sky(r):mix(vec3(.05,.08,.08),vec3(.32,.22,.17),exp(r.y*9.));
+    float s=fract((r.z*1.3+r.x*.2)*1.2+uRoad*.055);c+=vec3(1.,.8,.55)*smoothstep(.1,.0,abs(s-.5))*smoothstep(.25,.5,r.y)*smoothstep(.98,.75,r.y)*1.1;
+    c+=vec3(.5,.85,.82)*smoothstep(.07,.0,abs(r.y-.38))*.32;return c;}
+  void main(){vec3 N=normalize(wn),Vv=normalize(uCam-wp);if(dot(N,Vv)<0.)N=-N;vec3 R=reflect(-Vv,N);float fr=.04+.96*pow(1.-max(dot(N,Vv),0.),5.);
+    vec3 c;float ax=abs(op.x),em=0.;
+    if(uKind<.5){ // кузов
+      float zw=op.z>0.?1.38:-1.36;float wr=length(vec2(op.z-zw,op.y-.345));if(ax>.55&&wr<.385)discard;
+      if(dot(wn,Vv)<0.){gl_FragColor=vec4(.005,.01,.012,1.);return;}
+      vec3 base=vec3(.78,.028,.022);float spec=1.;if(wn.y*(1.-2.*uClip)<-.6){base=vec3(.012);spec=.1;}
+      float arch=smoothstep(.43,.415,wr)*step(.6,ax);base=mix(base,vec3(.015,.018,.02),arch);spec*=1.-.8*arch;
+      float seam=0.;if(ax>.6&&op.y>.3&&op.y<.97){seam=smoothstep(.010,.004,abs(op.z-.8))+smoothstep(.010,.004,abs(op.z+.26))+smoothstep(.010,.004,abs(op.z+1.0-max(0.,.62-op.y)*.6));}
+      base*=1.-.8*clamp(seam,0.,1.);
+      if(ax>.78&&abs(op.y-.8)<.014&&(abs(op.z+.14)<.085||abs(op.z+.9)<.085))base=vec3(.03);
+      base*=1.-.7*step(1.86,op.z)*smoothstep(.008,.003,abs(op.y-.715))*step(.5,op.z);
+      vec3 L=normalize(vec3(-.3,.75,.5*uDir));float df=max(dot(N,L),0.);
+      c=base*(.10+.72*df+.30*max(N.y,0.)+.16*max(dot(N,normalize(vec3(.8,.2,.5*uDir))),0.))+env(R)*spec*(fr*.7+.07);
+      c+=base*vec3(1.,.4,.25)*pow(max(dot(N,normalize(vec3(-.35,.1,-1.*uDir))),0.),2.)*.4;
+      if(op.z>1.7){float fz=op.z;
+        // фара-стрела и тонкая линия через весь нос
+        float lx=(ax-.30)/.5;float lamp=step(0.,lx)*step(lx,1.)*step(abs(op.y-.575-.03*lx),.012+.034*lx)*step(1.8,fz);
+        float bar=step(ax,.31)*step(abs(op.y-.575),.0075)*step(2.1,fz);
+        float blade=step(abs(op.y-.575-.03*lx),.005+.011*lx)*lamp;
+        float gi=step(op.y,.455-.05*ax)*step(.315,op.y)*step(ax,.5)*step(2.05,fz);
+        c=mix(c,vec3(.012,.016,.018)+vec3(.07)*step(.62,fract((op.y+ax*.12)*26.)),gi);
+        c=mix(c,vec3(.02,.028,.034)+env(R)*.1,lamp);c+=uHeadI*vec3(1.,.97,.88)*(blade*1.9+bar*1.5);
+        float pl=step(ax,.22)*step(abs(op.y-.5),.04)*step(2.1,fz);c=mix(c,vec3(.8,.82,.78)*.75-.5*step(abs(op.y-.5),.02)*step(fract(ax*15.+.2),.55)*step(ax,.18),pl);
+      }
+      if(op.z<-1.7){float lx=ax/.86;float bar=step(abs(op.y-.79+.05*lx),.010+.024*lx*lx)*smoothstep(-1.9,-1.95,op.z);float dk=step(op.y,.46);
+        c=mix(c,vec3(.016,.02,.022),dk*.95);c=mix(c,vec3(.1,0.,0.),bar);c+=uTail*vec3(1.,.05,.03)*bar*1.3;
+        float pl=step(ax,.24)*step(abs(op.y-.6),.045)*step(op.z,-2.12);c=mix(c,vec3(.8,.82,.78)*.5,pl);}
+    }else if(uKind<1.5){ // гранёные голубые стёкла
+      float df=max(dot(N,normalize(vec3(-.3,.75,.5*uDir))),0.);
+      c=vec3(.07,.50,.56)*(.34+.75*df+.12*N.y)+env(R)*(fr*.8+.10);
+    }else if(uKind>3.5){ // крыша, стойки, зеркала
+      vec3 b2=vec3(.78,.028,.022);float df=max(dot(N,normalize(vec3(-.3,.75,.5*uDir))),0.);
+      c=b2*(.10+.72*df+.30*max(N.y,0.)+.16*max(dot(N,normalize(vec3(.8,.2,.5*uDir))),0.))+env(R)*(fr*.7+.07);
+    }else if(uKind>2.5){c=vec3(.016,.02,.022)+env(R)*(fr*.4+.03);
+    }else{ // колесо
+      float r=length(op.yz),a=atan(op.y,op.z)+uSpin;
+      if(r>.262){c=vec3(.018,.022,.024)+env(R)*fr*.15;}
+      else{float sp=step(.5-.16*smoothstep(.02,.25,.27-r),abs(fract(a*9./6.28318)-.5)*1.);float rim=step(.236,r);float hub=step(r,.055);
+        float m=max(max(sp,rim),hub);c=mix(vec3(.006,.008,.009),vec3(.19,.21,.22)*(.6+.8*max(N.y,0.))+env(R)*.2,m);}
+    }
+    float d=length(wp-uCam);c=mix(c,vec3(.2,.25,.24),1.-exp(-d*d*.00012));gl_FragColor=vec4(c,1.);}`;
+  const pCar = prog(V, CAR, 'car');
+  const pTex = prog(V, H + `uniform sampler2D uS;uniform float uA,uDark;void main(){vec2 t=op.xy*.5+.5;float a=texture2D(uS,vec2(t.x,1.-t.y)).a;
+    vec3 c=mix(vec3(.97,.76,.6),vec3(.98,.97,.9),smoothstep(.1,.85,t.y));gl_FragColor=vec4(c*uDark,a*uA);}`, 'tex');
+  const pGlow = prog(`attribute vec3 p;uniform mat4 uVP;uniform vec3 uC,uRt,uUp;uniform vec2 uSz;varying vec2 v;void main(){v=p.xy;gl_Position=uVP*vec4(uC+uRt*p.x*uSz.x+uUp*p.y*uSz.y,1.);}`,
+    `precision highp float;varying vec2 v;uniform vec3 uCol;uniform float uFl;void main(){float r=length(v);float g=exp(-r*r*7.)*.55+exp(-r*r*70.)*1.2;g+=uFl*exp(-abs(v.y)*55.)*exp(-v.x*v.x*5.)*.55;g*=smoothstep(1.,.6,max(abs(v.x),abs(v.y)));gl_FragColor=vec4(uCol*g,1.);}`, 'glow');
+  const pPole = prog(V, `precision highp float;varying vec3 wp;uniform vec3 uCam;void main(){float d=length(wp-uCam);gl_FragColor=vec4(mix(vec3(.02,.05,.055),vec3(.2,.25,.24),1.-exp(-d*d*.0003)),1.);}`, 'pole');
+  const pDust = prog(`attribute vec3 p;attribute vec3 n;uniform mat4 uVP;uniform vec3 uCam;uniform float uT,uRoad,uPx,uDir;varying float a;void main(){vec3 q=vec3((p.x-.5)*18.+sin(uT*.3+p.z*20.)*.4,p.y*4.+sin(uT*.5+p.x*30.)*.2,uCam.z-uDir*(1.+mod(p.z*26.+uRoad*-uDir*.6,26.)));gl_Position=uVP*vec4(q,1.);gl_PointSize=uPx*(.02+.03*n.x)/max(gl_Position.w,.3);a=smoothstep(26.,12.,gl_Position.w)*smoothstep(.4,2.,gl_Position.w);}`,
+    `precision mediump float;varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.8,.58)*smoothstep(.5,.0,r)*a*.4,1.);}`, 'dust');
+  // ---------- слово за машиной
+  const tex = gl.createTexture();
+  function drawWord() {
+    const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d');
+    x.font = '900 400px Unbounded, "Arial Black", Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
+    const w = x.measureText('ARBITA').width; x.save(); x.translate(1024, 470); x.scale(2000 / w, 1.36); x.fillText('ARBITA', 0, 0); x.restore();
+    gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  }
+  drawWord(); document.fonts?.load('900 100px Unbounded').then(drawWord).catch(() => { });
+  // ---------- кадр
+  const bind = m => { gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12) };
+  const draw = m => { bind(m); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0) };
+  const T = (x, y, z, sx = 1, sy = 1, sz = 1) => new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, sz, 0, x, y, z, 1]);
+  const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) }, mix = (a, b, t) => a + (b - a) * t;
+  function size() { const dpr = Math.min(devicePixelRatio || 1, small ? 1.4 : 1.6), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h } }
+  function render(s) { // s: {mode:'in'|'out', p, t, road, mx, my}
+    size(); gl.viewport(0, 0, cv.width, cv.height);
+    const as = cv.width / cv.height, tall = as < 1 ? Math.min(1.9, 1.05 / as) : 1, p = s.p; let carZ = 0, cam, at, dir = 1, fov = .62;
+    if (s.mode === 'in') {
+      const a = ss(0, .34, p), b = Math.max(0, (p - .26) / .74), zc = 13.5;
+      const th = mix(.62, 0, a) + s.mx * .07 * (1 - a), rad = mix(7.4, zc, a) * mix(tall, 1 + (tall - 1) * .4, a);
+      cam = [Math.sin(th) * rad, mix(1.28, .82, a) + s.my * .12 * (1 - a), Math.cos(th) * rad];
+      at = [mix(as > 1.2 ? -.15 : 0, 0, a), mix(as < 1 ? .95 : .6, .78, a), 0];
+      carZ = Math.pow(b, 2.6) * (cam[2] + .6);
+    } else {
+      dir = -1; const a = ss(0, .5, p);
+      cam = [mix(-2.6, -.3, a) + s.mx * .3, mix(1.15, 1.5, a) + s.my * .1, -6.2 * tall]; carZ = Math.pow(p, 2) * 46; at = [0, mix(.95, 1.25, a), mix(0, 12, a)];
+    }
+    const f = nrm(sub(at, cam)), r = nrm(crs(f, [0, 1, 0])), u = crs(r, f), view = new Float32Array([r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, cam), -dot(u, cam), dot(f, cam), 1]);
+    const VP = mul(persp(fov, as, .08, 220), view), th2 = Math.tan(fov / 2);
+    const road = s.road + (s.mode === 'in' ? -carZ : 0), spin = -(s.road * 1 + carZ) / R;
+    const set = (P) => { gl.useProgram(P.p); gl.uniformMatrix4fv(P.u('uVP'), false, VP); gl.uniform3fv(P.u('uCam'), cam); gl.uniform1f(P.u('uT'), s.t); gl.uniform1f(P.u('uDir'), dir); gl.uniform1f(P.u('uRoad'), -s.road) };
+    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
+    gl.useProgram(pBg.p); gl.uniform3fv(pBg.u('uR'), r.map(v => v * th2 * as)); gl.uniform3fv(pBg.u('uU'), u.map(v => v * th2)); gl.uniform3fv(pBg.u('uF'), f); gl.uniform1f(pBg.u('uT'), s.t); gl.uniform1f(pBg.u('uDir'), dir); gl.depthMask(false); draw(quad); gl.depthMask(true);
+    const headI = 1, car = flip => {
+      set(pCar); gl.uniform1f(pCar.u('uHeadI'), headI); gl.uniform1f(pCar.u('uTail'), s.mode === 'in' ? .9 : 1.2); gl.uniform1f(pCar.u('uSpin'), spin); gl.uniform1f(pCar.u('uClip'), flip ? 1 : 0);
+      const sy = flip ? -1 : 1, bob = Math.sin(s.t * 2.1) * .004;
+      gl.uniform1f(pCar.u('uKind'), 2); for (const x of [-1, 1]) for (const z of [1.38, -1.36]) { gl.uniformMatrix4fv(pCar.u('uM'), false, T(x * .775, sy * R, carZ + z, x, sy, 1)); draw(wheel) }
+      gl.uniformMatrix4fv(pCar.u('uM'), false, T(0, sy * bob, carZ, 1, sy, 1)); gl.uniform1f(pCar.u('uKind'), 0); draw(body); const K = (k, m) => { gl.uniform1f(pCar.u('uKind'), k); draw(m) }; K(4, cabin); K(4, mirror); K(3, trim); K(1, glass);
+    };
+    const word = flip => {
+      if (s.mode !== 'in') return; const D = 6.5, fl = nrm([f[0], 0, f[2]]), cx = at[0] + fl[0] * D, cz = at[2] + fl[2] * D, dist = Math.hypot(cx - cam[0], cz - cam[2]);
+      const W = Math.min(th2 * as * dist * (as < 1 ? .9 : .8), 7.4), hh = W * (as < 1 ? .34 : .235), an = Math.atan2(-fl[0], -fl[2]) * .75, c = Math.cos(an), sn = Math.sin(an), k = flip ? -1 : 1;
+      set(pTex); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(pTex.u('uA'), flip ? .55 : 1); gl.uniform1f(pTex.u('uDark'), flip ? .75 : 1);
+      gl.uniformMatrix4fv(pTex.u('uM'), false, new Float32Array([W * c, 0, -W * sn, 0, 0, k * hh, 0, 0, 0, 0, 1, 0, cx, k * hh * .95, cz, 1])); draw(quad);
+    };
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    word(true); if (!small) car(true); gl.clear(gl.DEPTH_BUFFER_BIT);
+    set(pRoad); gl.uniform1f(pRoad.u('uCarZ'), carZ); gl.uniform2f(pRoad.u('uHead'), 1, s.mode === 'in' ? .4 : 1.2);
+    gl.uniformMatrix4fv(pRoad.u('uM'), false, new Float32Array([90, 0, 0, 0, 0, 0, 160, 0, 0, 1, 0, 0, cam[0], 0, cam[2] - dir * 120, 1])); draw(quad);
+    word(false);
+    // столбы
+    set(pPole); const off = ((s.road % 18) + 18) % 18, poles = [];
+    for (let i = -1; i < 7; i++) for (const x of [-7.4, 7.4]) { const z = cam[2] - dir * (i * 18 + (dir > 0 ? 18 - off : off) - 4); poles.push([x, z]); gl.uniformMatrix4fv(pPole.u('uM'), false, T(x, 3, z, .045, 3, 1)); draw(quad); gl.uniformMatrix4fv(pPole.u('uM'), false, T(x - Math.sign(x) * .6, 5.95, z, .62, .035, 1)); draw(quad) }
+    gl.disable(gl.BLEND); car(false);
+    // свечение
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    gl.useProgram(pGlow.p); gl.uniformMatrix4fv(pGlow.u('uVP'), false, VP); gl.uniform3fv(pGlow.u('uRt'), r); gl.uniform3fv(pGlow.u('uUp'), u);
+    const glow = (c, col, w, h, fl) => { gl.uniform3fv(pGlow.u('uC'), c); gl.uniform3fv(pGlow.u('uCol'), col); gl.uniform2f(pGlow.u('uSz'), w, h); gl.uniform1f(pGlow.u('uFl'), fl); draw(quad) };
+    for (const [x, z] of poles) glow([x - Math.sign(x) * 1.15, 5.9, z], [.9, .55, .26], 1.1, 1.1, 0);
+    const face = nrm(sub(cam, [0, .6, carZ + 2.2])), hd = Math.max(0, face[2]), tl = Math.max(0, -face[2]), near = s.mode === 'in' ? ss(.45, 1, p) : 0;
+    gl.disable(gl.DEPTH_TEST);
+    if (hd > 0) for (const x of [-.56, .56]) glow([x, .59, carZ + 2.16], [1, .93, .74].map(v => v * (.45 + .55 * near) * hd * hd), .8 + near * 1.6, .62 + near * 1.6, .7 + near);
+    if (tl > 0) for (const x of [-.6, .6]) glow([x, .78, carZ - 2.15], [1, .1, .05].map(v => v * .5 * tl), 1, .5, 1);
+    gl.enable(gl.DEPTH_TEST);
+    set(pDust); gl.uniform1f(pDust.u('uPx'), cv.height); bind(dust); gl.drawArrays(gl.POINTS, 0, ND);
+    gl.depthMask(true);
+  }
+  return { render };
+})();
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) };
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ============ география ============ */
+const N14 = 256 * 16384;
+const proj = (la, lo) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * N14, (.5 - Math.log((1 + s) / (1 - s)) / 4 / Math.PI) * N14] };
+const unproj = (x, y) => [Math.atan(Math.sinh(Math.PI * (1 - 2 * y / N14))) * 180 / Math.PI, x / N14 * 360 - 180];
+const hav = (a, b) => { const k = Math.PI / 180, x = (b[1] - a[1]) * k * Math.cos((a[0] + b[0]) / 2 * k), y = (b[0] - a[0]) * k; return Math.hypot(x, y) * 6371000 };
+const inMap = p => { const [x, y] = proj(p[0], p[1]); return x > MAP.X0 + 20 && y > MAP.Y0 + 20 && x < MAP.X0 + MAP.W - 20 && y < MAP.Y0 + MAP.H - 20 };
+const STN = [], byName = {};
+LINES.forEach((l, li) => { l.st = l.s.split(';').map((r, i) => { const [name, la, lo] = r.split('|'), s = { id: STN.length, name, p: [+la, +lo], li, i }; STN.push(s); byName[name] = s; return s }) });
+const PLACES = PLACES_RAW.split('\n').map(r => { const [name, la, lo, al] = r.split('|'); return { name, p: [+la, +lo], al: al || '', kind: 'place' } })
+  .concat(STN.map(s => ({ name: 'Метро ' + s.name, p: s.p, al: LINES[s.li].name, kind: 'metro', li: s.li })));
+
+/* ============ поиск мест ============ */
+const norm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[«»"().,!?;:№]/g, ' ').replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+const stem = w => w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w;
+const STOP = new Set('в на от до из с со к ко и или у по мне как через метро маршрут доехать добраться дойти проехать улица имени ташкент ташкента ташкенте ташкентский ташкентская узбекистана нужно надо хочу где мой моего район парк музей университет театр институт'.split(' '));
+PLACES.forEach(p => { p.n = norm(p.name + ' ' + p.al); const own = norm(p.name.replace(/^Метро /, '')).split(' '); p.toks = p.n.split(' ').filter(t => t.length > 2 && !STOP.has(t) && !t.startsWith('ташкент')).map(w => [w, own.includes(w)]) });
+function suggest(q, n = 7) {
+  q = norm(q); if (!q) return []; const ts = q.split(' ');
+  return PLACES.map(p => { let sc = 0; for (const t of ts) { let b = 0; for (const w of p.n.split(' ')) { if (w.startsWith(t)) b = Math.max(b, 3); else if (t.length > 3 && w.startsWith(stem(t))) b = Math.max(b, 2) } if (!b) return [0, p]; sc += b } return [sc + (p.n.startsWith(q) ? 2 : 0) + (p.kind === 'place' ? .5 : 0), p] }).filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(a => a[1]);
+}
+function findPlaces(text) { // все места, названные в свободном тексте, по порядку
+  const t = ' ' + norm(text) + ' ', words = t.trim().split(' '), hits = [];
+  for (const p of PLACES) {
+    let len = 0, first = 1e9, last = -1, miss = 0;
+    for (const [w, own] of p.toks) { const s = stem(w), i = words.findIndex(x => x.length > 2 && Math.abs(x.length - w.length) < 5 && (x.startsWith(s) || (x.length > 4 && w.startsWith(stem(x))))); if (i >= 0) { len += s.length; first = Math.min(first, i); last = Math.max(last, i) } else if (own) miss += 2 }
+    if (len > 3) { const near = words.slice(Math.max(0, first - 2), first).some(w => w.startsWith('метро') || w.startsWith('станц')); hits.push({ p, first, last, sc: len - miss + (p.kind === 'metro' ? (near ? 5 : t.includes(' метро ') ? 1 : -.5) : 0) }) }
+  }
+  hits.sort((a, b) => b.sc - a.sc); const out = [];
+  for (const h of hits) if (!out.some(o => h.first <= o.last && h.last >= o.first)) out.push(h);
+  out.sort((a, b) => a.first - b.first);
+  for (const h of out) { let pre = ''; for (let i = h.first - 1; i >= Math.max(0, h.first - 3); i--) if (/^(от|из|с|со|до|к|ко|в|во|на)$/.test(words[i])) { pre = words[i]; break } h.role = /^(от|из|с|со)$/.test(pre) ? 'from' : /^(до|к|ко|в|во|на)$/.test(pre) ? 'to' : '' }
+  return out;
+}
+const nearest = p => { let b = null, d = 1e9; for (const q of PLACES) { const h = hav(p, q.p); if (h < d) { d = h; b = q } } return d < 130 ? b.name : d < 1500 ? 'Точка рядом: ' + b.name : `Точка ${p[0].toFixed(4)}, ${p[1].toFixed(4)}` };
+
+/* ============ дорожная сеть ============ */
+const GW = MAP.W >> 1, GH = MAP.H >> 1; let GRID = null, gridReady;
+const loadGrid = () => gridReady || (gridReady = assetsReady.then(() => new Promise((ok, no) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = GW; c.height = GH; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, GW, GH).data; GRID = new Uint8Array(GW * GH); for (let i = 0; i < GRID.length; i++) GRID[i] = Math.round(d[i * 4] / 40); ok() }; im.onerror = no; im.src = asset('grid.png') })));
+const toCell = p => { const [x, y] = proj(p[0], p[1]); return [clamp(((x - MAP.X0) / 2) | 0, 1, GW - 2), clamp(((y - MAP.Y0) / 2) | 0, 1, GH - 2)] };
+const CELL = 2 * 9.554629 * Math.cos(41.3 * Math.PI / 180);
+// классы: 0 без дороги, 1 вода, 2 местная, 3 улица, 4 проспект, 5 магистраль
+const COST = { walk: [5, 60, 1, 1.02, 1.08, 1.5], bike: [9, 80, 1.12, 1, 1.3, 3.2], car: [30, 400, 2.9, 1.65, 1.35, 1], bus: [30, 400, 3.4, 1.15, 1, 1.15] };
+const KMH = { walk: [3.5, 1, 4.8, 4.8, 4.7, 4.5], bike: [7, 2, 14, 16, 16, 16], car: [8, 5, 19, 31, 36, 54], bus: [6, 5, 12, 18, 20, 26] };
+function snap(c) { let best = c, bd = 1e9; for (let r = 0; r < 40; r++) { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx += (Math.abs(dy) === r ? 1 : 2 * r || 1)) { const x = c[0] + dx, y = c[1] + dy; if (x < 1 || y < 1 || x >= GW - 1 || y >= GH - 1) continue; const k = GRID[y * GW + x]; if (k >= 2) { const d = dx * dx + dy * dy - (k > 2 ? 2 : 0); if (d < bd) { bd = d; best = [x, y] } } } if (bd < 1e9 && r * r > bd) break } return best }
+let G, PAR; const SCAN = { pts: [], count: 0 };
+async function astar(mode, A, B, onScan) {
+  await loadGrid(); const s = snap(toCell(A)), t = snap(toCell(B)), cost = COST[mode], n = GW * GH;
+  if (!G) { G = new Float32Array(n); PAR = new Int8Array(n) } G.fill(1e9); PAR.fill(-1);
+  const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1], DD = [1, 1.414, 1, 1.414, 1, 1.414, 1, 1.414], tx = t[0], ty = t[1], goal = ty * GW + tx, start = s[1] * GW + s[0];
+  let cap = 1 << 16, hk = new Float32Array(cap), hv = new Int32Array(cap), hn = 0;
+  const push = (k, v) => { if (hn === cap) { cap *= 2; const a = new Float32Array(cap), b = new Int32Array(cap); a.set(hk); b.set(hv); hk = a; hv = b } let i = hn++; while (i) { const p = (i - 1) >> 1; if (hk[p] <= k) break; hk[i] = hk[p]; hv[i] = hv[p]; i = p } hk[i] = k; hv[i] = v };
+  const pop = () => { const v = hv[0], k = hk[--hn], w = hv[hn]; let i = 0; for (; ;) { let c = 2 * i + 1; if (c >= hn) break; if (c + 1 < hn && hk[c + 1] < hk[c]) c++; if (hk[c] >= k) break; hk[i] = hk[c]; hv[i] = hv[c]; i = c } hk[i] = k; hv[i] = w; return v };
+  const H = (x, y) => { const a = Math.abs(x - tx), b = Math.abs(y - ty); return (Math.max(a, b) + .414 * Math.min(a, b)) * 1.12 };
+  G[start] = 0; push(H(s[0], s[1]), start); const base = SCAN.count; let steps = 0, t0 = performance.now(), found = false; const closed = new Uint8Array(n);
+  while (hn) {
+    const v = pop(); if (closed[v]) continue; closed[v] = 1; if (v === goal) { found = true; break }
+    const x = v % GW, y = (v / GW) | 0, g = G[v]; if (x < 1 || y < 1 || x >= GW - 1 || y >= GH - 1) continue;
+    if (onScan && (steps & 15) === 0) SCAN.pts.push(x, y);
+    for (let d = 0; d < 8; d++) { const w = v + DX[d] + DY[d] * GW; if (closed[w]) continue; const ng = g + DD[d] * cost[GRID[w]]; if (ng < G[w]) { G[w] = ng; PAR[w] = d; push(ng + H(x + DX[d], y + DY[d]), w) } }
+    if ((++steps & 1023) === 0 && performance.now() - t0 > 14) { SCAN.count = base + steps; onScan && onScan(); await sleep(0); t0 = performance.now() }
+  }
+  SCAN.count = base + steps; if (!found) return null; const cells = []; let v = goal; while (v !== start) { cells.push(v); const d = PAR[v]; v -= DX[d] + DY[d] * GW } cells.push(start); cells.reverse();
+  // длина по сглаженной линии, время по классам дорог
+  const xy = cells.map(c => [c % GW, (c / GW) | 0]), sm = xy.map((_, i) => { let a = 0, b = 0, k = 0; for (let j = Math.max(0, i - 3); j <= Math.min(xy.length - 1, i + 3); j++) { a += xy[j][0]; b += xy[j][1]; k++ } return [a / k, b / k] });
+  const seg = [0, 0, 0, 0, 0, 0]; let m = 0; for (let i = 1; i < sm.length; i++) { const d = Math.hypot(sm[i][0] - sm[i - 1][0], sm[i][1] - sm[i - 1][1]) * CELL; m += d; seg[GRID[cells[i]]] += d }
+  return { m, seg, line: simplify(sm.map(p => [MAP.X0 + p[0] * 2 + 1, MAP.Y0 + p[1] * 2 + 1]), 1.1) };
+}
+function simplify(p, e) { if (p.length < 3) return p; const keep = new Uint8Array(p.length); keep[0] = keep[p.length - 1] = 1; const st = [[0, p.length - 1]]; while (st.length) { const [a, b] = st.pop(); let m = 0, k = 0; const dx = p[b][0] - p[a][0], dy = p[b][1] - p[a][1], l = Math.hypot(dx, dy) || 1; for (let i = a + 1; i < b; i++) { const d = Math.abs((p[i][0] - p[a][0]) * dy - (p[i][1] - p[a][1]) * dx) / l; if (d > m) { m = d; k = i } } if (m > e) { keep[k] = 1; st.push([a, k], [k, b]) } } return p.filter((_, i) => keep[i]) }
+
+/* ============ время и загрузка ============ */
+const LOAD = [1, 1, 1, 1, 1, 1.03, 1.12, 1.42, 1.72, 1.55, 1.32, 1.27, 1.32, 1.36, 1.32, 1.36, 1.52, 1.76, 1.86, 1.6, 1.32, 1.16, 1.07, 1.02];
+const tashkentNow = () => { const d = new Date(Date.now() + 5 * 36e5); return { h: d.getUTCHours(), m: d.getUTCMinutes(), wd: d.getUTCDay() } };
+const peak = h => (h >= 7 && h < 10) || (h >= 17 && h < 20);
+const tm = (mode, r, h) => { let t = 0; r.seg.forEach((d, i) => { const k = (mode === 'car' || mode === 'bus') && i > 2 ? 1 + (LOAD[h] - 1) * (mode === 'bus' ? .7 : 1) : 1; t += d / 1000 / KMH[mode][i] * 60 * k }); return t };
+const fmt = m => { m = Math.max(1, Math.round(m)); return m < 60 ? m + ' мин' : Math.floor(m / 60) + ' ч ' + (m % 60 ? m % 60 + ' мин' : '') }, km = m => m < 950 ? Math.round(m / 10) * 10 + ' м' : (m / 1000).toFixed(1).replace('.', ',') + ' км';
+const plural = (n, a, b, c) => { const d = n % 10, e = n % 100; return d === 1 && e !== 11 ? a : d > 1 && d < 5 && (e < 12 || e > 14) ? b : c };
+
+/* ============ метро ============ */
+const xf = {}; XFER.forEach(([a, b]) => { const i = byName[a].id, j = byName[b].id; (xf[i] = xf[i] || []).push(j); (xf[j] = xf[j] || []).push(i) });
+const ride = (a, b) => hav(a.p, b.p) * 1.06 / 1000 / 46 * 60 + .6;
+function metroPlan(A, B, h, acc) {
+  const pk = peak(h), wait = li => LINES[li].hw[pk ? 0 : 1] / 2, acs = (p, s) => { const d = hav(p, s.p) * 1.3, w = d / 1000 / (acc ? 3.6 : 4.8) * 60, b = 8 + d / 1000 / 18 * 60 * (1 + (LOAD[h] - 1) * .6); return (d > 1500 && b < w) ? { t: b, d, by: 'bus' } : { t: w, d, by: 'walk' } };
+  const ok = s => !acc || LIFT[s.name], n = STN.length, D = Array(n).fill(1e9), P = Array(n).fill(null), done = Array(n).fill(false), ac = STN.map(s => acs(A, s)), eg = STN.map(s => acs(B, s));
+  STN.forEach(s => { if (ok(s)) { D[s.id] = ac[s.id].t + 2 + wait(s.li) } });
+  for (; ;) { let u = -1; for (let i = 0; i < n; i++) if (!done[i] && D[i] < 1e9 && (u < 0 || D[i] < D[u])) u = i; if (u < 0) break; done[u] = true; const s = STN[u], L = LINES[s.li].st; for (const k of [-1, 1]) { const v = L[s.i + k]; if (v && D[u] + ride(s, v) < D[v.id]) { D[v.id] = D[u] + ride(s, v); P[v.id] = u } } if (!acc) for (const j of xf[u] || []) { const t = 3.5 + wait(STN[j].li); if (D[u] + t < D[j]) { D[j] = D[u] + t; P[j] = u } } }
+  let e = -1, bt = 1e9; STN.forEach(s => { if (ok(s) && P[s.id] != null && D[s.id] + eg[s.id].t + 1.5 < bt) { bt = D[s.id] + eg[s.id].t + 1.5; e = s.id } });
+  if (e < 0) return null; const ch = []; for (let v = e; v != null; v = P[v]) ch.push(STN[v]); ch.reverse();
+  const legs = []; let cur = [ch[0]]; for (let i = 1; i < ch.length; i++) { if (ch[i].li !== ch[i - 1].li) { if (cur.length > 1) legs.push(cur); cur = [ch[i]] } else cur.push(ch[i]) } if (cur.length > 1) legs.push(cur);
+  if (!legs.length) return null; const f = legs[0][0], l = legs.at(-1).at(-1);
+  return { t: bt, legs, in: { s: f, ...ac[f.id] }, out: { s: l, ...eg[l.id] }, stops: legs.reduce((a, x) => a + x.length - 1, 0) };
+}
+
+/* ============ расчёт поездки ============ */
+const MODES = { metro: { n: 'Метро', i: 'metro', c: '#2468c9' }, bus: { n: 'Автобус', i: 'bus', c: '#c2410c' }, car: { n: 'Машина', i: 'car', c: '#d83a34' }, bike: { n: 'Велосипед', i: 'bike', c: '#0f8a7a' }, walk: { n: 'Пешком', i: 'walk', c: '#3d4f52' } };
+async function plan(A, B, h, acc, onScan) {
+  SCAN.pts.length = 0; SCAN.count = 0; const R = [], sc = onScan && (() => onScan());
+  const m = metroPlan(A, B, h, acc), car = await astar('car', A, B, sc), walk = await astar('walk', A, B, sc);
+  const bike = acc ? null : await astar('bike', A, B, sc), bus = await astar('bus', A, B, sc);
+  if (m) {
+    const a = await astar(m.in.by === 'bus' ? 'bus' : 'walk', A, m.in.s.p), b = await astar(m.out.by === 'bus' ? 'bus' : 'walk', m.out.s.p, B);
+    const legT = (r, x) => r ? (x.by === 'bus' ? 8 + tm('bus', r, h) : tm('walk', r, h) * (acc ? 1.33 : 1)) : x.t, ta = legT(a, m.in), tb = legT(b, m.out), t = m.t - m.in.t - m.out.t + ta + tb;
+    const st = [{ i: m.in.by === 'bus' ? 'bus' : 'walk', t: (m.in.by === 'bus' ? 'Автобусом' : acc ? 'По тротуару' : 'Пешком') + ' до станции «' + m.in.s.name + '»', s: fmt(ta) + ', ' + km(a ? a.m : m.in.d) }];
+    m.legs.forEach((L, i) => { const l = LINES[L[0].li]; if (i) st.push({ i: 'swap', t: 'Пересадка на «' + L[0].name + '»', s: l.name + ' линия, около 4 мин' }); const n = L.length - 1; st.push({ i: 'metro', c: l.c, t: '«' + L[0].name + '» → «' + L.at(-1).name + '»', s: `${l.name} линия, ${n} ${plural(n, 'остановка', 'остановки', 'остановок')}; в сторону «${(L[1].i > L[0].i ? l.st.at(-1) : l.st[0]).name}»` }) });
+    st.push({ i: m.out.by === 'bus' ? 'bus' : 'walk', t: (m.out.by === 'bus' ? 'Автобусом' : acc ? 'По тротуару' : 'Пешком') + ' до места', s: fmt(tb) + ', ' + km(b ? b.m : m.out.d) });
+    const ln = [{ line: a ? a.line : [proj(...A), proj(...m.in.s.p)], c: m.in.by === 'bus' ? MODES.bus.c : MODES.walk.c, dash: m.in.by !== 'bus' }, ...m.legs.map(L => ({ line: L.map(s => proj(...s.p)), c: LINES[L[0].li].c })), { line: b ? b.line : [proj(...m.out.s.p), proj(...B)], c: m.out.by === 'bus' ? MODES.bus.c : MODES.walk.c, dash: m.out.by !== 'bus' }];
+    const tr = m.legs.length - 1, wb = m.in.by === 'bus' || m.out.by === 'bus';
+    R.push({ k: 'metro', t, sub: (tr ? tr + ' ' + plural(tr, 'пересадка', 'пересадки', 'пересадок') : 'без пересадок') + (wb ? ', с автобусом' : ''), price: wb ? 'от 2 500 сум' : '2 500 сум', steps: st, ln, note: acc ? 'На этих станциях сообщалось о лифтах или подъёмниках, но они не всегда работают. Уточните перед выездом.' : 'Интервал поездов учтён по линии и часу. Вне часа пик он взят приблизительно.' });
+  }
+  if (bus) { const t = 10 + tm('bus', bus, h); R.push({ k: 'bus', t: acc ? t + 3 : t, sub: km(bus.m) + ', с ожиданием', price: '2 500 сум', ln: [{ line: bus.line, c: MODES.bus.c }], steps: [{ i: 'walk', t: 'Дойти до остановки и дождаться автобуса', s: 'около 10 мин' }, { i: 'bus', t: 'Ехать по основным улицам', s: fmt(tm('bus', bus, h)) + ', ' + km(bus.m) }], note: 'Это оценка времени по дорогам. Номер маршрута проверьте на табло остановки' + (acc ? ' и выбирайте низкопольный автобус.' : '.') }) }
+  if (car) { const t = 4 + tm('car', car, h), free = 4 + tm('car', car, 3); R.push({ k: 'car', t, sub: km(car.m) + (t - free > 1.5 ? ', +' + fmt(t - free) + ' из-за потока' : ', дорога свободна'), price: '', ln: [{ line: car.line, c: MODES.car.c }], steps: [{ i: 'car', t: 'Ехать ' + km(car.m), s: fmt(t - 4) + ' в движении при обычной загрузке на ' + h + ':00' }, { i: 'pin', t: 'Подача или парковка', s: 'около 4 мин' }], note: 'Загрузка дорог взята типичная для этого часа, а не по живым датчикам. Одностороннее движение не учтено.' }) }
+  if (bike) R.push({ k: 'bike', t: 2 + tm('bike', bike, h), sub: km(bike.m) + ', в обход магистралей', price: '', ln: [{ line: bike.line, c: MODES.bike.c }], steps: [{ i: 'bike', t: 'Ехать ' + km(bike.m) + ' по улицам поменьше', s: fmt(tm('bike', bike, h)) }], note: 'Маршрут избегает магистралей. Выделенные полосы есть не везде.' });
+  if (walk) R.push({ k: 'walk', t: tm('walk', walk, h) * (acc ? 1.33 : 1), sub: km(walk.m), price: '', ln: [{ line: walk.line, c: MODES.walk.c, dash: 1 }], steps: [{ i: 'walk', t: (acc ? 'Двигаться ' : 'Идти ') + km(walk.m), s: fmt(tm('walk', walk, h) * (acc ? 1.33 : 1)) }], note: acc ? 'Бордюры и подземные переходы на карте не отмечены. Закладывайте запас времени.' : '' });
+  R.sort((a, b) => a.t - b.t); const pub = R.find(r => r.k !== 'car'); R.forEach(r => r.tag = ''); if (R[0]) R[0].tag = 'Быстрее всего'; if (pub && pub !== R[0]) pub.tag = 'Быстрее без машины';
+  return R;
+}
+
+/* ============ карта ============ */
+const asset = n => window.ASSETS && window.ASSETS[n];
+const assetsReady = window.ASSETS ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'assets.js'; s.onload = ok; s.onerror = no; document.body.append(s) });
+class CityMap {
+  constructor(el) {
+    this.el = el; this.b = el.querySelector('.mb'); this.o = el.querySelector('.mo'); this.bx = this.b.getContext('2d'); this.ox = this.o.getContext('2d');
+    [this.cx, this.cy] = proj(41.3085, 69.262); this.z = 12.6; this.tiles = new Map(); this.A = this.B = this.me = null; this.route = null; this.rt = 0; this.scan = 0; this.metro = true; this.live = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? 1 : 0; this.fail = 0;
+    this.scv = document.createElement('canvas'); this.scv.width = GW / 2; this.scv.height = GH / 2; this.sx = this.scv.getContext('2d'); this.sn = 0; this.events(); new ResizeObserver(() => this.size()).observe(el); this.size();
+  }
+  size() { this.w = this.el.clientWidth; this.h = this.el.clientHeight; this.d = Math.min(devicePixelRatio || 1, 2); for (const c of [this.b, this.o]) { c.width = this.w * this.d; c.height = this.h * this.d } this.dirty() }
+  dirty() { if (!this.q) { this.q = 1; requestAnimationFrame(t => { this.q = 0; this.draw(t) }) } }
+  get k() { return 2 ** (this.z - 14) }
+  scr(x, y) { return [(x - this.cx) * this.k + this.w / 2 + (this.ox0 || 0), (y - this.cy) * this.k + this.h / 2 + (this.oy0 || 0)] }
+  wld(x, y) { return [(x - this.w / 2 - (this.ox0 || 0)) / this.k + this.cx, (y - this.h / 2 - (this.oy0 || 0)) / this.k + this.cy] }
+  bound() { this.z = clamp(this.z, Math.max(10.6, Math.log2(Math.max(this.w / MAP.W, this.h / MAP.H)) + 14), this.live ? 18 : 16.5); const hw = this.w / 2 / this.k, hh = this.h / 2 / this.k, ax = (this.ox0 || 0) / this.k, ay = (this.oy0 || 0) / this.k; this.cx = clamp(this.cx, MAP.X0 + hw + ax, MAP.X0 + MAP.W - hw + ax); this.cy = clamp(this.cy, MAP.Y0 + hh + ay, MAP.Y0 + MAP.H - hh + ay) }
+  tile(key, src, live) { if (!src) return { ok: 0 }; let t = this.tiles.get(key); if (!t) { t = new Image(); t.ok = 0; t.onload = () => { t.ok = 1; this.dirty() }; t.onerror = () => { if (live && ++this.fail > 2) this.live = 0 }; t.src = src; this.tiles.set(key, t); if (this.tiles.size > 420) { const f = this.tiles.keys().next().value; this.tiles.delete(f) } } return t }
+  layer(L) {
+    const f = 2 ** (14 - L), S = 512 * f, k = this.k, [x0, y0] = this.wld(0, 0), [x1, y1] = this.wld(this.w, this.h), a0 = Math.max(x0, MAP.X0), b0 = Math.max(y0, MAP.Y0), a1 = Math.min(x1, MAP.X0 + MAP.W - 1), b1 = Math.min(y1, MAP.Y0 + MAP.H - 1), c = this.bx;
+    for (let ty = Math.floor(b0 / S); ty <= Math.floor(b1 / S); ty++) for (let tx = Math.floor(a0 / S); tx <= Math.floor(a1 / S); tx++) { const key = `${L}_${tx}_${ty}`, t = this.tile(key, asset('tiles/' + key + '.webp')); if (t.ok) { const [px, py] = this.scr(tx * S, ty * S); c.drawImage(t, px, py, S * k + .6, S * k + .6) } }
+  }
+  draw(t) {
+    this.bound(); const c = this.bx; c.setTransform(this.d, 0, 0, this.d, 0, 0); c.fillStyle = '#e4e4e2'; c.fillRect(0, 0, this.w, this.h); c.imageSmoothingQuality = 'high';
+    const L = clamp(Math.ceil(this.z + (this.d > 1 ? .4 : -.35)), 11, 14); this.layer(11); if (L > 12) this.layer(L - 1); if (L > 11) this.layer(L);
+    if (this.live && this.z > 14.2) { const Z = clamp(Math.ceil(this.z - .2), 15, 18), S = 256 / 2 ** (Z - 14), [x0, y0] = this.wld(0, 0), [x1, y1] = this.wld(this.w, this.h); for (let y = Math.floor(y0 / S); y <= Math.floor(y1 / S); y++) for (let x = Math.floor(x0 / S); x <= Math.floor(x1 / S); x++) { const im = this.tile(`o${Z}_${x}_${y}`, `https://tile.openstreetmap.org/${Z}/${x}/${y}.png`, 1); if (im.ok) { const [px, py] = this.scr(x * S, y * S); c.drawImage(im, px, py, S * this.k + .5, S * this.k + .5) } } }
+    this.over(t);
+  }
+  path(c, P) { c.beginPath(); P.forEach((p, i) => { const [x, y] = this.scr(p[0], p[1]); i ? c.lineTo(x, y) : c.moveTo(x, y) }) }
+  over(t) {
+    const c = this.ox, d = this.d; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, this.w, this.h); c.lineCap = c.lineJoin = 'round';
+    if (this.scan > 0) { // волна поиска: реально проверенные участки дорог
+      for (; this.sn < SCAN.pts.length; this.sn += 2) { this.sx.fillStyle = '#0aa695'; this.sx.fillRect(SCAN.pts[this.sn] / 2 - 1, SCAN.pts[this.sn + 1] / 2 - 1, 2.4, 2.4) }
+      c.globalAlpha = this.scan * .62; const [a, b] = this.scr(MAP.X0, MAP.Y0); c.drawImage(this.scv, a, b, GW * 2 * this.k, GH * 2 * this.k); c.globalAlpha = 1;
+    }
+    if (this.metro) { const fade = this.route ? .5 : 1; c.globalAlpha = fade; for (const l of LINES) { this.path(c, l.st.map(s => proj(...s.p))); c.strokeStyle = '#fff'; c.lineWidth = 6; c.stroke(); c.strokeStyle = l.c; c.lineWidth = 3.2; c.stroke() }
+      for (const s of STN) { const [x, y] = this.scr(...proj(...s.p)); if (x < -60 || y < -20 || x > this.w + 60 || y > this.h + 20) continue; c.beginPath(); c.arc(x, y, this.z > 12.6 ? 5 : 3.4, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = LINES[s.li].c; c.stroke(); if (this.z > 13.1) { c.font = '600 13px "Golos Text",system-ui,sans-serif'; c.lineWidth = 4; c.strokeStyle = '#fff'; c.strokeText(s.name, x + 9, y + 4.5); c.fillStyle = '#10282c'; c.fillText(s.name, x + 9, y + 4.5) } } c.globalAlpha = 1 }
+    let more = false;
+    if (this.route) {
+      const all = this.route.ln, tot = all.map(s => s.line.reduce((a, p, i) => i ? a + Math.hypot(p[0] - s.line[i - 1][0], p[1] - s.line[i - 1][1]) : 0, 0)), sum = tot.reduce((a, b) => a + b, 0) || 1;
+      if (!this.rs) this.rs = t; const pr = RM ? 1 : clamp((t - this.rs) / 1100, 0, 1), e = 1 - (1 - pr) ** 3; if (pr < 1) more = true; let left = sum * e;
+      for (let i = 0; i < all.length; i++) { if (left <= 0) break; const s = all[i], L = tot[i], cut = Math.min(1, left / (L || 1)); left -= L; const P = cut < 1 ? part(s.line, L * cut) : s.line; this.path(c, P); c.setLineDash([]); c.strokeStyle = '#fff'; c.lineWidth = 11; c.stroke(); if (s.dash) c.setLineDash([.5, 9]); c.strokeStyle = s.c; c.lineWidth = s.dash ? 6.5 : 6; c.stroke(); c.setLineDash([]) }
+      // транспорт едет по маршруту
+      if (pr >= 1 && !RM) { const q = ((t - this.rs - 1100) / 9000) % 1; let D = sum * q, i = 0; while (i < all.length - 1 && D > tot[i]) D -= tot[i++]; const pp = part(all[i].line, D).at(-1), [x, y] = this.scr(...pp); c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#10282c'; c.stroke(); more = this.vis }
+    }
+    if (this.me) { const [x, y] = this.scr(...proj(...this.me.p)), r = Math.max(14, (this.me.acc || 20) / 7.18 * this.k), pu = RM ? .5 : (t / 1600) % 1; c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = 'rgba(36,104,201,.16)'; c.fill(); c.beginPath(); c.arc(x, y, 9 + pu * 18, 0, 7); c.strokeStyle = `rgba(36,104,201,${.6 * (1 - pu)})`; c.lineWidth = 2; c.stroke(); c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = '#2468c9'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); if (!RM) more = more || this.vis }
+    for (const [p, l, col] of [[this.A, 'А', '#0f8a7a'], [this.B, 'Б', '#d83a34']]) if (p) { const [x, y] = this.scr(...proj(...p)); c.fillStyle = 'rgba(10,30,34,.28)'; c.beginPath(); c.ellipse(x, y + 1, 9, 3.5, 0, 0, 7); c.fill(); c.beginPath(); c.arc(x, y - 27, 16, Math.PI * .82, Math.PI * .18); c.quadraticCurveTo(x + 6, y - 9, x, y); c.quadraticCurveTo(x - 6, y - 9, x - 15, y - 18); c.closePath(); c.fillStyle = col; c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.stroke(); c.fillStyle = '#fff'; c.font = '700 15px "Golos Text",system-ui,sans-serif'; c.textAlign = 'center'; c.fillText(l, x, y - 21.5); c.textAlign = 'left' }
+    if (more && this.vis) this.animate();
+  }
+  animate() { if (!this.aq) { this.aq = 1; requestAnimationFrame(t => { this.aq = 0; this.over(t) }) } }
+  clearScan() { this.sx.clearRect(0, 0, this.scv.width, this.scv.height); this.sn = 0 }
+  fly(x, y, z) { const a = [this.cx, this.cy, this.z], t0 = performance.now(), D = RM ? 1 : 620; const f = t => { const e = 1 - (1 - clamp((t - t0) / D, 0, 1)) ** 3; this.cx = a[0] + (x - a[0]) * e; this.cy = a[1] + (y - a[1]) * e; this.z = a[2] + (z - a[2]) * e; this.dirty(); if (e < 1 && this.fl === f) requestAnimationFrame(f) }; this.fl = f; requestAnimationFrame(f) }
+  fit(P) { const xs = P.map(p => p[0]), ys = P.map(p => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), w = this.w - 2 * Math.abs(this.ox0 || 0) - 110, h = this.h - (this.h > 560 ? 260 : 150); this.fly((a + b) / 2, (c + d) / 2, clamp(14 + Math.log2(Math.min(w / (b - a + 1), h / (d - c + 1))), 11, 14.6)) }
+  zoomAt(x, y, dz) { const [a, b] = this.wld(x, y); this.z += dz; this.bound(); const [c, d] = this.wld(x, y); this.cx += a - c; this.cy += b - d; this.dirty() }
+  setOn(v) { this.on = v; this.el.classList.toggle('on', v) }
+  events() {
+    const el = this.o, pt = new Map(); let mv = 0, last, pd = 0, vx = 0, vy = 0;
+    el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; pt.set(e.pointerId, [e.offsetX, e.offsetY]); mv = 0; vx = vy = 0; this.fl = null; last = [e.offsetX, e.offsetY]; if (e.pointerType === 'mouse' || this.on) el.setPointerCapture(e.pointerId); pd = 0 });
+    el.addEventListener('pointermove', e => { const p = pt.get(e.pointerId); if (!p) return; const dx = e.offsetX - p[0], dy = e.offsetY - p[1]; mv += Math.abs(dx) + Math.abs(dy); if (pt.size === 1) { vx = dx; vy = dy; this.cx -= dx / this.k; this.cy -= dy / this.k; this.dirty() } pt.set(e.pointerId, [e.offsetX, e.offsetY]); if (pt.size === 2) { const [a, b] = [...pt.values()], D = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pd) this.zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.log2(D / pd)); pd = D } });
+    const up = e => { if (!pt.has(e.pointerId)) return; pt.delete(e.pointerId); pd = 0; if (e.type === 'pointerup' && mv < 8) { if (!this.on) this.setOn(true); this.tap && this.tap(e.offsetX, e.offsetY) } else if (!pt.size && !RM && Math.hypot(vx, vy) > 3) { const g = () => { if (pt.size || this.fl) return; vx *= .92; vy *= .92; this.cx -= vx / this.k; this.cy -= vy / this.k; this.dirty(); if (Math.hypot(vx, vy) > .4) requestAnimationFrame(g) }; g() } };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', e => { if (!this.on && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); this.fl = null; this.zoomAt(e.offsetX, e.offsetY, -clamp(e.deltaY, -120, 120) / 260) }, { passive: false });
+    el.addEventListener('dblclick', e => this.zoomAt(e.offsetX, e.offsetY, .8));
+    this.el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') this.setOn(false) });
+    document.addEventListener('pointerdown', e => { if (!this.el.contains(e.target)) this.setOn(false) });
+    new IntersectionObserver(a => { this.vis = a[0].isIntersecting; if (this.vis) this.dirty() }).observe(this.el);
+  }
+}
+const part = (P, L) => { const o = [P[0]]; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d >= L) { const k = d ? L / d : 0; o.push([P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k]); return o } L -= d; o.push(P[i]) } return o };
+
+/* ============ планировщик: машина состояний ============ */
+const map = new CityMap($('#map')), st = { A: null, B: null, h: null, acc: false, res: [], sel: 0, run: 0 };
+assetsReady.then(() => map.dirty()).catch(() => state('error', 'Карта не загрузилась. Обновите страницу.'));
+const bar = $('#status'), go = $('#go'), STATES = { idle: ['Построить маршрут', 'Выберите две точки: в полях или прямо на карте.'], locating: ['Определяю место', 'Спрашиваю у браузера вашу геопозицию.'], scanning: ['Осматриваю дороги', ''], ready: ['Пересчитать', ''], error: ['Повторить', ''] };
+function state(s, msg) { const p = $('#planner'); p.dataset.state = s; go.querySelector('span').textContent = STATES[s][0]; go.disabled = s === 'scanning' || s === 'locating'; bar.textContent = msg || STATES[s][1] }
+const hour = () => st.h == null ? tashkentNow().h : st.h;
+const setPt = (k, p, name) => { st[k] = p; map[k] = p; $(k === 'A' ? '#from' : '#to').value = name; $('#from').removeAttribute('aria-invalid'); $('#to').removeAttribute('aria-invalid'); map.route = null; map.dirty() };
+async function build(scroll) {
+  for (const [k, id] of [['A', '#from'], ['B', '#to']]) if (!st[k]) { const i = $(id), s = suggest(i.value, 1)[0]; if (s) setPt(k, s.p, s.name); else { i.setAttribute('aria-invalid', 'true'); state('error', i.value ? 'Место «' + i.value + '» не нашлось в списке. Выберите подсказку или точку на карте.' : 'Укажите, ' + (k === 'A' ? 'откуда' : 'куда') + ' едем.'); i.focus({ preventScroll: true }); return null } }
+  if (hav(st.A, st.B) < 60) { state('error', 'Точки почти совпадают. Выберите место подальше.'); return null }
+  const id = ++st.run; while (st.busy) await sleep(20); if (id !== st.run) return null; st.busy = true;
+  try {
+    map.clearScan(); map.route = null; map.scan = 1; state('scanning', 'Проверяю улицы…'); map.fit([proj(...st.A), proj(...st.B)]);
+    const R = await plan(st.A, st.B, hour(), st.acc, () => { map.animate(); bar.textContent = 'Проверено участков: ' + SCAN.count.toLocaleString('ru-RU') });
+    st.res = R; st.sel = 0; const m = R.findIndex(r => r.k !== 'car'); if (m > 0 && st.acc) st.sel = m;
+    renderRes(); state('ready', `Проверено участков: ${SCAN.count.toLocaleString('ru-RU')}. Выезд ${st.h == null ? 'сейчас' : 'в ' + st.h + ':00'}.`); pick(st.sel);
+    const t0 = performance.now(), f = t => { map.scan = 1 - clamp((t - t0) / 900, 0, 1); map.animate(); if (map.scan > 0) requestAnimationFrame(f) }; requestAnimationFrame(f); return R;
+  } catch (e) { console.error(e); state('error', 'Не удалось загрузить дорожную сеть. Проверьте соединение и повторите.'); return null } finally { st.busy = false }
+}
+function renderRes() {
+  const mx = Math.max(...st.res.map(r => Math.min(r.t, 120)));
+  $('#res').innerHTML = st.res.map((r, i) => `<li style="--d:${i * 55}ms"><button class="opt" data-i="${i}" aria-pressed="false"><b class="mi" style="--c:${MODES[r.k].c}">${ic(MODES[r.k].i)}</b><span class="on"><strong>${MODES[r.k].n}</strong><small>${esc(r.sub)}${r.price ? ', ' + r.price : ''}</small><i style="width:${Math.max(5, Math.min(r.t, 120) / mx * 100)}%;background:${MODES[r.k].c}"></i></span><span class="ot">${fmt(r.t)}${r.tag ? `<em>${r.tag}</em>` : ''}</span></button></li>`).join('') + (st.acc && !st.res.some(r => r.k === 'metro') ? '<li class="nolift">Метро без ступеней здесь не складывается: лифты есть не на всех станциях.</li>' : '');
+}
+function pick(i) {
+  st.sel = i; const r = st.res[i]; if (!r) return; $$('#res .opt').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); map.route = r; map.rs = 0; map.animate();
+  const d = new Date(Date.now() + 5 * 36e5); if (st.h != null) d.setUTCHours(st.h, 0); d.setUTCMinutes(d.getUTCMinutes() + Math.round(r.t)); const hh = String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+  $('#steps').innerHTML = `<p class="arr">На месте около <b>${hh}</b></p><ol>${r.steps.map(s => `<li><b class="si" style="--c:${s.c || '#10282c'}">${ic(s.i)}</b><span>${esc(s.t)}<small>${esc(s.s)}</small></span></li>`).join('')}</ol>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}`;
+}
+$('#res').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) pick(+b.dataset.i) });
+$('#pf').addEventListener('submit', e => { e.preventDefault(); build() });
+$('#swap').addEventListener('click', () => { const a = [st.A, $('#from').value], b = [st.B, $('#to').value]; st.A = map.A = b[0]; $('#from').value = b[1]; st.B = map.B = a[0]; $('#to').value = a[1]; $('#swap').classList.toggle('r'); map.dirty(); if (st.A && st.B) build() });
+$('#acc').addEventListener('change', e => setAcc(e.target.checked));
+function setAcc(v) { st.acc = v; $('#acc').checked = v; $('#acc2').checked = v; if (st.A && st.B && st.res.length) build() }
+$('#when').innerHTML = '<option value="">Сейчас</option>' + Array.from({ length: 19 }, (_, i) => `<option value="${i + 5}">Выезд в ${i + 5}:00</option>`).join('');
+$('#when').addEventListener('change', e => setHour(e.target.value === '' ? null : +e.target.value));
+function setHour(h) { st.h = h; $('#when').value = h == null || h < 5 ? '' : h; paintLoad(); if (st.A && st.B && st.res.length) build() }
+// подсказки
+for (const [k, id] of [['A', 'from'], ['B', 'to']]) {
+  const i = $('#' + id), l = $('#' + id + '-l'); let cur = -1, items = []; const show = v => { l.hidden = !v; i.setAttribute('aria-expanded', v) };
+  const fill = () => { items = suggest(i.value); if (!i.value) items = ['Базар Чорсу', 'Аэропорт Ташкент', 'Железнодорожный вокзал Ташкент', 'Метро Буюк Ипак Йули', 'Парк Ташкент-Сити'].map(n => PLACES.find(p => p.name === n)); cur = -1; l.innerHTML = items.map((p, j) => `<li role="option" id="${id}-o${j}" data-j="${j}">${ic(p.kind === 'metro' ? 'metro' : p.kind === 'web' ? 'search' : 'pin')}<span>${esc(p.name)}</span></li>`).join(''); show(items.length > 0); web(i.value) };
+  let wt; const web = q => { clearTimeout(wt); if (window.claude || q.length < 4 || items.length > 3) return; wt = setTimeout(async () => { try { const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language=ru&bounded=1&viewbox=69.09,41.40,69.44,41.19&q=' + encodeURIComponent(q), { signal: AbortSignal.timeout(5000) }), j = await r.json(); if (i.value !== q) return; const add = j.map(a => ({ name: String(a.display_name).split(',').slice(0, 2).join(','), p: [+a.lat, +a.lon], kind: 'web' })).filter(a => inMap(a.p)); if (add.length) { const base = items.length; items = items.concat(add); l.insertAdjacentHTML('beforeend', add.map((p, j) => `<li role="option" id="${id}-o${base + j}" data-j="${base + j}">${ic('search')}<span>${esc(p.name)}</span></li>`).join('')); show(true) } } catch { } }, 600) };
+  const take = p => { setPt(k, p.p, p.name); show(false); map.fly(...proj(...p.p), 13.6); if (st.A && st.B) build() };
+  i.addEventListener('input', () => { st[k] = map[k] = null; map.dirty(); fill() }); i.addEventListener('focus', () => { i.select(); fill() }); i.addEventListener('blur', () => setTimeout(() => show(false), 160));
+  l.addEventListener('pointerdown', e => { const o = e.target.closest('li'); if (o) { e.preventDefault(); take(items[+o.dataset.j]); i.blur() } });
+  i.addEventListener('keydown', e => { if (l.hidden) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;[...l.children].forEach((c, j) => c.setAttribute('aria-selected', j === cur)); i.setAttribute('aria-activedescendant', id + '-o' + cur) } else if (e.key === 'Enter' && items.length) { e.preventDefault(); take(items[Math.max(0, cur)]); i.blur() } else if (e.key === 'Escape') show(false) });
+}
+// геопозиция
+let watch; function locate() {
+  state('locating'); const bad = m => { state('error', m); map.setOn(true); $('#map').classList.add('pick') };
+  const no = 'Нажмите на карту там, где вы находитесь, и выберите «Отсюда».';
+  if (!navigator.geolocation) return bad('Этот браузер не отдаёт геопозицию. ' + no); let first = true;
+  const ok = g => { const p = [g.coords.latitude, g.coords.longitude]; if (!inMap(p)) { if (first) bad('Вы сейчас за пределами Ташкента. ' + no); first = false; return } map.me = { p, acc: g.coords.accuracy }; map.dirty(); if (first) { first = false; setPt('A', p, 'Моё местоположение'); map.fly(...proj(...p), 15); state('idle', 'Вы на карте, точность около ' + Math.round(g.coords.accuracy) + ' м. Теперь выберите, куда едем.'); if (st.B) setTimeout(() => build(), 700) } };
+  const er = e => bad((e.code === 1 ? (window.claude ? 'Внутри Claude сайту не разрешена геопозиция, она работает в скачанном файле. ' : 'Доступ к геопозиции запрещён. Разрешите его в настройках браузера или: ') : 'Не получилось определить место. ') + no);
+  if (watch) navigator.geolocation.clearWatch(watch); watch = navigator.geolocation.watchPosition(ok, e => { if (first) { first = false; navigator.geolocation.clearWatch(watch); er(e) } }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 15000 });
+}
+$('#loc').addEventListener('click', locate); $('#loc2').addEventListener('click', locate);
+$('#zi').addEventListener('click', () => map.zoomAt(map.w / 2 + (map.ox0 || 0), map.h / 2, .8)); $('#zo').addEventListener('click', () => map.zoomAt(map.w / 2 + (map.ox0 || 0), map.h / 2, -.8));
+$('#mt').addEventListener('click', e => { map.metro = !map.metro; e.currentTarget.setAttribute('aria-pressed', map.metro); map.dirty() });
+$('#nt').addEventListener('click', e => { const n = $('#map').classList.toggle('night'); e.currentTarget.setAttribute('aria-pressed', n) });
+// точка на карте
+const pop = $('#pop'); let tapP; map.tap = (x, y) => { const p = unproj(...map.wld(x, y)); if (!inMap(p)) return; tapP = p; $('#pop p').textContent = nearest(p); pop.hidden = false; pop.style.left = clamp(x, 120, map.w - 120) + 'px'; pop.style.top = Math.max(120, y - 10) + 'px' };
+pop.addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; pop.hidden = true; setPt(k, tapP, nearest(tapP)); $('#map').classList.remove('pick'); if (st.A && st.B) build(); else state('idle', k === 'A' ? 'Отлично. Теперь выберите, куда едем.' : 'Отлично. Теперь выберите, откуда едем.') });
+map.o.addEventListener('pointerdown', () => pop.hidden = true); document.addEventListener('keydown', e => { if (e.key === 'Escape') { pop.hidden = true; chat(false) } });
+const layout = () => { const wide = innerWidth >= 900; map.ox0 = wide ? 205 : 0; map.oy0 = wide ? 34 : 30; map.dirty() }; addEventListener('resize', layout); layout();
+
+/* ============ загрузка по часам ============ */
+const lc = $('#load'); lc.innerHTML = LOAD.map((v, h) => h < 5 ? '' : `<button data-h="${h}" aria-label="${h}:00, в ${v.toFixed(2).replace('.', ',')} раза дольше, чем ночью"><i style="height:${(v - .72) / 1.14 * 100}%"></i><span>${h % 3 === 0 ? h : ''}</span></button>`).join('');
+function paintLoad() { const h = hour(), v = LOAD[h]; [...lc.children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.h === h)); $('#lh').textContent = h + ':00'; $('#lv').textContent = v < 1.06 ? 'дороги свободны' : 'дорога дольше на ' + Math.round((v - 1) * 100) + '%' }
+lc.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setHour(+b.dataset.h) }); paintLoad();
+$('#iso').innerHTML = '<svg style="--z:0px" viewBox="0 0 300 300"><path style="stroke-width:1.5;opacity:.3" stroke="#f3f0df" d="M10 10h280v280H10z"/></svg>' + [3, 2, 1, 0].map((i, k) => `<svg style="--z:${14 + k * 22}px" viewBox="0 0 300 300"><path stroke="${['#ef4a2a', '#4a8ff0', '#3dbb5c', '#f0a90c'][i]}" d="M${LINES[i].st.map(s => ((s.p[1] - 69.183) / .194 * 270 + 12).toFixed(1) + ' ' + ((41.383 - s.p[0]) / .184 * 275 + 12).toFixed(1)).join('L')}"/></svg>`).join('');
+
+/* ============ калькулятор проезда ============ */
+const fm = n => n.toLocaleString('ru-RU'), fr = $('#trips'), fc = () => { const n = +fr.value, one = n * 2500, pk = Math.floor(n / 30) * 57500 + (n % 30 >= 20 ? 38500 + (n % 10) * 2500 : n % 30 >= 10 ? 19000 + (n % 10) * 2500 : (n % 10) * 2500), ps = n <= 180 ? 345000 : 1e9, o = [['По одной поездке', one], ['Пакеты по 10, 20, 30', pk], ['Проездной на месяц', ps]], mn = Math.min(one, pk, ps), mx = Math.max(one, 345000); $('#tn').textContent = n + ' ' + plural(n, 'поездка', 'поездки', 'поездок') + ' в месяц'; $('#fares').innerHTML = o.map(([a, v]) => `<li class="${v === mn ? 'best' : ''}"><span>${a}</span><b>${fm(v)} сум</b><i style="width:${v / mx * 100}%"></i></li>`).join('') }; fr.addEventListener('input', fc); fc();
+
+/* ============ ИИ-помощник ============ */
+const log = $('#log'), dock = $('#dock'); let hist = [], sample = null, tried = false, busy = false;
+function chat(v) { dock.classList.toggle('open', v); $('#ai').setAttribute('aria-expanded', v); $('#panel').inert = !v; if (v) { probe(); if (fine) setTimeout(() => $('#q').focus(), 260) } }
+$('#ai').addEventListener('click', () => chat(!dock.classList.contains('open'))); $('#aix').addEventListener('click', () => { chat(false); $('#ai').focus() });
+async function probe() { if (tried) return; tried = true; try { sample = window.claude?.use ? await window.claude.use('sample') : null } catch { sample = null } $('#who').textContent = sample ? 'Отвечает Claude и считает по карте' : 'Встроенный помощник, работает без интернета' }
+const say = (who, t) => { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t; log.append(d); log.scrollTop = 1e9; return d };
+const brief = R => R.map(r => `${MODES[r.k].n}: ${fmt(r.t)} (${r.sub}${r.price ? ', ' + r.price : ''})`).join('\n');
+async function tripFor(a, b, h, acc) { if (h !== undefined) { st.h = h; $('#when').value = h == null || h < 5 ? '' : h; paintLoad() } if (acc !== undefined) { st.acc = acc; $('#acc').checked = $('#acc2').checked = acc } setPt('A', a.p, a.name); setPt('B', b.p, b.name); return build() }
+const TIPS = { price: 'С 1 октября 2026 года поездка в метро или автобусе стоит 2 500 сум картой и 3 000 сум наличными. Пакет на 30 поездок стоит 57 500 сум, проездной на месяц (метро и автобус) 345 000 сум.', lift: 'Подъёмники для маломобильных пассажиров установили на станциях «Дружба народов» и «Буюк Ипак Йули», лифты есть на части станций Кольцевой линии. Они работают не всегда, поэтому включите «Маршрут без ступеней» и оставьте запас времени.', peak: 'Тяжелее всего с 8 до 9 утра и с 17 до 19 вечера. Сдвиньте выезд на час или поезжайте на метро: его интервал в час пик на Чиланзарской линии 1,5–2 минуты.', tips: 'Три привычки для спокойной поездки: выберите час выезда заранее, закладывайте 10 минут на пересадку с автобуса и держите карту или телефон для оплаты наготове.' };
+const leave = (h, m, t) => { const x = (h * 60 + m - Math.ceil(t) - 5 + 1440) % 1440; return ` Чтобы успеть к ${h}:${String(m).padStart(2, '0')}, выезжайте в ${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}.` };
+async function local(q) {
+  const t = norm(q), hm = t.match(/(?:в|к|на)\s(\d{1,2})(?:\s(\d{2}))?(?:\s|$)(?:(утра|вечера|дня|час))?/), h = hm && +hm[1] < 24 ? (+hm[1] < 12 && /вечер|дня/.test(hm[3] || '') ? +hm[1] + 12 : +hm[1]) : null, arr = hm && /^к\s/.test(hm[0]), acc = /коляск|ступен|маломоб|инвалид|лифт/.test(t) ? true : undefined, f = findPlaces(q); let a, b;
+  if (f.length >= 2) { a = f.find(x => x.role === 'from') || f.find(x => x.role !== 'to') || f[0]; b = f.find(x => x !== a && x.role === 'to') || f.find(x => x !== a); a = a.p; b = b.p } else if (f.length === 1) { if (map.me) a = { p: map.me.p, name: 'Моё местоположение' }; else if (st.A) a = { p: st.A, name: $('#from').value }; b = f[0].p; if (f[0].role === 'from') { a = f[0].p; b = st.B ? { p: st.B, name: $('#to').value } : null } if (!a || !b || a.p === b.p) return `Понял точку «${f[0].p.name}». ${b ? 'Откуда' : 'Куда'} едем? Напишите, например: «от Чорсу до аэропорта».` }
+  if (a && b) { const R = await tripFor(a, b, arr ? (h + 23) % 24 : h, acc); if (!R || !R.length) return 'Не получилось построить этот маршрут. Попробуйте выбрать точки на карте.'; const want = /метро/.test(t) && R.find(r => r.k === 'metro') || /автобус/.test(t) && R.find(r => r.k === 'bus') || /велосип/.test(t) && R.find(r => r.k === 'bike') || /пешком/.test(t) && R.find(r => r.k === 'walk') || /машин|такси/.test(t) && R.find(r => r.k === 'car'), top = want || R[0]; pick(R.indexOf(top)); return `${a.name} → ${b.name}, выезд ${st.h == null ? 'сейчас' : 'в ' + st.h + ':00'}.\n\n${brief(R)}\n\n${want ? MODES[top.k].n + ' займёт ' + fmt(top.t) : 'Быстрее всего: ' + MODES[top.k].n.toLowerCase() + ', ' + fmt(top.t)}.${arr ? leave(h, +(hm[2] || 0), top.t) : ''} Маршрут ${st.acc ? 'без ступеней ' : ''}уже на карте.` }
+  if (/цен|сто[ия]|оплат|тариф|проезд|карт[ао]й|сколько ден/.test(t)) return TIPS.price; if (acc) return TIPS.lift; if (/пробк|час пик|загруж|когда/.test(t)) return TIPS.peak; if (/совет|подготов|перв|редко|план/.test(t)) return TIPS.tips; if (/привет|салом|здравств/.test(t)) return 'Здравствуйте! Напишите, откуда и куда едем, например: «от Чорсу до аэропорта в 8 утра».';
+  return 'Я считаю маршруты по Ташкенту. Напишите две точки, например: «от вокзала до Юнусабада на метро», или спросите про цены, пробки и лифты.';
+}
+const SYS = () => `Ты — помощник сайта Arbita: маршруты и транспорт Ташкента. Отвечай по-русски, коротко (до 90 слов), без Markdown-разметки. Для любого вопроса «как добраться» или «сколько ехать» обязательно вызови build_route: он считает время по реальной дорожной сети и рисует маршрут на карте. Не выдумывай номера автобусов, расписание и живые пробки: этих данных нет, время рассчитано по типичной загрузке. Если места нет в списке, спроси ориентир. Факты: ${Object.values(TIPS).join(' ')} Сейчас в Ташкенте ${tashkentNow().h}:${String(tashkentNow().m).padStart(2, '0')}. ${st.res.length ? `На карте сейчас: ${$('#from').value} → ${$('#to').value}. ${brief(st.res)}` : ''}`;
+const tools = [{ name: 'build_route', description: 'Строит маршрут по Ташкенту и показывает его на карте. Возвращает время на каждом виде транспорта.', inputSchema: { type: 'object', properties: { from: { type: 'string', description: 'Откуда: место, район или станция метро. «Моё место», если пользователь не назвал' }, to: { type: 'string' }, hour: { type: 'integer', description: 'Час выезда 0-23, не указывать для «сейчас»' }, step_free: { type: 'boolean', description: 'Без ступеней, для маломобильных' } }, required: ['from', 'to'] }, async execute(i) { const f = s => /мо[её]|здесь|текущ/i.test(s) ? (map.me ? { p: map.me.p, name: 'Моё местоположение' } : st.A ? { p: st.A, name: $('#from').value } : null) : suggest(s, 1)[0] || findPlaces(s)[0]?.p, a = f(String(i.from)), b = f(String(i.to)); if (!a || !b) return { error: `Не нашёл место: ${!a ? i.from : i.to}. Попроси ближайшую станцию метро или известное место.` }; const R = await tripFor(a, b, Number.isInteger(i.hour) ? clamp(i.hour, 0, 23) : null, !!i.step_free); return R ? { from: a.name, to: b.name, options: R.map(r => ({ mode: MODES[r.k].n, minutes: Math.round(r.t), info: r.sub, price: r.price, steps: r.steps.map(s => s.t + ' (' + s.s + ')') })) } : { error: 'Маршрут не построился' } } }];
+async function ask(q) {
+  if (busy || !q.trim()) return; busy = true; dock.dataset.s = 'think'; say('me', q); const d = say('ai', 'Смотрю на карту…'); d.classList.add('wait'); await probe(); let out = '';
+  if (sample) { try { hist.push({ role: 'user', content: q }); const r = await sample([{ role: 'user', content: SYS() + '\n\nДиалог начинается.' }, { role: 'assistant', content: 'Понял, помогаю с маршрутами.' }, ...hist.slice(-8)], { tools, cache: false, modelTier: 'quick', onText: ({ text }) => { if (text && text !== 'Thinking...') { d.classList.remove('wait'); d.textContent = text; log.scrollTop = 1e9 } } }); out = r.text; hist.push({ role: 'assistant', content: out }) } catch (e) { hist.pop(); if (e && e.code === 'not_granted') { sample = null; $('#who').textContent = 'Встроенный помощник' } out = '' } }
+  if (!out) out = await local(q); d.classList.remove('wait'); d.textContent = out; log.scrollTop = 1e9; busy = false; dock.dataset.s = '';
+}
+$('#cf').addEventListener('submit', e => { e.preventDefault(); const v = $('#q').value; $('#q').value = ''; ask(v) });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (b) { chat(true); ask(b.dataset.ask) } });
+say('ai', 'Напишите, откуда и куда нужно попасть. Посчитаю время на метро, автобусе, машине, велосипеде и пешком и покажу путь на карте.');
+
+/* ============ скролл ============ */
+const hero = $('#top'), fin = $('#end'), pl = $('#route'), gl = $('#gl'), flash = $('#flash'), prog = $('#prog'), hz = $('#way'), tr = $('#track'), pin = innerWidth >= 900 && !RM; if (pin) hz.classList.add('pin');
+let hp = -1, ep = -1, mx = 0, my = 0, tx = 0, ty = 0, road = 0, lt = 0, hw = 0;
+const measure = () => { if (pin) { hw = tr.scrollWidth - innerWidth; hz.style.height = innerHeight + hw + 'px' } }; measure(); addEventListener('resize', measure); document.fonts?.ready.then(measure);
+if (fine) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; document.documentElement.style.setProperty('--mx', e.clientX + 'px'); document.documentElement.style.setProperty('--my', e.clientY + 'px') }, { passive: true });
+function frame(t) {
+  const dt = Math.min(.05, (t - lt) / 1000 || .016); lt = t; const y = scrollY, vh = innerHeight, he = hero.offsetHeight - vh, P = clamp(y / he, 0, 1), end = document.documentElement.scrollHeight - vh, E = clamp((vh - fin.getBoundingClientRect().top) / fin.offsetHeight, 0, 1);
+  prog.style.transform = `scaleX(${clamp(y / end, 0, 1)})`; const ease = RM ? 1 : 1 - Math.exp(-dt * 9); if (hp < 0) { hp = P; ep = E } hp += (P - hp) * ease; ep += (E - ep) * ease; if (Math.abs(P - hp) < 1e-4) hp = P; mx += (tx - mx) * .05; my += (ty - my) * .05;
+  const on = y < he + 4 || hp < .999, oe = E > 0; gl.style.visibility = on || oe ? 'visible' : 'hidden';
+  if (Scene && (on || oe) && !document.hidden) { if (!RM) road = (road + dt * (oe ? 9 : 2.6)) % 1800; Scene.render(oe ? { mode: 'out', p: ss(.35, 1, ep) * .9, t: RM ? 0 : t / 1000, road, mx, my } : { mode: 'in', p: hp, t: RM ? 0 : t / 1000, road, mx, my }) }
+  const c = ss(0, .2, hp); $('#h').style.opacity = 1 - c; $('#h').style.transform = `translate3d(0,${-c * 60}px,0)`; $('#h').style.visibility = c > .99 ? 'hidden' : 'visible'; const mid = ss(.24, .34, hp) * (1 - ss(.62, .74, hp)); $('#hm').style.opacity = mid; $('#hm').style.transform = `translate3d(-50%,${(1 - ss(.24, .34, hp)) * 30}px,0)`;
+  flash.style.opacity = y < he + 4 ? ss(.8, .95, hp) : 0; const a = y >= he ? 1 : ss(.93, 1, hp); pl.style.opacity = a; pl.style.transform = y < he ? `translate3d(0,${y - he}px,0) ${innerWidth > 900 ? `scale(${1 + (1 - a) * .12})` : ''}` : ''; pl.style.pointerEvents = a > .6 ? '' : 'none'; pl.style.visibility = a > 0 ? 'visible' : 'hidden';
+  document.body.classList.toggle('deep', y > vh * .5); document.body.classList.toggle('lit', y > he * .9 && y < pl.offsetTop + pl.offsetHeight - 24);
+  if (pin) { const r = hz.getBoundingClientRect(), q = clamp(-r.top / (hw || 1), 0, 1); tr.style.transform = `translate3d(${-q * hw}px,0,0)`; $('#wp').style.transform = `scaleX(${q})`; $$('#track [data-px]').forEach(e => { const b = e.parentElement.getBoundingClientRect(); if (b.right > 0 && b.left < innerWidth) e.style.transform = `translate3d(${(b.left + b.width / 2 - innerWidth / 2) * +e.dataset.px}px,0,0)` }) }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+new IntersectionObserver((a, o) => { if (a[0].isIntersecting) { o.disconnect(); loadGrid().then(() => { if (!st.A && !st.B && !st.res.length) { const p = n => PLACES.find(x => x.name === n), a = p('Базар Чорсу'), b = p('Аэропорт Ташкент'); setPt('A', a.p, a.name); setPt('B', b.p, b.name); build() } }).catch(() => state('error', 'Дорожная сеть не загрузилась. Обновите страницу.')) } }, { rootMargin: '150% 0px' }).observe(pl);
+// «магическая линия» меню
+const nav = $('#nav'), mg = $('#magic'), links = $$('#nav a'), mv = a => { if (!a) { mg.style.opacity = 0; return } mg.style.opacity = 1; mg.style.width = a.offsetWidth + 'px'; mg.style.transform = `translateX(${a.offsetLeft}px)` }; let act = null;
+links.forEach(a => { a.addEventListener('pointerenter', () => mv(a)); a.addEventListener('focus', () => mv(a)) }); nav.addEventListener('pointerleave', () => mv(act));
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { act = links.find(a => a.hash === '#' + e.target.id) || null; links.forEach(a => a.toggleAttribute('aria-current', a === act)); mv(act) } }), { rootMargin: '-45% 0px -50% 0px' });['top', 'route', 'way', 'city', 'end'].forEach(i => spy.observe($('#' + i)));
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = $(a.hash || '#top'); if (!t) return; e.preventDefault(); const y = a.hash === '#top' ? 0 : a.hash === '#route' ? hero.offsetHeight - innerHeight : t.getBoundingClientRect().top + scrollY; scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }) });
+// появление лесенкой и 3D-наклон
+if (!RM) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target) } }), { threshold: .12 }); $$('.rv').forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('pre'); io.observe(e) } }) }
+if (fine && !RM) $$('.tilt').forEach(c => { let rx = 0, ry = 0, vx = 0, vy = 0, gx = 0, gy = 0, r = 0; const run = () => { vx = (vx + (gx - rx) * .09) * .78; vy = (vy + (gy - ry) * .09) * .78; rx += vx; ry += vy; c.style.setProperty('--rx', rx.toFixed(2) + 'deg'); c.style.setProperty('--ry', ry.toFixed(2) + 'deg'); if (Math.abs(vx) + Math.abs(vy) + Math.abs(gx - rx) + Math.abs(gy - ry) > .02) r = requestAnimationFrame(run); else r = 0 }; c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; gx = (.5 - y) * 7; gy = (x - .5) * 7; c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%'); if (!r) r = requestAnimationFrame(run) }); c.addEventListener('pointerleave', () => { gx = gy = 0; if (!r) r = requestAnimationFrame(run) }) });
+// ---- эффекты текста и кнопок
+if (!RM) {
+  const split = el => { // слова в масках, буквы для вариативного веса; вложенный градиент сохраняется
+    el.setAttribute('aria-label', el.textContent.trim()); if (!/^H/.test(el.tagName)) return; let n = 0; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), T = []; while (tw.nextNode()) T.push(tw.currentNode);
+    for (const t of T) { const g = t.parentElement.classList.contains('gt'), f = document.createDocumentFragment(); for (const p of t.data.split(/(\s+)/)) { if (!p.trim()) { if (p) f.append(' '); continue } const w = document.createElement('span'), i = document.createElement('span'); w.className = 'wd'; w.ariaHidden = 'true'; i.className = 'wi' + (g ? ' gt' : ''); i.style.setProperty('--n', n++); for (const c of p) { const l = document.createElement('i'); l.textContent = c; i.append(l) } w.append(i); f.append(w) } t.replaceWith(f) }
+    el.querySelectorAll('em.gt').forEach(e => e.classList.remove('gt'));
+  };
+  const see = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; see.unobserve(e.target); for (const x of e.target._fx) { x.classList.add('go'); setTimeout(() => x.classList.remove('mk', 'bl', 'go'), 2800) } }), { threshold: .15 });
+  const group = (root, xs) => { xs = xs.filter(Boolean); if (!xs.length) return; xs.forEach((x, i) => { x.style.setProperty('--d', i * 100 + 'ms'); x.classList.add(x.querySelector('.wd') ? 'mk' : 'bl') }); root._fx = xs; see.observe(root) };
+  const heads = $$('#way h2,#way h3,#city h2'); heads.forEach(split);
+  // градиент непрерывно проходит через слова одной строки
+  const tint = () => heads.forEach(h => { const rows = {}; h.querySelectorAll('.wi.gt').forEach(w => { const p = w.parentElement; (rows[p.offsetTop] = rows[p.offsetTop] || []).push([w, p.offsetLeft, p.offsetWidth]) }); for (const R of Object.values(rows)) { const l = R[0][1], z = R.at(-1), W = z[1] + z[2] - l; R.forEach(([w, x]) => { w.style.backgroundSize = W + 'px 100%'; w.style.backgroundPosition = l - x + 'px 0' }) } }); tint(); addEventListener('resize', tint); document.fonts?.ready.then(tint);
+  for (const h of $$('#way h2,#city h2')) group(h, [h]);
+  $$('.pn').forEach(p => group(p, [p.querySelector('h3'), p.querySelector('.tx p'), ...p.querySelectorAll('.xf li')]));
+  $$('.bx').forEach(b => group(b, [...b.children].filter(c => !c.matches('.iso')).flatMap(c => c.matches('.qs') ? [...c.children] : [c])));
+  group($('.ft'), [...$('.ft').children]);
+  // вес букв рядом с курсором; ширина слова на это время закреплена, строки не прыгают
+  if (fine) heads.forEach(h => { let L = null, q = 0, px = 0, py = 0; const ws = [...h.querySelectorAll('.wd')];
+    h.addEventListener('pointerenter', () => { if (h.classList.contains('mk')) return; ws.forEach(w => w.style.width = ''); const W = ws.map(w => w.getBoundingClientRect().width); ws.forEach((w, i) => w.style.width = W[i] + 'px'); const b = h.getBoundingClientRect(); L = [...h.querySelectorAll('.wi i')].map(e => { const r = e.getBoundingClientRect(); return [e, r.left - b.left + r.width / 2, r.top - b.top + r.height / 2] }) });
+    h.addEventListener('pointermove', e => { const b = h.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; if (!q && L) q = requestAnimationFrame(() => { q = 0; if (!L) return; for (const [el, x, y] of L) { const k = Math.max(0, 1 - Math.hypot(x - px, (y - py) * 1.3) / 130); el.style.fontWeight = Math.round(700 - 420 * k * k * (3 - 2 * k)) } }) });
+    h.addEventListener('pointerleave', () => { if (!L) return; L.forEach(l => l[0].style.fontWeight = ''); L = null });
+  });
+  // магнит: кнопка мягко тянется к курсору
+  if (fine) $$('.btn,#ai,.ctl button').forEach(b => { let x = 0, y = 0, gx = 0, gy = 0, r = 0, lt = 0; const run = t => { const k = 1 - Math.exp(-Math.min(50, t - lt || 16) / 90); lt = t; x += (gx - x) * k; y += (gy - y) * k; b.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`; if (Math.abs(gx - x) + Math.abs(gy - y) > .05) r = requestAnimationFrame(run); else { r = 0; if (!gx && !gy) b.style.translate = '' } }, wake = () => { if (!r) { lt = performance.now(); r = requestAnimationFrame(run) } };
+    b.addEventListener('pointermove', e => { if (b.disabled) return; const q = b.getBoundingClientRect(); gx = clamp((e.clientX - q.left + x - q.width / 2) * .16, -9, 9); gy = clamp((e.clientY - q.top + y - q.height / 2) * .22, -6, 6); wake() }); b.addEventListener('pointerleave', () => { gx = gy = 0; wake() }) });
+}
+$('#acc2').addEventListener('change', e => setAcc(e.target.checked));
+
+// состояние формы переживает обновление страницы
+window.claude?.hot?.snapshot?.(() => ({ A: st.A, B: st.B, a: $('#from').value, b: $('#to').value, h: st.h, acc: st.acc }));
+window.claude?.hot?.ready?.(d => { if (d && d.A && d.B) { st.h = d.h ?? null; st.acc = !!d.acc; $('#acc').checked = $('#acc2').checked = st.acc; setPt('A', d.A, d.a); setPt('B', d.B, d.b); build() } });
+}
+</script>
+</body></html>
