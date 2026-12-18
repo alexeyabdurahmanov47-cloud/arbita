@@ -153,6 +153,27 @@ html body #ai{border-radius:16px;background:rgba(8,12,10,.92);color:var(--ink);b
 html body #panel{background:rgba(9,13,11,.97);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln2),var(--sh)}html body #panel small{color:var(--mut)}
 html body .m{border:1px solid var(--ln)}html body .m.ai{background:var(--s2);color:var(--ink)}html body .m.me{background:var(--acc);color:var(--aink);border-color:var(--acc)}html body #q{background:var(--s1);color:var(--ink);border:1px solid var(--ln2);border-radius:12px}html body #q::placeholder{color:var(--mut)}html body #cf button{background:var(--acc);color:var(--aink);border:0;border-radius:12px}
 html body .osm{background:rgba(8,12,10,.8);color:var(--mut)}html body .osm a{color:var(--mut)}html body ::selection{background:rgba(43,214,123,.35)}
+/* свои акценты: лайм, бирюза, янтарь */
+:root:root{--lime:#c6f432;--cy:#34d3e0;--amb:#f5b33b;--g:linear-gradient(95deg,#c6f432,#2bd67b 50%,#34d3e0)}
+html body .gt.an{background-image:linear-gradient(95deg,#c6f432,#2bd67b,#34d3e0,#c6f432,#2bd67b);background-size:320% 100%}
+html body #prog{background:linear-gradient(90deg,#c6f432,#2bd67b 50%,#34d3e0)}
+html body #magic{background:linear-gradient(95deg,#2bd67b,#34d3e0);box-shadow:0 0 22px rgba(52,211,224,.4)}
+html body .btn{background:linear-gradient(95deg,#c6f432,#2bd67b 60%)}html body .btn.g{background:rgba(255,255,255,.04)}
+html body #go,html body [data-state=ready] #go{background:linear-gradient(95deg,#c6f432,#2bd67b 55%,#34d3e0)}html body #go:disabled{background:var(--s3)}
+html body .ot em{background:rgba(198,244,50,.13);color:var(--lime)}
+html body .pn:nth-child(1) .lv{color:var(--acc);border-color:rgba(43,214,123,.55)}html body .pn:nth-child(2) .lv{color:var(--cy);border-color:rgba(52,211,224,.55)}html body .pn:nth-child(3) .lv{color:var(--lime);border-color:rgba(198,244,50,.55)}html body .pn:nth-child(4) .lv{color:var(--amb);border-color:rgba(245,179,59,.55)}html body .pn:nth-child(5) .lv{color:var(--cy);border-color:rgba(52,211,224,.55)}
+html body .pn:nth-child(2) svg{filter:grayscale(1) sepia(1) hue-rotate(140deg) saturate(1.7) brightness(.34) contrast(1.2)}html body .pn:nth-child(3) svg{filter:grayscale(1) sepia(1) hue-rotate(150deg) saturate(1.6) brightness(.5) contrast(1.15)}html body .pn:nth-child(5) svg{filter:grayscale(1) sepia(1) hue-rotate(40deg) saturate(1.4) brightness(.5) contrast(1.15)}
+html body #wp{background:linear-gradient(90deg,#c6f432,#2bd67b 50%,#34d3e0)}html body #cps b.ok:last-child{background:var(--cy);box-shadow:0 0 14px rgba(52,211,224,.7)}
+html body #way{background-image:radial-gradient(60vw 70vh at 90% 0,rgba(52,211,224,.12),transparent 70%),radial-gradient(50vw 60vh at 0 100%,rgba(43,214,123,.08),transparent 70%)}
+html body #city{--g:linear-gradient(95deg,#c6f432,#2bd67b 55%,#34d3e0)}html body #city::after{background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(52,211,224,.08),transparent 70%)}
+html body .bx h3 b{color:var(--lime)}html body #load [aria-pressed=true] i{background:linear-gradient(#c6f432,#2bd67b);box-shadow:0 0 16px rgba(198,244,50,.45)}
+html body #fares .best i{background:linear-gradient(90deg,#2bd67b,#c6f432)}html body #fares .best b::before{color:var(--lime)}
+html body #bot{--g:linear-gradient(95deg,#effff5,#c6f432 40%,#34d3e0)}html body #bot::before{background:radial-gradient(50vw 60vh at 100% 0,rgba(198,244,50,.1),transparent 70%),radial-gradient(60vw 70vh at 0 100%,rgba(52,211,224,.1),transparent 70%)}
+html body .fa li:nth-child(2) b{color:var(--cy);border-color:rgba(52,211,224,.45);background:rgba(52,211,224,.08)}html body .fa li:nth-child(3) b{color:var(--lime);border-color:rgba(198,244,50,.45);background:rgba(198,244,50,.07)}html body .fa li:nth-child(4) b{color:var(--amb);border-color:rgba(245,179,59,.45);background:rgba(245,179,59,.07)}
+html body #ph mark{background:rgba(52,211,224,.16)}html body #demo.s1 #ph mark{background:var(--cy);color:#031214}
+html body #bc .mine{background:rgba(245,179,59,.09);border-color:rgba(245,179,59,.45)}html body #bc .mine b{color:var(--amb)}
+html body .fin{background:linear-gradient(90deg,transparent,#c6f432,#2bd67b,#34d3e0,transparent)}
+html body ::selection{background:rgba(52,211,224,.35)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-metro" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M9 21l2-4M15 21l-2-4M9 13.6h.01M15 13.6h.01M12 3v7"/></symbol>
@@ -514,7 +535,7 @@ const Scene = (() => {
         vec3 col=mix(dy,mix(vec3(.07,.12,.10),vec3(.012,.02,.017),(k+.4)/2.4),uN);
         vec2 wv=vec2(fx*7.,el*w*7.);vec2 wi=floor(wv);vec2 wf=abs(fract(wv)-.5);float box=step(wf.x,.26)*step(wf.y,.3)*step(1.,wi.y)*step(.06,fx)*step(fx,.94);
         float l=step(.76,h1(wi.x*3.+wi.y*17.+b*5.+k));
-        col=mix(col,vec3(.30,.50,.72),box*(1.-uN)*(.25+.22*k));col+=uN*l*box*mix(vec3(.55,1.,.72),vec3(.9,.95,.85),step(.5,h1(wi.y+b)))*(.16+.22*k);c=col;}}
+        col=mix(col,vec3(.30,.50,.72),box*(1.-uN)*(.25+.22*k));float hc=h1(wi.y*7.+b*3.);col+=uN*l*box*(hc<.45?vec3(.5,1.,.7):hc<.7?vec3(.45,.95,1.):hc<.88?vec3(.85,1.,.4):vec3(1.,.78,.4))*(.16+.22*k);c=col;}}
     // телебашня
     float tx=abs(az-.36),th=.31,ty=el/th;if(ty>0.&&ty<1.){float w=ty<.3?mix(.034,.008,ty/.3):mix(.0062,.0012,(ty-.3)/.7);
       if(abs(ty-.52)<.028)w=.017;if(abs(ty-.36)<.014)w=.013;
@@ -657,7 +678,7 @@ x.font = 'italic 900 380px "Exo 2", "Arial Black", Arial, sans-serif'; x.textAli
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
     gl.useProgram(pGlow.p); gl.uniformMatrix4fv(pGlow.u('uVP'), false, VP); gl.uniform3fv(pGlow.u('uRt'), r); gl.uniform3fv(pGlow.u('uUp'), u);
     const glow = (c, col, w, h, fl) => { gl.uniform3fv(pGlow.u('uC'), c); gl.uniform3fv(pGlow.u('uCol'), col); gl.uniform2f(pGlow.u('uSz'), w, h); gl.uniform1f(pGlow.u('uFl'), fl); draw(quad) };
-    if (night) for (const [x, z] of poles) glow([x - Math.sign(x) * 1.15, 5.9, z], [.42, .95, .62], 1.1, 1.1, 0);
+    if (night) for (const [x, z] of poles) glow([x - Math.sign(x) * 1.15, 5.9, z], x > 0 ? [.32, .85, .95] : [.42, .95, .62], 1.1, 1.1, 0);
     const face = nrm(sub(cam, [0, .6, carZ + 2.2])), hd = Math.max(0, face[2]), tl = Math.max(0, -face[2]), near = s.mode === 'in' ? ss(.45, 1, p) : 0;
     gl.disable(gl.DEPTH_TEST);
     if (hd > 0) for (const x of [-.56, .56]) glow([x, .59, carZ + 2.16], [1, .93, .74].map(v => v * ((night ? .45 : .2) + .7 * near) * hd * hd), .8 + near * 1.6, .62 + near * 1.6, .7 + near);
