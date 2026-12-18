@@ -154,10 +154,21 @@ main{overflow-x:clip}
 @media(max-width:899px){#route{height:auto;min-height:100svh;overflow:visible}#map{position:relative;height:56svh;min-height:340px}#planner{position:relative;left:0;top:0;bottom:0;width:auto;margin:-26px 0 0;border-radius:26px 26px 0 0;overflow:visible;background:var(--lit);-webkit-backdrop-filter:none;backdrop-filter:none}#planner .sc{overflow:visible;padding-bottom:96px}.osm{bottom:26px}#map::after{left:12px;right:auto;top:auto;bottom:38px}.ctl{right:12px}}
 @media(max-width:400px){.opts select{flex:1}}
 </style>
+<style>
+#bnote[hidden],#bc[hidden]{display:none!important}#bnote{position:absolute;left:50%;translate:-50% 0;bottom:30px;max-width:min(560px,calc(100% - 140px));background:#17224a;color:#fff;font-size:14px;line-height:1.35;font-weight:600;padding:8px 16px;border-radius:14px;border:3px solid #fff;box-shadow:0 5px 0 #17224a;text-align:center}#bnote.err{background:#c4231a}
+#bc{position:absolute;right:84px;bottom:28px;width:min(380px,calc(100% - 100px));max-height:min(520px,calc(100% - 130px));display:flex;flex-direction:column;background:#fff;color:#17224a;border:3px solid #17224a;border-radius:22px;box-shadow:0 8px 0 #17224a;padding:14px 14px 10px;animation:bf .45s ease-out}
+#bc .bcx{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+#bc .bh{display:flex;gap:12px;align-items:center;padding-right:40px}#bc .bh strong{display:block;line-height:1.25}#bc .bh small{color:#4a5578;font-size:13px}
+.rn{min-width:52px;height:44px;padding:0 8px;border-radius:12px;background:var(--c);color:#fff;font:italic 900 22px/44px "Exo 2",sans-serif;text-align:center;border:3px solid #17224a;display:grid;place-items:center;flex:none}
+#bc .mine{margin:12px 0 8px;padding:10px 12px;background:#fff6cf;border:2px solid #17224a;border-radius:14px;font-size:15px;line-height:1.4}#bc .mine b{font-size:18px}
+#bc .bls{overflow:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px;flex:1;min-height:60px}#bc .bls button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:start;min-height:44px;padding:6px 10px;border:0;border-bottom:1px solid #dfe5f3;background:none;font-size:15px;border-radius:10px}#bc .bls button:hover{background:#eef3ff}#bc .bls button[aria-pressed=true]{background:#ffc928}#bc .bls b{font-variant-numeric:tabular-nums;white-space:nowrap}#bc .rf{display:inline-block;font:italic 900 14px/20px "Exo 2",sans-serif;color:#fff;background:var(--c);border-radius:7px;padding:0 7px;margin-right:4px;min-width:30px;text-align:center}.nb{padding:10px;color:#4a5578;font-size:14px}
+#bc .bnt{font-size:12.5px;line-height:1.35;color:#4a5578;margin-top:8px}
+@media(max-width:899px){#bc{left:10px;right:10px;width:auto;bottom:10px;max-height:62%}#bnote{bottom:34px;max-width:calc(100% - 90px)}}
+</style>
 <section id="route" aria-label="Планировщик маршрута">
 <div id="map"><canvas class="mb"></canvas><canvas class="mo" role="img" aria-label="Карта Ташкента с линиями метро и маршрутом"></canvas><p class="osm">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
-<div class="ctl"><button id="zi" aria-label="Приблизить" title="Приблизить"><svg class="i"><use href="#i-plus"/></svg></button><button id="zo" aria-label="Отдалить" title="Отдалить"><svg class="i"><use href="#i-minus"/></svg></button><button id="loc2" aria-label="Показать, где я" title="Где я"><svg class="i"><use href="#i-loc"/></svg></button><button id="mt" aria-pressed="true" aria-label="Линии метро" title="Линии метро"><svg class="i"><use href="#i-metro"/></svg></button><button id="nt" aria-pressed="false" aria-label="Ночная карта" title="Ночная карта"><svg class="i"><use href="#i-moon"/></svg></button></div>
-<div id="pop" hidden><p></p><div><button data-k="A">Отсюда</button><button data-k="B">Сюда</button></div></div></div>
+<div class="ctl"><button id="zi" aria-label="Приблизить" title="Приблизить"><svg class="i"><use href="#i-plus"/></svg></button><button id="zo" aria-label="Отдалить" title="Отдалить"><svg class="i"><use href="#i-minus"/></svg></button><button id="loc2" aria-label="Показать, где я" title="Где я"><svg class="i"><use href="#i-loc"/></svg></button><button id="mt" aria-pressed="true" aria-label="Линии метро" title="Линии метро"><svg class="i"><use href="#i-metro"/></svg></button><button id="bt" aria-pressed="true" aria-label="Автобусы на карте" title="Автобусы"><svg class="i"><use href="#i-bus"/></svg></button><button id="nt" aria-pressed="false" aria-label="Ночная карта" title="Ночная карта"><svg class="i"><use href="#i-moon"/></svg></button></div>
+<p id="bnote" role="status" hidden></p><section id="bc" aria-label="Автобус" hidden></section><div id="pop" hidden><p></p><div><button data-k="A">Отсюда</button><button data-k="B">Сюда</button></div></div></div>
 <div id="planner" data-state="idle"><div class="sc"><h2>Куда едем?</h2><form id="pf" autocomplete="off"><div class="ff">
 <div class="f"><b>А</b><label for="from">Откуда</label><input id="from" role="combobox" aria-expanded="false" aria-controls="from-l" aria-autocomplete="list"><button type="button" id="loc" aria-label="Определить моё место" title="Моё место"><svg class="i"><use href="#i-loc"/></svg></button><ul id="from-l" role="listbox" hidden></ul></div>
 <div class="f"><b>Б</b><label for="to">Куда</label><input id="to" role="combobox" aria-expanded="false" aria-controls="to-l" aria-autocomplete="list"><button type="button" id="swap" aria-label="Поменять точки местами" title="Поменять местами"><svg class="i"><use href="#i-swap"/></svg></button><ul id="to-l" role="listbox" hidden></ul></div></div>
@@ -242,7 +253,7 @@ main{overflow-x:clip}
 <script>
 {
 /* Данные. Карта и дороги: © участники OpenStreetMap (ODbL). Координаты станций и мест: Wikidata (CC0). */
-const MAP={X0:2901939,Y0:1566292,W:4257,H:3225};
+const MAP={X0:2901939,Y0:1565641,W:5658,H:4526};
 const LINES=[
  {id:'ch',name:'Чиланзарская',c:'#d83a34',hw:[2,4],s:'Чинор|41.20601|69.2195;Янгихаёт|41.21269|69.21467;Сергели|41.22104|69.20856;Узгариш|41.22727|69.20404;Чоштепа|41.23881|69.19568;Олмазор|41.25561|69.19601;Чиланзар|41.27455|69.20474;Мирзо Улугбек|41.28208|69.21245;Новза|41.29203|69.22334;Миллий бог|41.30428|69.23541;Дружба народов|41.31188|69.24139;Пахтакор|41.31779|69.25508;Мустакиллик майдони|41.31495|69.27106;Сквер Амира Темура|41.31216|69.28145;Хамид Олимжон|41.31777|69.29488;Пушкинская|41.32171|69.31124;Буюк Ипак Йули|41.32634|69.32777'},
  {id:'uz',name:'Узбекистанская',c:'#2468c9',hw:[3,6],s:'Беруни|41.34543|69.20677;Тинчлик|41.33186|69.21993;Чорсу|41.32524|69.23206;Гафура Гуляма|41.32783|69.24698;Алишера Навои|41.32113|69.25471;Узбекистанская|41.3114|69.25341;Космонавтлар|41.30502|69.26534;Айбек|41.29869|69.27333;Ташкент|41.29214|69.28615;Машиностроителей|41.29944|69.30395;Дустлик|41.29354|69.32269'},
@@ -709,7 +720,7 @@ async function plan(A, B, h, acc, onScan) {
     const tr = m.legs.length - 1, wb = m.in.by === 'bus' || m.out.by === 'bus';
     R.push({ k: 'metro', t, sub: (tr ? tr + ' ' + plural(tr, 'пересадка', 'пересадки', 'пересадок') : 'без пересадок') + (wb ? ', с автобусом' : ''), price: wb ? 'от 2 500 сум' : '2 500 сум', steps: st, ln, note: acc ? 'На этих станциях сообщалось о лифтах или подъёмниках, но они не всегда работают. Уточните перед выездом.' : 'Интервал поездов учтён по линии и часу. Вне часа пик он взят приблизительно.' });
   }
-  if (bus) { const t = 10 + tm('bus', bus, h); R.push({ k: 'bus', t: acc ? t + 3 : t, sub: km(bus.m) + ', с ожиданием', price: '2 500 сум', ln: [{ line: bus.line, c: MODES.bus.c }], steps: [{ i: 'walk', t: 'Дойти до остановки и дождаться автобуса', s: 'около 10 мин' }, { i: 'bus', t: 'Ехать по основным улицам', s: fmt(tm('bus', bus, h)) + ', ' + km(bus.m) }], note: 'Это оценка времени по дорогам. Номер маршрута проверьте на табло остановки' + (acc ? ' и выбирайте низкопольный автобус.' : '.') }) }
+  const bp = busPlan(A, B, h, acc); if (bp) R.push(bp); else if (bus) { const t = 10 + tm('bus', bus, h); R.push({ k: 'bus', t: acc ? t + 3 : t, sub: km(bus.m) + ', с ожиданием', price: '2 500 сум', ln: [{ line: bus.line, c: MODES.bus.c }], steps: [{ i: 'walk', t: 'Дойти до остановки и дождаться автобуса', s: 'около 10 мин' }, { i: 'bus', t: 'Ехать по основным улицам', s: fmt(tm('bus', bus, h)) + ', ' + km(bus.m) }], note: 'Это оценка времени по дорогам. Номер маршрута проверьте на табло остановки' + (acc ? ' и выбирайте низкопольный автобус.' : '.') }) }
   if (car) { const t = 4 + tm('car', car, h), free = 4 + tm('car', car, 3); R.push({ k: 'car', t, sub: km(car.m) + (t - free > 1.5 ? ', +' + fmt(t - free) + ' из-за потока' : ', дорога свободна'), price: '', ln: [{ line: car.line, c: MODES.car.c }], steps: [{ i: 'car', t: 'Ехать ' + km(car.m), s: fmt(t - 4) + ' в движении при обычной загрузке на ' + h + ':00' }, { i: 'pin', t: 'Подача или парковка', s: 'около 4 мин' }], note: 'Загрузка дорог взята типичная для этого часа, а не по живым датчикам. Одностороннее движение не учтено.' }) }
   if (bike) R.push({ k: 'bike', t: 2 + tm('bike', bike, h), sub: km(bike.m) + ', в обход магистралей', price: '', ln: [{ line: bike.line, c: MODES.bike.c }], steps: [{ i: 'bike', t: 'Ехать ' + km(bike.m) + ' по улицам поменьше', s: fmt(tm('bike', bike, h)) }], note: 'Маршрут избегает магистралей. Выделенные полосы есть не везде.' });
   if (walk) R.push({ k: 'walk', t: tm('walk', walk, h) * (acc ? 1.33 : 1), sub: km(walk.m), price: '', ln: [{ line: walk.line, c: MODES.walk.c, dash: 1 }], steps: [{ i: 'walk', t: (acc ? 'Двигаться ' : 'Идти ') + km(walk.m), s: fmt(tm('walk', walk, h) * (acc ? 1.33 : 1)) }], note: acc ? 'Бордюры и подземные переходы на карте не отмечены. Закладывайте запас времени.' : '' });
@@ -760,6 +771,7 @@ class CityMap {
       // транспорт едет по маршруту
       if (pr >= 1 && !RM) { const q = ((t - this.rs - 1100) / 9000) % 1; let D = sum * q, i = 0; while (i < all.length - 1 && D > tot[i]) D -= tot[i++]; const pp = part(all[i].line, D).at(-1), [x, y] = this.scr(...pp); c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#17224a'; c.stroke(); more = this.vis }
     }
+    if (drawBuses(c, this)) more = more;
     if (this.me) { const [x, y] = this.scr(...proj(...this.me.p)), r = Math.max(14, (this.me.acc || 20) / 7.18 * this.k), pu = RM ? .5 : (t / 1600) % 1; c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = 'rgba(36,104,201,.16)'; c.fill(); c.beginPath(); c.arc(x, y, 9 + pu * 18, 0, 7); c.strokeStyle = `rgba(36,104,201,${.6 * (1 - pu)})`; c.lineWidth = 2; c.stroke(); c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = '#2468c9'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); if (!RM) more = more || this.vis }
     for (const [p, l, col] of [[this.A, 'А', '#1573d6'], [this.B, 'Б', '#d83a34']]) if (p) { const [x, y] = this.scr(...proj(...p)); c.fillStyle = 'rgba(10,30,34,.28)'; c.beginPath(); c.ellipse(x, y + 1, 9, 3.5, 0, 0, 7); c.fill(); c.beginPath(); c.arc(x, y - 27, 16, Math.PI * .82, Math.PI * .18); c.quadraticCurveTo(x + 6, y - 9, x, y); c.quadraticCurveTo(x - 6, y - 9, x - 15, y - 18); c.closePath(); c.fillStyle = col; c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.stroke(); c.fillStyle = '#fff'; c.font = '700 15px "Golos Text",system-ui,sans-serif'; c.textAlign = 'center'; c.fillText(l, x, y - 21.5); c.textAlign = 'left' }
     if (more && this.vis) this.animate();
@@ -824,7 +836,7 @@ function setHour(h) { st.h = h; $('#when').value = h == null || h < 5 ? '' : h; 
 // подсказки
 for (const [k, id] of [['A', 'from'], ['B', 'to']]) {
   const i = $('#' + id), l = $('#' + id + '-l'); let cur = -1, items = []; const show = v => { l.hidden = !v; i.setAttribute('aria-expanded', v) };
-  const fill = () => { items = suggest(i.value); if (!i.value) items = ['Базар Чорсу', 'Аэропорт Ташкент', 'Железнодорожный вокзал Ташкент', 'Метро Буюк Ипак Йули', 'Парк Ташкент-Сити'].map(n => PLACES.find(p => p.name === n)); cur = -1; l.innerHTML = items.map((p, j) => `<li role="option" id="${id}-o${j}" data-j="${j}">${ic(p.kind === 'metro' ? 'metro' : p.kind === 'web' ? 'search' : 'pin')}<span>${esc(p.name)}</span></li>`).join(''); show(items.length > 0); web(i.value) };
+  const fill = () => { items = suggest(i.value); if (!i.value) items = ['Базар Чорсу', 'Аэропорт Ташкент', 'Железнодорожный вокзал Ташкент', 'Метро Буюк Ипак Йули', 'Парк Ташкент-Сити'].map(n => PLACES.find(p => p.name === n)); cur = -1; l.innerHTML = items.map((p, j) => `<li role="option" id="${id}-o${j}" data-j="${j}">${ic(p.kind === 'metro' ? 'metro' : p.kind === 'stop' ? 'bus' : p.kind === 'web' ? 'search' : 'pin')}<span>${esc(p.name)}</span></li>`).join(''); show(items.length > 0); web(i.value) };
   let wt; const web = q => { clearTimeout(wt); if (window.claude || q.length < 4 || items.length > 3) return; wt = setTimeout(async () => { try { const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language=ru&bounded=1&viewbox=69.09,41.40,69.44,41.19&q=' + encodeURIComponent(q), { signal: AbortSignal.timeout(5000) }), j = await r.json(); if (i.value !== q) return; const add = j.map(a => ({ name: String(a.display_name).split(',').slice(0, 2).join(','), p: [+a.lat, +a.lon], kind: 'web' })).filter(a => inMap(a.p)); if (add.length) { const base = items.length; items = items.concat(add); l.insertAdjacentHTML('beforeend', add.map((p, j) => `<li role="option" id="${id}-o${base + j}" data-j="${base + j}">${ic('search')}<span>${esc(p.name)}</span></li>`).join('')); show(true) } } catch { } }, 600) };
   const take = p => { setPt(k, p.p, p.name); show(false); map.fly(...proj(...p.p), 13.6); if (st.A && st.B) build() };
   i.addEventListener('input', () => { st[k] = map[k] = null; map.dirty(); fill() }); i.addEventListener('focus', () => { i.select(); fill() }); i.addEventListener('blur', () => setTimeout(() => show(false), 160));
@@ -845,7 +857,7 @@ $('#zi').addEventListener('click', () => map.zoomAt(map.w / 2 + (map.ox0 || 0), 
 $('#mt').addEventListener('click', e => { map.metro = !map.metro; e.currentTarget.setAttribute('aria-pressed', map.metro); map.dirty() });
 $('#nt').addEventListener('click', e => { const n = $('#map').classList.toggle('night'); e.currentTarget.setAttribute('aria-pressed', n) });
 // точка на карте
-const pop = $('#pop'); let tapP; map.tap = (x, y) => { const p = unproj(...map.wld(x, y)); if (!inMap(p)) return; tapP = p; $('#pop p').textContent = nearest(p); pop.hidden = false; pop.style.left = clamp(x, 120, map.w - 120) + 'px'; pop.style.top = Math.max(120, y - 10) + 'px' };
+const pop = $('#pop'); let tapP; map.tap = (x, y) => { if (busTap(x, y)) return; const p = unproj(...map.wld(x, y)); if (!inMap(p)) return; tapP = p; $('#pop p').textContent = nearest(p); pop.hidden = false; pop.style.left = clamp(x, 120, map.w - 120) + 'px'; pop.style.top = Math.max(120, y - 10) + 'px' };
 pop.addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; pop.hidden = true; setPt(k, tapP, nearest(tapP)); $('#map').classList.remove('pick'); if (st.A && st.B) build(); else state('idle', k === 'A' ? 'Отлично. Теперь выберите, куда едем.' : 'Отлично. Теперь выберите, откуда едем.') });
 map.o.addEventListener('pointerdown', () => pop.hidden = true); document.addEventListener('keydown', e => { if (e.key === 'Escape') { pop.hidden = true; chat(false) } });
 const layout = () => { const wide = innerWidth >= 900; map.ox0 = wide ? 205 : 0; map.oy0 = wide ? 34 : 30; map.dirty() }; addEventListener('resize', layout); layout();
@@ -905,7 +917,7 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-new IntersectionObserver((a, o) => { if (a[0].isIntersecting) { o.disconnect(); loadGrid().then(() => { if (!st.A && !st.B && !st.res.length) { const p = n => PLACES.find(x => x.name === n), a = p('Базар Чорсу'), b = p('Аэропорт Ташкент'); setPt('A', a.p, a.name); setPt('B', b.p, b.name); build() } }).catch(() => state('error', 'Дорожная сеть не загрузилась. Обновите страницу.')) } }, { rootMargin: '150% 0px' }).observe(pl);
+new IntersectionObserver((a, o) => { if (a[0].isIntersecting) { o.disconnect(); loadBus(); loadGrid().then(() => { if (!st.A && !st.B && !st.res.length) { const p = n => PLACES.find(x => x.name === n), a = p('Базар Чорсу'), b = p('Аэропорт Ташкент'); setPt('A', a.p, a.name); setPt('B', b.p, b.name); build() } }).catch(() => state('error', 'Дорожная сеть не загрузилась. Обновите страницу.')) } }, { rootMargin: '150% 0px' }).observe(pl);
 // «магическая линия» меню
 const nav = $('#nav'), mg = $('#magic'), links = $$('#nav a'), mv = a => { if (!a) { mg.style.opacity = 0; return } mg.style.opacity = 1; mg.style.width = a.offsetWidth + 'px'; mg.style.transform = `translateX(${a.offsetLeft}px)` }; let act = null;
 links.forEach(a => { a.addEventListener('pointerenter', () => mv(a)); a.addEventListener('focus', () => mv(a)) }); nav.addEventListener('pointerleave', () => mv(act));
@@ -960,8 +972,135 @@ if (!RM) {
     b.addEventListener('pointermove', e => { if (b.disabled) return; const q = b.getBoundingClientRect(); gx = clamp((e.clientX - q.left + x - q.width / 2) * .16, -9, 9); gy = clamp((e.clientY - q.top + y - q.height / 2) * .22, -6, 6); wake() }); b.addEventListener('pointerleave', () => { gx = gy = 0; wake() }) });
 }
 $('#acc2').addEventListener('change', e => setAcc(e.target.checked));
+/* ============ автобусы: маршруты и остановки из OpenStreetMap, положение по интервалу ============ */
+const M14 = 9.554629 * Math.cos(41.3 * Math.PI / 180); // метров в пикселе на 14-м масштабе
+const OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const BQ = '[out:json][timeout:150];rel[route~"^(bus|trolleybus)$"](41.15,69.08,41.45,69.53)->.r;.r out geom;node(r.r);out;';
+const BKEY = 'arbita-bus-v1', BPAL = ['#e3342f', '#1573d6', '#0f8a3b', '#c2410c', '#7c3aed', '#0e7490', '#be185d', '#a16207', '#2563eb', '#15803d'];
+const BUS = { tick: 0, on: true, st: 'idle', R: [], S: new Map(), sel: null, mine: -1, hits: [] };
+const nowM = () => ((Date.now() / 6e4) + 300) % 1440, hhmm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') };
+const vmAt = m => 17000 / 60 / (1 + (LOAD[Math.floor(m / 60) % 24] - 1) * .6); // метров в минуту с остановками
+function chain(W) {
+  if (!W.length) return []; const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1.5, P = W[0].slice();
+  if (W[1] && (near(P[0], W[1][0]) || near(P[0], W[1].at(-1))) && !(near(P.at(-1), W[1][0]) || near(P.at(-1), W[1].at(-1)))) P.reverse();
+  for (let i = 1; i < W.length; i++) { let w = W[i]; const e = P.at(-1); if (Math.hypot(w.at(-1)[0] - e[0], w.at(-1)[1] - e[1]) < Math.hypot(w[0][0] - e[0], w[0][1] - e[1])) w = w.slice().reverse(); for (let j = near(w[0], e) ? 1 : 0; j < w.length; j++) P.push(w[j]) }
+  return P;
+}
+function parseBus(j) {
+  const nm = new Map(), R = []; for (const e of j.elements || []) if (e.type === 'node') nm.set(e.id, (e.tags && (e.tags['name:ru'] || e.tags.name)) || '');
+  for (const e of j.elements || []) {
+    if (e.type !== 'relation' || !e.members) continue; const tg = e.tags || {};
+    let P = chain(e.members.filter(m => m.type === 'way' && m.geometry && m.geometry.length > 1 && !/platform/.test(m.role || '')).map(m => m.geometry.filter(Boolean).map(g => proj(g.lat, g.lon))));
+    if (P.length < 2) continue; P = simplify(P, .7); const cum = [0]; for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]) * M14);
+    const L = cum.at(-1); if (L < 800) continue;
+    const sm = e.members.filter(m => m.type === 'node' && m.lat != null), pick = sm.filter(m => /^stop/.test(m.role || '')), sl = pick.length >= 2 ? pick : sm.filter(m => /^platform/.test(m.role || ''));
+    const S = []; let seg = 0;
+    for (const m of sl) {
+      const q = proj(m.lat, m.lon); let best = 1e18, bi = seg, bt = 0;
+      const scan = (a, b) => { for (let i = a; i < b; i++) { const [x1, y1] = P[i], [x2, y2] = P[i + 1], dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy || 1, t = clamp(((q[0] - x1) * dx + (q[1] - y1) * dy) / l, 0, 1), d = (x1 + dx * t - q[0]) ** 2 + (y1 + dy * t - q[1]) ** 2; if (d < best) { best = d; bi = i; bt = t } } };
+      scan(seg, P.length - 1); if (Math.sqrt(best) * M14 > 150) scan(0, P.length - 1); if (Math.sqrt(best) * M14 > 400) continue;
+      seg = bi; const d = cum[bi] + (cum[bi + 1] - cum[bi]) * bt; if (S.length && d < S.at(-1).d - 50) continue;
+      S.push({ id: m.ref, n: nm.get(m.ref) || 'Остановка без названия', d, p: [m.lat, m.lon] });
+    }
+    if (S.length < 2) continue;
+    const iv = String(tg.interval || ''), ih = iv.match(/(\d{1,2}):(\d{2})/), nums = iv.match(/\d+/g), ivm = ih ? +ih[1] * 60 + +ih[2] : nums ? nums.map(Number).reduce((a, b) => a + b, 0) / nums.length : 0;
+    const oh = String(tg.opening_hours || '').match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+    const ref = String(tg.ref || '').slice(0, 6), h = [...(ref || String(e.id))].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7);
+    R.push({ id: e.id, ref: ref || '?', kind: tg.route, from: tg.from || S[0].n, to: tg.to || S.at(-1).n, iv: ivm >= 2 && ivm <= 90 ? ivm : 12, ivk: ivm >= 2 && ivm <= 90, open: oh ? [+oh[1] * 60 + +oh[2], +oh[3] * 60 + +oh[4]] : [360, 1320], P, cum, L, S, c: BPAL[Math.abs(h) % BPAL.length], ph: (Math.abs(e.id * 2654435761) % 1e4) / 1e4 });
+  }
+  return R;
+}
+function index() {
+  BUS.S.clear(); BUS.R.forEach((r, ri) => { const xs = r.P.map(p => p[0]), ys = r.P.map(p => p[1]); r.bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; r.S.forEach((s, si) => { let g = BUS.S.get(s.id); if (!g) BUS.S.set(s.id, g = { id: s.id, n: s.n, p: s.p, q: proj(...s.p), on: [] }); g.on.push([ri, si]) }) });
+}
+const busNote = (t, err) => { const n = $('#bnote'); n.textContent = t; n.hidden = !t; n.classList.toggle('err', !!err) };
+async function loadBus() {
+  if (BUS.st !== 'idle') return; BUS.st = 'loading';
+  if (window.claude) { BUS.st = 'off'; busNote('Автобусы работают на сайте arbita на GitHub. Здесь их данные недоступны.'); $('#bt').setAttribute('aria-pressed', false); BUS.on = false; return }
+  try { const c = JSON.parse(localStorage.getItem(BKEY) || 'null'); if (c && Date.now() - c.t < 5 * 864e5 && c.j) { BUS.R = parseBus(c.j); if (BUS.R.length) return ready('из памяти браузера') } } catch { }
+  for (const u of OVP) {
+    try {
+      busNote('Загружаю автобусные маршруты…'); const r = await fetch(u, { method: 'POST', body: new URLSearchParams({ data: BQ }), signal: AbortSignal.timeout(150000) }); if (!r.ok) continue;
+      const rd = r.body.getReader(), ch = []; let n = 0; for (; ;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; busNote('Загружаю автобусные маршруты: ' + (n / 1048576).toFixed(1).replace('.', ',') + ' МБ') }
+      const txt = new TextDecoder().decode(await new Blob(ch).arrayBuffer()), j = JSON.parse(txt); BUS.R = parseBus(j); if (!BUS.R.length) continue;
+      try { localStorage.setItem(BKEY, JSON.stringify({ t: Date.now(), j: { elements: j.elements.map(e => e.type === 'node' ? { type: 'node', id: e.id, tags: e.tags && { name: e.tags['name:ru'] || e.tags.name } } : e) } })) } catch { }
+      return ready('');
+    } catch { }
+  }
+  BUS.st = 'fail'; busNote('Не удалось загрузить маршруты: серверы OpenStreetMap не ответили. Нажмите кнопку автобуса, чтобы повторить.', 1);
+}
+function ready(src) { index(); const seen = new Set(PLACES.map(p => norm(p.name)));
+  for (const s of BUS.S.values()) { if (!s.n || /без названия/.test(s.n)) continue; const nm = 'Остановка ' + s.n, k = norm(nm) + '|' + s.p[0].toFixed(2) + s.p[1].toFixed(2); if (seen.has(k)) continue; seen.add(k); const p = { name: nm, p: s.p, al: 'автобус', kind: 'stop' }; p.n = norm(p.name + ' ' + p.al); const own = norm(s.n).split(' '); p.toks = p.n.split(' ').filter(t => t.length > 2 && !STOP.has(t) && t !== 'остановка' && t !== 'автобус').map(w => [w, own.includes(w)]); PLACES.push(p) } BUS.st = 'ready'; const nr = new Set(BUS.R.map(r => r.ref)).size; busNote(`${nr} ${plural(nr, 'маршрут', 'маршрута', 'маршрутов')}, ${BUS.S.size} ${plural(BUS.S.size, 'остановка', 'остановки', 'остановок')}${src ? ', ' + src : ''}. Нажмите на автобус.`); setTimeout(() => { if (BUS.st === 'ready' && !BUS.sel) busNote('') }, 7000); map.dirty(); if (st.A && st.B && st.res.length) build() }
+// где автобусы сейчас
+function busesOf(r, m) { const vm = vmAt(m), T = r.L / vm, o = [], k0 = Math.ceil((m - T - r.open[0] - r.ph * r.iv) / r.iv), k1 = Math.floor((m - r.open[0] - r.ph * r.iv) / r.iv); for (let k = Math.max(0, k0); k <= k1; k++) { const tk = r.open[0] + r.ph * r.iv + k * r.iv; if (tk > r.open[1]) break; o.push({ k, tk, d: (m - tk) * vm }) } return o }
+function nextAt(r, d, m, after = 0) { const vm = vmAt(m), base = r.open[0] + r.ph * r.iv; let k = Math.max(0, Math.ceil((m + after - d / vm - base) / r.iv)); const tk = base + k * r.iv; if (tk > r.open[1]) return null; return { k, at: tk + d / vm } }
+function posAt(r, d) { const c = r.cum; let a = 0, b = c.length - 1; while (b - a > 1) { const h = (a + b) >> 1; if (c[h] <= d) a = h; else b = h } const t = (d - c[a]) / ((c[b] - c[a]) || 1), p = r.P[a], q = r.P[b]; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, Math.atan2(q[1] - p[1], q[0] - p[0])] }
+const subPath = (r, d0, d1) => { const o = [posAt(r, d0).slice(0, 2)]; r.cum.forEach((c, i) => { if (c > d0 && c < d1) o.push(r.P[i]) }); o.push(posAt(r, d1).slice(0, 2)); return o };
+// рисование поверх карты
+function drawBuses(c, mp) {
+  BUS.hits = []; if (!BUS.on || BUS.st !== 'ready' || mp.z < 11.6) return false;
+  const m = nowM(), [x0, y0] = mp.wld(-40, -40), [x1, y1] = mp.wld(mp.w + 40, mp.h + 40), big = mp.z > 12.7, sel = BUS.sel && BUS.R[BUS.sel.ri];
+  if (sel) { mp.path(c, sel.P); c.strokeStyle = '#fff'; c.lineWidth = 10; c.stroke(); c.strokeStyle = sel.c; c.lineWidth = 6; c.stroke(); sel.S.forEach((s, i) => { const [x, y] = mp.scr(...proj(...s.p)); c.beginPath(); c.arc(x, y, i === BUS.mine ? 8 : 5, 0, 7); c.fillStyle = i === BUS.mine ? '#ffc928' : '#fff'; c.fill(); c.lineWidth = 3; c.strokeStyle = sel.c; c.stroke(); if (mp.z > 13.6 || i === BUS.mine) { c.font = '600 12px Rubik,system-ui,sans-serif'; c.lineWidth = 4; c.strokeStyle = '#fff'; c.strokeText(s.n, x + 10, y + 4); c.fillStyle = '#17224a'; c.fillText(s.n, x + 10, y + 4) } }) }
+  else if (mp.z > 14.3) for (const s of BUS.S.values()) { const [x, y] = mp.scr(...s.q); if (x < -10 || y < -10 || x > mp.w + 10 || y > mp.h + 10) continue; c.beginPath(); c.arc(x, y, 4.2, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#c2410c'; c.stroke(); BUS.hits.push({ x, y, s }) }
+  c.font = '800 11px Rubik,system-ui,sans-serif'; c.textAlign = 'center';
+  BUS.R.forEach((r, ri) => {
+    if (r.bb[2] < x0 || r.bb[0] > x1 || r.bb[3] < y0 || r.bb[1] > y1) return; const me = sel && BUS.sel.ri === ri;
+    for (const b of busesOf(r, m)) {
+      const [wx, wy] = posAt(r, b.d); if (wx < x0 || wx > x1 || wy < y0 || wy > y1) continue; const [x, y] = mp.scr(wx, wy), on = me && b.k === BUS.sel.k;
+      c.globalAlpha = sel && !me ? .3 : 1;
+      if (!big && !on) { c.beginPath(); c.arc(x, y, 3.6, 0, 7); c.fillStyle = r.c; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke() }
+      else { const w = Math.max(24, c.measureText(r.ref).width + 12), h = on ? 22 : 18; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, 6); c.fillStyle = r.c; c.fill(); c.lineWidth = on ? 3 : 2; c.strokeStyle = on ? '#ffc928' : '#17224a'; c.stroke(); c.fillStyle = '#fff'; c.fillText(r.ref, x, y + 4) }
+      BUS.hits.push({ x, y, ri, k: b.k });
+    }
+  });
+  c.globalAlpha = 1; c.textAlign = 'left'; return true;
+}
+// карточки автобуса и остановки
+const bc = $('#bc'), M2 = m => { const d = Math.round(m - nowM()); return d <= 0 ? 'сейчас' : d < 60 ? 'через ' + d + ' мин' : 'через ' + fmt(d) };
+function showBus(ri, k, stopId) {
+  const r = BUS.R[ri], vm = vmAt(nowM()), tk = r.open[0] + r.ph * r.iv + k * r.iv, d = (nowM() - tk) * vm; BUS.sel = { ri, k }; BUS.mine = stopId != null ? r.S.findIndex(s => s.id === stopId) : BUS.mine;
+  const up = r.S.map((s, i) => ({ s, i, at: tk + s.d / vm })).filter(x => x.s.d >= d - 30);
+  const mine = BUS.mine >= 0 && r.S[BUS.mine], mt = mine && (mine.d >= d - 30 ? tk + mine.d / vm : (nextAt(r, mine.d, nowM()) || {}).at);
+  bc.innerHTML = `<button class="bcx" id="bcx" aria-label="Закрыть">${ic('x')}</button><div class="bh"><b class="rn" style="--c:${r.c}">${esc(r.ref)}</b><div><strong>${esc(r.from)} → ${esc(r.to)}</strong><small>${r.kind === 'trolleybus' ? 'Троллейбус' : 'Автобус'}, ${r.ivk ? 'интервал ' : 'интервал около '}${Math.round(r.iv)} мин, ${hhmm(r.open[0])}–${hhmm(r.open[1])}</small></div></div>`
+    + (mine ? `<p class="mine">${mine.d >= d - 30 ? 'Этот автобус' : 'Следующий автобус'} будет на остановке «${esc(mine.n)}» в <b>${hhmm(mt)}</b>, ${M2(mt)}</p>` : '<p class="mine">Нажмите на свою остановку, и я покажу, во сколько автобус до неё доедет.</p>')
+    + `<ol class="bls">${up.map(x => `<li><button data-s="${x.i}" aria-pressed="${x.i === BUS.mine}"><span>${esc(x.s.n)}</span><b>${hhmm(x.at)}</b></button></li>`).join('') || '<li class="nb">Автобус уже на конечной.</li>'}</ol><p class="bnt">Положение и время рассчитаны по маршруту из OpenStreetMap и ${r.ivk ? 'интервалу движения' : 'типичному интервалу'}, это не GPS. Автобус может опоздать.</p>`;
+  bc.hidden = false; bc.querySelector('#bcx').onclick = closeBus; bc.querySelector('.bls').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { BUS.mine = +b.dataset.s; showBus(ri, k) } };
+  map.dirty();
+}
+function showStop(s) {
+  const m = nowM(), L = s.on.map(([ri, si]) => { const r = BUS.R[ri], n = nextAt(r, r.S[si].d, m); return n && { r, ri, si, n } }).filter(Boolean).sort((a, b) => a.n.at - b.n.at);
+  BUS.sel = null; BUS.mine = -1;
+  bc.innerHTML = `<button class="bcx" id="bcx" aria-label="Закрыть">${ic('x')}</button><div class="bh"><b class="rn" style="--c:#c2410c">${ic('bus')}</b><div><strong>${esc(s.n)}</strong><small>Ближайшие автобусы</small></div></div><ol class="bls">${L.map(x => `<li><button data-r="${x.ri}" data-k="${x.n.k}"><span><em class="rf" style="--c:${x.r.c}">${esc(x.r.ref)}</em> до «${esc(x.r.to)}»</span><b>${M2(x.n.at)}</b></button></li>`).join('') || '<li class="nb">Сейчас автобусы здесь не ходят. Обычно они работают с 6:00 до 22:00.</li>'}</ol><p class="bnt">Время рассчитано по интервалу движения, это не GPS.</p>`;
+  bc.hidden = false; bc.querySelector('#bcx').onclick = closeBus; bc.querySelector('.bls').onclick = e => { const b = e.target.closest('[data-r]'); if (b) showBus(+b.dataset.r, +b.dataset.k, s.id) };
+}
+function closeBus() { bc.hidden = true; BUS.sel = null; BUS.mine = -1; map.dirty() }
+function busTap(x, y) {
+  if (!BUS.on || BUS.st !== 'ready') return false; let b = null, d = 18;
+  for (const h of BUS.hits) { const e = Math.hypot(h.x - x, h.y - y); if (e < d && (h.ri != null || !b || b.ri == null)) { if (h.ri != null || e < 12) { d = e; b = h } } }
+  if (!b) { if (!bc.hidden) { closeBus(); return true } return false } if (b.ri != null) showBus(b.ri, b.k, BUS.mine >= 0 && BUS.sel && BUS.sel.ri === b.ri ? BUS.R[b.ri].S[BUS.mine].id : null); else showStop(b.s); return true;
+}
+// прямой автобус для планировщика: остановки у точек А и Б, без пересадки
+function busPlan(A, B, h, acc) {
+  if (BUS.st !== 'ready') return null; const m0 = (st.h == null ? nowM() : h * 60), qa = proj(...A), qb = proj(...B), wk = acc ? 3.6 : 4.8, R = 850 / M14; let best = null;
+  BUS.R.forEach(r => {
+    if (r.bb[0] - R > Math.max(qa[0], qb[0]) || r.bb[2] + R < Math.min(qa[0], qb[0]) || r.bb[1] - R > Math.max(qa[1], qb[1]) || r.bb[3] + R < Math.min(qa[1], qb[1])) return;
+    const da = r.S.map(s => hav(A, s.p)), db = r.S.map(s => hav(B, s.p));
+    for (let i = 0; i < r.S.length; i++) { if (da[i] > 850) continue; for (let j = i + 1; j < r.S.length; j++) { if (db[j] > 850) continue;
+      const wa = da[i] * 1.3 / 1000 / wk * 60, wb = db[j] * 1.3 / 1000 / wk * 60, n = nextAt(r, r.S[i].d, m0, wa); if (!n) continue; const vm = vmAt(m0), arr = n.at + (r.S[j].d - r.S[i].d) / vm + wb, t = arr - m0 + (acc ? 3 : 0);
+      if (!best || t < best.t) best = { t, r, i, j, n, wa, wb, ride: (r.S[j].d - r.S[i].d) / vm, da: da[i], db: db[j] } } }
+  });
+  if (!best) return null; const { r, i, j, n } = best, ns = j - i;
+  return { k: 'bus', t: best.t, sub: `№${r.ref}, ${ns} ${plural(ns, 'остановка', 'остановки', 'остановок')}, ждать до ${hhmm(n.at)}`, price: '2 500 сум',
+    ln: [{ line: [proj(...A), proj(...r.S[i].p)], c: MODES.walk.c, dash: 1 }, { line: subPath(r, r.S[i].d, r.S[j].d), c: r.c }, { line: [proj(...r.S[j].p), proj(...B)], c: MODES.walk.c, dash: 1 }],
+    steps: [{ i: 'walk', t: (acc ? 'Добраться' : 'Дойти') + ' до остановки «' + r.S[i].n + '»', s: fmt(best.wa) + ', ' + km(best.da * 1.3) }, { i: 'bus', c: r.c, t: `Автобус №${r.ref} в ${hhmm(n.at)}, в сторону «${r.to}»`, s: `${fmt(best.ride)}, ${ns} ${plural(ns, 'остановка', 'остановки', 'остановок')}, выйти на «${r.S[j].n}»` }, { i: 'walk', t: 'Пешком до места', s: fmt(best.wb) + ', ' + km(best.db * 1.3) }],
+    note: 'Номер и остановки взяты из OpenStreetMap, время прихода автобуса рассчитано по интервалу, это не GPS.' + (acc ? ' Низкопольные автобусы ходят не на всех маршрутах.' : '') };
+}
+$('#bt').addEventListener('click', e => { if (BUS.st === 'fail' || BUS.st === 'idle') { BUS.st = 'idle'; BUS.on = true; e.currentTarget.setAttribute('aria-pressed', true); loadBus(); return } if (BUS.st === 'off') { busNote('Автобусы работают на сайте arbita на GitHub. Здесь их данные недоступны.'); return } BUS.on = !BUS.on; e.currentTarget.setAttribute('aria-pressed', BUS.on); if (!BUS.on) closeBus(); map.dirty() });
+setInterval(() => { if (BUS.on && BUS.st === 'ready' && map.vis && !document.hidden) { map.animate(); if (BUS.sel && !bc.hidden && ++BUS.tick % 20 === 0) { const sc = bc.querySelector('.bls')?.scrollTop || 0; showBus(BUS.sel.ri, BUS.sel.k); const l = bc.querySelector('.bls'); if (l) l.scrollTop = sc } } }, 1000);
+
 
 // состояние формы переживает обновление страницы
+window.__arbita = { map, proj, BUS, closeBus, st };
 window.claude?.hot?.snapshot?.(() => ({ A: st.A, B: st.B, a: $('#from').value, b: $('#to').value, h: st.h, acc: st.acc }));
 window.claude?.hot?.ready?.(d => { if (d && d.A && d.B) { st.h = d.h ?? null; st.acc = !!d.acc; $('#acc').checked = $('#acc2').checked = st.acc; setPt('A', d.A, d.a); setPt('B', d.B, d.b); build() } });
 }
