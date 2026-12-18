@@ -93,6 +93,66 @@ html .bt{width:44px;height:44px;flex:none;display:block}html #ai{height:66px;bor
 html #panel{background:rgba(234,246,255,.94);color:var(--nv);box-shadow:0 0 0 3px var(--nv),0 9px 0 3px var(--nv);bottom:84px}html #panel header{padding:14px 10px 10px 14px;gap:10px;justify-content:flex-start}html #panel header div{flex:1}html #panel small{color:#4a5578}html #panel h3{font-size:21px}
 html .m{border:2px solid var(--nv)}html .m.ai{background:#fff}html .m.me{background:#1573d6;color:#fff}html #q{background:#fff;border:3px solid var(--nv);border-radius:16px}html #q::placeholder{color:#5d688f}html #cf button{background:var(--yl);color:var(--nv);border:3px solid var(--nv);border-radius:16px}
 @media(max-width:600px){html #ai{width:66px;padding:0 0 4px}html #demo>small{padding-left:88px}html .bx{border-radius:24px}html #h{left:16px;right:16px;gap:10px;padding:16px}html #h .btn.g{display:none}html .ft>div:last-child{padding-right:66px}}
+/* строгая тема: чёрный и зелёный */
+:root:root{--bg:#070a08;--s1:#0d1310;--s2:#131b16;--s3:#1a241e;--ln:rgba(190,255,215,.10);--ln2:rgba(190,255,215,.2);--ink:#e8efe9;--mut:#8d9c93;--acc:#2bd67b;--acc2:#1fa862;--aink:#03110a;--nv:#030504;--yl:#2bd67b;--teal:#2bd67b;--red:#e5484d;--lit:#0d1310;--dk:#0d1310;--edge:none;--g:linear-gradient(95deg,#effff5,#7df0b0 45%,#2bd67b);--sh:0 24px 60px -24px rgba(0,0,0,.9)}
+html body{background:var(--bg);color:var(--ink)}
+html body h1,html body h2,html body h3{font-style:normal;font-weight:800;letter-spacing:-.025em}
+html body .gt.an{background-image:linear-gradient(95deg,#2bd67b,#e8efe9,#1fa862,#2bd67b,#e8efe9);background-size:320% 100%}
+html body .glass{background:rgba(13,19,16,.82);color:var(--ink)}html body .glass::before,html body .tilt::before{background:radial-gradient(260px circle at var(--gx,20%) var(--gy,0%),rgba(43,214,123,.9),rgba(43,214,123,.15) 45%,transparent 75%);padding:1px}
+/* кнопки */
+html body .btn{min-height:52px;padding:0 24px;border-radius:12px;background:var(--acc);color:var(--aink);font-weight:700;border:0;box-shadow:0 0 0 1px rgba(43,214,123,.4),0 10px 30px -12px rgba(43,214,123,.55);margin-bottom:0;--gl:43,214,123}
+html body .btn.g{background:rgba(255,255,255,.04);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln2);--gl:43,214,123}
+@media(hover:hover){html body .btn:hover:not(:disabled){--ly:-2px;box-shadow:0 0 0 1px rgba(43,214,123,.6),0 16px 40px -10px rgba(43,214,123,.7)}html body .btn.g:hover{background:rgba(43,214,123,.1);box-shadow:inset 0 0 0 1px rgba(43,214,123,.6)}}
+html body .btn:active:not(:disabled){--ly:2px;--sc:.98;box-shadow:0 0 0 1px rgba(43,214,123,.4)}
+/* шапка */
+html body #prog{height:3px;background:linear-gradient(90deg,#1fa862,#2bd67b,#a8ffd0)}
+html body .logo,html body .lit .logo{font:800 18px/40px var(--disp);letter-spacing:.14em;color:var(--acc);background:rgba(7,10,8,.7);padding:0 16px;border:1px solid var(--ln2);border-radius:10px;box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html body #nav{background:rgba(10,14,12,.78);border-radius:12px;padding:4px;box-shadow:inset 0 0 0 1px var(--ln2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}html body #nav a{color:var(--mut);font-weight:600}html body #nav a[aria-current]{color:var(--aink)}html body #magic{border-radius:9px;background:var(--acc);box-shadow:0 0 20px rgba(43,214,123,.45)}
+html body header .btn{min-height:44px;border-radius:10px}
+/* первый экран */
+html body #h{border-radius:18px;border:1px solid var(--ln2);background:rgba(8,12,10,.72);color:var(--ink);box-shadow:var(--sh)}html body #h p{color:var(--mut)}
+html body #hm{color:var(--ink);-webkit-text-stroke:0;text-shadow:0 2px 24px rgba(0,0,0,.85);font-style:normal;font-weight:800}
+html body #spd{color:var(--ink)}html body #spd p{background:rgba(8,12,10,.85);border:1px solid var(--ln2);color:var(--mut)}html body #kmh{color:var(--ink);font-style:normal}
+/* планировщик */
+html body #planner{border:1px solid var(--ln);box-shadow:var(--sh);background:rgba(8,12,10,.9);color:var(--ink)}
+html body .f input{border:1px solid var(--ln2);background:var(--s1);color:var(--ink);height:60px;border-radius:12px;box-shadow:none}html body .f input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(43,214,123,.2)}html body .f label{color:var(--mut)}
+html body .f>b{background:var(--acc);color:var(--aink)}html body .f+.f>b{background:#e5484d;color:#fff}html body .f>button{background:var(--s3);color:var(--ink);border-radius:9px}html body .f>button:hover{background:rgba(43,214,123,.2)}
+html body .f ul{border:1px solid var(--ln2);background:var(--s1);color:var(--ink);box-shadow:var(--sh)}html body .f li:hover,html body .f li[aria-selected=true]{background:rgba(43,214,123,.12)}html body .f li .i{color:var(--acc)}html body .f li small{color:var(--mut)}
+html body .opts select,html body .sw{border:1px solid var(--ln2);background:var(--s1);color:var(--ink);height:48px;border-radius:12px}html body .sw input{background:#33413a}html body .sw input:checked{background:var(--acc)}
+html body #go{background:var(--acc);color:var(--aink);font-weight:800}html body #go:disabled{background:var(--s3);color:var(--mut);box-shadow:none}html body [data-state=ready] #go{background:var(--acc);color:var(--aink)}html body #go::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+html body #status,html body .on small,html body #steps small,html body .note,html body .nolift{color:var(--mut)}html body [data-state=error] #status{color:#ff7b7f}
+html body .opt{border:1px solid transparent;border-radius:14px;color:var(--ink)}html body .opt:hover{background:rgba(255,255,255,.03)}html body .opt[aria-pressed=true]{border-color:rgba(43,214,123,.5);box-shadow:0 0 0 3px rgba(43,214,123,.08);background:var(--s2)}
+html body .mi{border:0;box-shadow:none;border-radius:11px}html body .ot{color:var(--ink)}html body .ot em{background:rgba(43,214,123,.14);color:#7df0b0}html body #steps{color:var(--ink)}html body #steps li{border-color:var(--ln)}
+html body .ctl button{border:1px solid var(--ln2);background:rgba(8,12,10,.9);color:var(--ink);box-shadow:var(--sh);border-radius:12px;width:46px;height:46px}html body .ctl button:hover{border-color:rgba(43,214,123,.6)}html body .ctl button[aria-pressed=true]{background:var(--acc);color:var(--aink);border-color:var(--acc)}html body .ctl button:active{--ly:2px}
+html body #map{background:#0b0f0d}html body #map::after{background:rgba(8,12,10,.92);color:var(--ink);border:1px solid var(--ln2);border-radius:10px}
+html body #map.night .mb{filter:invert(.9) hue-rotate(185deg) saturate(.45) brightness(.82) contrast(1.05)}
+html body #pop{background:var(--s1);color:var(--ink);border:1px solid var(--ln2);box-shadow:var(--sh)}html body #pop button{background:var(--acc);color:var(--aink)}html body #pop button+button{background:#3a1416;color:#ffb3b5}
+html body #bnote{background:rgba(8,12,10,.94);color:var(--ink);border:1px solid rgba(43,214,123,.45);box-shadow:var(--sh)}html body #bnote.err{background:#2a0d0f;border-color:#e5484d}
+html body #bc{background:rgba(10,15,12,.96);color:var(--ink);border:1px solid var(--ln2);box-shadow:var(--sh);border-radius:16px}html body #bc .mine{background:rgba(43,214,123,.1);border:1px solid rgba(43,214,123,.4);color:var(--ink)}html body #bc .bls button{color:var(--ink);border-color:var(--ln)}html body #bc .bls button:hover{background:rgba(255,255,255,.04)}html body #bc .bls .nx{background:rgba(43,214,123,.18);color:var(--ink)}html body #bc small,html body #bc .bnt{color:var(--mut)}html body #bc .bcx{background:var(--s3);color:var(--ink);border:0}
+@media(max-width:899px){html body #planner{border-width:1px 0 0;background:var(--bg)}}
+/* этапы */
+html body #way{background:var(--bg);background-image:radial-gradient(60vw 70vh at 90% 0,rgba(43,214,123,.12),transparent 70%)}html body .pn{border:1px solid var(--ln);box-shadow:var(--sh);background:var(--s1);color:var(--ink)}html body .pn p{color:var(--mut)}
+html body .lv{background:transparent;color:var(--acc);border:1px solid rgba(43,214,123,.5);box-shadow:none;rotate:0deg;font-style:normal;font-weight:800;border-radius:12px}
+html body #rd{background:var(--s3);height:6px}html body #wp{background:linear-gradient(90deg,#1fa862,#2bd67b)}html body #cps b{width:18px;height:18px;margin:0 -9px;background:var(--s3);border:2px solid var(--bg);border-radius:5px}html body #cps b.ok{background:var(--acc);box-shadow:0 0 14px rgba(43,214,123,.7)}
+html body .xf i{border:1px solid var(--ln2)}html body .xf li{color:var(--ink)}
+/* город */
+html body #city{background:#0a0e0c;color:var(--ink);--g:linear-gradient(95deg,#effff5,#2bd67b)}html body #city::before{background:linear-gradient(var(--ln) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/64px 100%;opacity:.35}html body #city::after{background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(43,214,123,.08),transparent 70%)}
+html body .bx{background:var(--s1);border:1px solid var(--ln);box-shadow:var(--sh);color:var(--ink)}html body .bx p,html body #load span{color:var(--mut)}html body .bx h3 b{color:var(--acc)}
+html body #load i{background:#22352b;border:0;box-shadow:none}html body #load button:hover i{background:#3b6b51}html body #load [aria-pressed=true] i{background:var(--acc);box-shadow:0 0 16px rgba(43,214,123,.5)}
+html body #trips{accent-color:var(--acc)}html body #fares i{background:#2a3a31;border:0}html body #fares .best i{background:var(--acc)}html body #fares .best b::before{color:var(--acc)}html body #fares li{color:var(--ink)}html body .lf li{border:0}html body .sw.d{background:var(--s2)}
+html body .qs button{background:var(--s2);color:var(--ink);border:1px solid var(--ln);border-radius:12px;box-shadow:none;margin-bottom:0}html body .qs button:hover{background:rgba(43,214,123,.12);border-color:rgba(43,214,123,.5);box-shadow:none}
+/* помощник */
+html body #bot{background:var(--bg);--g:linear-gradient(95deg,#effff5,#7df0b0 50%,#2bd67b)}html body #bot::before{background:radial-gradient(50vw 60vh at 100% 0,rgba(43,214,123,.14),transparent 70%),radial-gradient(60vw 70vh at 0 100%,rgba(43,214,123,.07),transparent 70%)}html body #bot .ld,html body .fa p{color:var(--mut)}
+html body #demo{background:var(--s1);color:var(--ink);border:1px solid var(--ln2);box-shadow:var(--sh)}html body #demo>small,html body #kv dt{color:var(--mut)}html body #kv div{border-color:var(--ln)}html body #rob{filter:drop-shadow(0 8px 20px rgba(43,214,123,.25))}html body #ph mark{background:rgba(43,214,123,.18);color:var(--ink)}html body #demo.s1 #ph mark{background:var(--acc);color:var(--aink)}
+html body .fa b{background:rgba(43,214,123,.1);color:var(--acc);border:1px solid rgba(43,214,123,.4);box-shadow:none}html body .fa h3{color:var(--ink)}
+/* финал */
+html body .fin{height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);border:0;box-shadow:0 0 20px rgba(43,214,123,.6)}
+html body .neon{font-style:normal}html body .ft{border:1px solid var(--ln2);box-shadow:var(--sh);background:rgba(8,12,10,.88);color:var(--ink)}html body .ft p{color:var(--mut)}html body .ft a:not(.btn){color:var(--acc)}html body .neon{color:#eafff2;text-shadow:0 0 6px #7df0b0,0 0 26px #2bd67b,0 0 70px #1fa862}html body .neon::before{color:#2bd67b}html body .neon::after{color:#e8efe9}html body .pn svg,html body .pn img{filter:grayscale(1) sepia(1) hue-rotate(85deg) saturate(1.5) brightness(.5) contrast(1.15)}html body .pn{background:#0a110d}html body .pn:nth-child(2) svg{filter:grayscale(1) sepia(1) hue-rotate(85deg) saturate(1.5) brightness(.3) contrast(1.2)}html body .pn h3{color:var(--ink)}html body .pn p{color:#b7c6bd}
+/* чат */
+html body #ai{border-radius:16px;background:rgba(8,12,10,.92);color:var(--ink);border:1px solid var(--ln2);box-shadow:var(--sh);height:60px}html body #ai:hover{border-color:rgba(43,214,123,.6);box-shadow:var(--sh),0 0 30px -6px rgba(43,214,123,.5)}html body #ai:active{--ly:2px}
+html body #panel{background:rgba(9,13,11,.97);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln2),var(--sh)}html body #panel small{color:var(--mut)}
+html body .m{border:1px solid var(--ln)}html body .m.ai{background:var(--s2);color:var(--ink)}html body .m.me{background:var(--acc);color:var(--aink);border-color:var(--acc)}html body #q{background:var(--s1);color:var(--ink);border:1px solid var(--ln2);border-radius:12px}html body #q::placeholder{color:var(--mut)}html body #cf button{background:var(--acc);color:var(--aink);border:0;border-radius:12px}
+html body .osm{background:rgba(8,12,10,.8);color:var(--mut)}html body .osm a{color:var(--mut)}html body ::selection{background:rgba(43,214,123,.35)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-metro" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M9 21l2-4M15 21l-2-4M9 13.6h.01M15 13.6h.01M12 3v7"/></symbol>
@@ -107,7 +167,7 @@ html .m{border:2px solid var(--nv)}html .m.ai{background:#fff}html .m.me{backgro
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.500V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"/><path d="M8.500 10h.01M12 10h.01M15.500 10h.01"/></symbol>
-<symbol id="i-bot" viewBox="0 0 64 64"><path fill="#17224a" d="M29 4h6v10h-6z"/><circle cx="32" cy="6" r="5" fill="#ef3b24"/><rect x="7" y="13" width="50" height="42" rx="14" fill="#17224a"/><rect x="11" y="17" width="42" height="34" rx="10" fill="#ffc928"/><path fill="#ffe27a" d="M21 17h22a10 10 0 0 1 10 10H11a10 10 0 0 1 10-10z"/><rect x="16" y="25" width="32" height="18" rx="8" fill="#17224a"/><g class="eye" fill="#7fe3ff"><circle cx="25" cy="33" r="4"/><circle cx="39" cy="33" r="4"/></g><path d="M28 39q4 3 8 0" stroke="#7fe3ff" stroke-width="2" fill="none" stroke-linecap="round"/><path fill="#17224a" d="M2 28h6v14H2zM56 28h6v14h-6z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 64 64"><path fill="#0b0f0d" d="M29 4h6v10h-6z"/><circle cx="32" cy="6" r="5" fill="#2bd67b"/><rect x="7" y="13" width="50" height="42" rx="14" fill="#0b0f0d"/><rect x="11" y="17" width="42" height="34" rx="10" fill="#2bd67b"/><path fill="#7df0b0" d="M21 17h22a10 10 0 0 1 10 10H11a10 10 0 0 1 10-10z"/><rect x="16" y="25" width="32" height="18" rx="8" fill="#0b0f0d"/><g class="eye" fill="#e8fff2"><circle cx="25" cy="33" r="4"/><circle cx="39" cy="33" r="4"/></g><path d="M28 39q4 3 8 0" stroke="#e8fff2" stroke-width="2" fill="none" stroke-linecap="round"/><path fill="#0b0f0d" d="M2 28h6v14H2zM56 28h6v14h-6z"/></symbol>
 </defs></svg>
 <style>
 header{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px max(16px,3vw);pointer-events:none}header>*{pointer-events:auto}
@@ -123,10 +183,10 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}.lit .logo{color:var(-
 #hm{position:absolute;left:50%;top:15vh;width:min(92vw,900px);text-align:center;font:700 clamp(24px,3.800vw,50px)/1.1 var(--disp);letter-spacing:-.02em;opacity:0;text-shadow:0 2px 30px rgba(4,22,26,.7)}
 main{overflow-x:clip}
 </style>
-<canvas id="gl" aria-hidden="true"></canvas><div id="flash"></div><div id="prog"></div><svg id="pm" viewBox="0 0 34 20" aria-hidden="true"><path fill="#17224a" d="M1 14V9l6-2 5-5h11l5 5 5 2v5z"/><path fill="#ef3b24" d="M3 12V10l5-2 5-4h9l5 4 5 2v2z"/><path fill="#8fe0ff" d="M14 5h3v3h-6zM19 5h3l3 3h-6z"/><g fill="#17224a"><circle cx="9" cy="14" r="4"/><circle cx="26" cy="14" r="4"/></g><g fill="#fff"><circle cx="9" cy="14" r="1.600"/><circle cx="26" cy="14" r="1.600"/></g></svg>
+<canvas id="gl" aria-hidden="true"></canvas><div id="flash"></div><div id="prog"></div><svg id="pm" viewBox="0 0 34 20" aria-hidden="true"><path fill="#0b0f0d" d="M1 14V9l6-2 5-5h11l5 5 5 2v5z"/><path fill="#2bd67b" d="M3 12V10l5-2 5-4h9l5 4 5 2v2z"/><path fill="#0b0f0d" d="M14 5h3v3h-6zM19 5h3l3 3h-6z"/><g fill="#0b0f0d"><circle cx="9" cy="14" r="4"/><circle cx="26" cy="14" r="4"/></g><g fill="#fff"><circle cx="9" cy="14" r="1.600"/><circle cx="26" cy="14" r="1.600"/></g></svg>
 <header><a class="logo" href="#top">ARBITA</a><nav id="nav" class="glass" aria-label="Разделы"><i id="magic"></i><a href="#route">Маршрут</a><a href="#way">Поездка</a><a href="#city">Город</a><a href="#bot">ИИ</a><a href="#end">О данных</a></nav><a class="btn" href="#route">Маршрут</a></header>
 <main>
-<section id="top"><div class="st"><div id="h"><h1><span><b>Маршруты по <em class="gt an">Ташкенту</em>:</b></span><span><b>метро, автобус, вело, пешком</b></span></h1><p>Arbita сравнит время в пути и покажет лучший вариант на карте.</p><div><a class="btn" href="#route">Построить маршрут <svg class="i"><use href="#i-go"/></svg></a><a class="btn g" href="#city">Когда выезжать</a></div></div><div id="spd" aria-hidden="true"><svg viewBox="0 0 200 170"><path d="M30.700 140a80 80 0 1 1 138.600 0" fill="none" stroke="#17224a" stroke-width="26" stroke-linecap="round"/><path d="M30.700 140a80 80 0 1 1 138.600 0" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path id="arc" pathLength="100" d="M30.700 140a80 80 0 1 1 138.600 0" fill="none" stroke="#ef3b24" stroke-width="16" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="96"/><g id="ndl"><path fill="#17224a" d="M94 100l6-62 6 62z"/></g><circle cx="100" cy="100" r="11" fill="#ffc928" stroke="#17224a" stroke-width="5"/></svg><p><b id="kmh">9</b> км/ч</p></div><p id="hm">50 станций метро и все улицы города на одной карте</p></div></section>
+<section id="top"><div class="st"><div id="h"><h1><span><b>Маршруты по <em class="gt an">Ташкенту</em>:</b></span><span><b>метро, автобус, вело, пешком</b></span></h1><p>Arbita сравнит время в пути и покажет лучший вариант на карте.</p><div><a class="btn" href="#route">Построить маршрут <svg class="i"><use href="#i-go"/></svg></a><a class="btn g" href="#city">Когда выезжать</a></div></div><div id="spd" aria-hidden="true"><svg viewBox="0 0 200 170"><path d="M30.700 140a80 80 0 1 1 138.600 0" fill="none" stroke="#050806" stroke-width="22" stroke-linecap="round"/><path d="M30.700 140a80 80 0 1 1 138.600 0" fill="none" stroke="#1a241e" stroke-width="12" stroke-linecap="round"/><path id="arc" pathLength="100" d="M30.700 140a80 80 0 1 1 138.600 0" fill="none" stroke="#2bd67b" stroke-width="12" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="96"/><g id="ndl"><path fill="#e8efe9" d="M96 100l6-62 6 62z"/></g><circle cx="100" cy="100" r="11" fill="#2bd67b" stroke="#050806" stroke-width="4"/></svg><p><b id="kmh">0</b> км/ч</p></div><p id="hm">50 станций метро и все улицы города на одной карте</p></div></section>
 
 <style>
 #route{position:relative;z-index:3;margin-top:-100vh;height:100vh;height:100svh;min-height:690px;background:var(--lit);color:var(--dk);color-scheme:light;transform-origin:50% 50%;overflow:hidden}
@@ -166,8 +226,8 @@ main{overflow-x:clip}
 @media(max-width:899px){#bc{left:10px;right:10px;width:auto;bottom:10px;max-height:62%}#bnote{bottom:34px;max-width:calc(100% - 90px)}}
 </style>
 <section id="route" aria-label="Планировщик маршрута">
-<div id="map"><canvas class="mb"></canvas><canvas class="mo" role="img" aria-label="Карта Ташкента с линиями метро и маршрутом"></canvas><p class="osm">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
-<div class="ctl"><button id="zi" aria-label="Приблизить" title="Приблизить"><svg class="i"><use href="#i-plus"/></svg></button><button id="zo" aria-label="Отдалить" title="Отдалить"><svg class="i"><use href="#i-minus"/></svg></button><button id="loc2" aria-label="Показать, где я" title="Где я"><svg class="i"><use href="#i-loc"/></svg></button><button id="mt" aria-pressed="true" aria-label="Линии метро" title="Линии метро"><svg class="i"><use href="#i-metro"/></svg></button><button id="bt" aria-pressed="true" aria-label="Автобусы на карте" title="Автобусы"><svg class="i"><use href="#i-bus"/></svg></button><button id="nt" aria-pressed="false" aria-label="Ночная карта" title="Ночная карта"><svg class="i"><use href="#i-moon"/></svg></button></div>
+<div id="map" class="night"><canvas class="mb"></canvas><canvas class="mo" role="img" aria-label="Карта Ташкента с линиями метро и маршрутом"></canvas><p class="osm">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+<div class="ctl"><button id="zi" aria-label="Приблизить" title="Приблизить"><svg class="i"><use href="#i-plus"/></svg></button><button id="zo" aria-label="Отдалить" title="Отдалить"><svg class="i"><use href="#i-minus"/></svg></button><button id="loc2" aria-label="Показать, где я" title="Где я"><svg class="i"><use href="#i-loc"/></svg></button><button id="mt" aria-pressed="true" aria-label="Линии метро" title="Линии метро"><svg class="i"><use href="#i-metro"/></svg></button><button id="bt" aria-pressed="true" aria-label="Автобусы на карте" title="Автобусы"><svg class="i"><use href="#i-bus"/></svg></button><button id="nt" aria-pressed="true" aria-label="Ночная карта" title="Ночная карта"><svg class="i"><use href="#i-moon"/></svg></button></div>
 <p id="bnote" role="status" hidden></p><section id="bc" aria-label="Автобус" hidden></section><div id="pop" hidden><p></p><div><button data-k="A">Отсюда</button><button data-k="B">Сюда</button></div></div></div>
 <div id="planner" data-state="idle"><div class="sc"><h2>Куда едем?</h2><form id="pf" autocomplete="off"><div class="ff">
 <div class="f"><b>А</b><label for="from">Откуда</label><input id="from" role="combobox" aria-expanded="false" aria-controls="from-l" aria-autocomplete="list"><button type="button" id="loc" aria-label="Определить моё место" title="Моё место"><svg class="i"><use href="#i-loc"/></svg></button><ul id="from-l" role="listbox" hidden></ul></div>
@@ -409,6 +469,8 @@ const Scene = (() => {
   const box = (x0, x1, y0, y1, z0, z1, k = 1) => { const c = (x, y, z) => [x, y, z], my = (y0 + y1) / 2, mz = (z0 + z1) / 2, A = [c(x0, y0, z0), c(x0, y0, z1), c(x0, y1, z1), c(x0, y1, z0)], B = A.map(p => [x1, my + (p[1] - my) * k, mz + (p[2] - mz) * k]); const t = [...qd(...A), ...qd(...B)]; for (let i = 0; i < 4; i++) t.push(...qd(A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i], i & 1)); return t };
   const mirror = facets(mir(box(.9, 1.06, .985, 1.095, .5, .68, .72)), m => [Math.sign(m[0]) * .98, 1.04, .59]);
   const trim = facets(mir([...box(.74, .95, .985, 1.01, .56, .62), ...box(.8, .925, .17, .235, -.98, .98, .9), ...box(0, .62, .255, .305, 1.9, 2.215, .92), ...box(0, .6, .33, .42, -2.2, -1.95, .92)]), m => Math.abs(m[1] - .99) < .05 ? [Math.sign(m[0]) * .85, .997, .59] : Math.abs(m[2]) < 1.2 ? [Math.sign(m[0]) * .86, .2, 0] : [Math.sign(m[0]) * .3, m[2] > 0 ? .28 : .375, m[2] > 0 ? 2.06 : -2.075]);
+  const kitB = [[0, .8, .165, .2, 2.02, 2.3], [0, .66, .19, .31, -2.3, -2.02], [.1, .14, .2, .3, -2.32, -2.05], [.3, .34, .2, .3, -2.32, -2.05], [0, .7, .985, 1.03, -2.22, -2.02], [.79, .84, .2, .28, -.95, .95]];
+  const kit = (() => { const t = []; for (const b of kitB) t.push(...box(...b)); return facets(mir(t), m => { let best = kitB[0], bd = 1e9; for (const b of kitB) { const d = Math.hypot(Math.abs(m[0]) - (b[0] + b[1]) / 2, m[1] - (b[2] + b[3]) / 2, m[2] - (b[4] + b[5]) / 2); if (d < bd) { bd = d; best = b } } return [Math.sign(m[0]) * (best[0] + best[1]) / 2, (best[2] + best[3]) / 2, (best[4] + best[5]) / 2] }) })();
   const R = .345;
   const wheel = loft((u, v) => { // профиль покрышки от ступицы до внутренней кромки
     const P = [[0, .115], [.06, .115], [.235, .085], [.25, .115], [.31, .12], [.345, .09], [.345, -.1], [.3, -.12], [0, -.12]];
@@ -422,12 +484,12 @@ const Scene = (() => {
   float sq(float x){return x*x;}
   float h1(float n){return fract(sin(n*91.345)*47453.545);}
   uniform float uN;
-  vec3 haze(){return mix(vec3(.74,.88,.97),vec3(.16,.16,.27),uN);}
+  vec3 haze(){return mix(vec3(.74,.88,.97),vec3(.035,.06,.05),uN);}
   vec3 sky(vec3 d){float y=max(d.y,0.);
-    vec3 n=mix(vec3(1.,.50,.30),vec3(.36,.22,.46),smoothstep(0.,.12,y));n=mix(n,vec3(.05,.09,.27),smoothstep(.06,.40,y));n=mix(n,vec3(.012,.022,.09),smoothstep(.35,.95,y));
+    vec3 n=mix(vec3(.13,.36,.24),vec3(.05,.15,.11),smoothstep(0.,.12,y));n=mix(n,vec3(.016,.045,.035),smoothstep(.06,.40,y));n=mix(n,vec3(.004,.008,.007),smoothstep(.35,.95,y));
     vec3 c=mix(vec3(.80,.93,1.),vec3(.33,.72,1.),smoothstep(0.,.30,y));c=mix(c,vec3(.06,.42,.90),smoothstep(.22,.95,y));
     float g=max(dot(normalize(d),normalize(vec3(-.35*uDir,mix(.42,.0,uN),-uDir))),0.);
-    c+=vec3(1.,.86,.45)*(pow(g,60.)*.5+pow(g,700.)*2.);n+=vec3(1.,.38,.16)*pow(g,14.)*.55*exp(-y*9.);return mix(c,n,uN);}`;
+    c+=vec3(1.,.86,.45)*(pow(g,60.)*.5+pow(g,700.)*2.);n+=vec3(.25,.85,.5)*pow(g,14.)*.35*exp(-y*9.);return mix(c,n,uN);}`;
   const V = `attribute vec3 p;attribute vec3 n;uniform mat4 uVP,uM;varying vec3 wp,wn,op;void main(){vec4 w=uM*vec4(p,1.);wp=w.xyz;wn=(uM*vec4(n,0.)).xyz;op=p;gl_Position=uVP*w;}`;
   const H = `precision highp float;varying vec3 wp,wn,op;uniform vec3 uCam;uniform float uT,uDir,uRoad,uLight;`;
   const prog = (vs, fs, name) => {
@@ -440,33 +502,33 @@ const Scene = (() => {
   void main(){vec3 d=normalize(uF+uR*v.x+uU*v.y);vec3 c=sky(d);float az=atan(d.x*uDir,-d.z*uDir),el=d.y/length(d.xz);
     // звёзды
     vec2 sg=vec2(az,el)*90.;vec2 id=floor(sg);float r=h1(id.x*7.1+id.y*113.);vec2 f=fract(sg)-.5-vec2(r-.5,h1(r*9.)-.5)*.6;
-    c+=uN*step(.93,r)*smoothstep(.09,.0,length(f))*smoothstep(.2,.6,el)*(.5+.5*sin(uT*1.4+r*60.))*vec3(.8,.95,.9);
+    c+=uN*step(.93,r)*smoothstep(.09,.0,length(f))*smoothstep(.2,.6,el)*(.5+.5*sin(uT*1.4+r*60.))*vec3(.7,.9,.8)*.8;
     // облака и горы
     if(uN<.5){vec2 cq=vec2(az*5.+uT*.012,el*17.);float cl=0.;for(int k=0;k<3;k++){float z=float(k);vec2 q=cq+vec2(z*3.7,z*1.9);vec2 ci=floor(q);for(int m=0;m<3;m++){vec2 cc=ci+vec2(float(m)-1.,0.);float rr=h1(cc.x*3.1+cc.y*57.+z*11.);if(rr>.62)cl=max(cl,smoothstep(.0,.05,.62*rr-length((q-cc-vec2(.5,.4))*vec2(.62,1.25+step(q.y-cc.y,.4)*3.))));}}c=mix(c,vec3(1.),cl*smoothstep(.16,.30,el)*.92);}
     {float mx=az*7.+2.3,mb=floor(mx),mf=fract(mx);float a0=h1(mb*1.7),a1=h1((mb+1.)*1.7);float pk=.35+.65*h1(mb*5.3);float tri=1.-abs(mf*2.-1.);float mh=.055+.10*(mix(a0,a1,mf)*.45+tri*pk*.65);
-      if(el<mh){float lit=step(mf,.5+.10*sin(el*90.));vec3 rock=mix(vec3(.42,.56,.76),vec3(.56,.70,.87),lit);float sn=step(mh*.62+.010*sin(mx*23.)+.006*sin(mx*51.),el);rock=mix(rock,mix(vec3(.82,.90,.98),vec3(1.),lit),sn);c=mix(c,mix(mix(rock,vec3(.74,.88,.97),.30),vec3(.10,.10,.24),uN),1.);}}
+      if(el<mh){float lit=step(mf,.5+.10*sin(el*90.));vec3 rock=mix(vec3(.42,.56,.76),vec3(.56,.70,.87),lit);float sn=step(mh*.62+.010*sin(mx*23.)+.006*sin(mx*51.),el);rock=mix(rock,mix(vec3(.82,.90,.98),vec3(1.),lit),sn);c=mix(c,mix(mix(rock,vec3(.74,.88,.97),.30),vec3(.022,.045,.037),uN),1.);}}
     // три слоя города
     for(int i=0;i<3;i++){float k=float(i),w=mix(62.,24.,k/2.),x=az*w+k*13.,b=floor(x),q=h1(b+k*31.),fx=fract(x);
       float ht=(.016+.050*q*q)*(1.+k*.35)+.004;
       if(el<ht){float t=h1(b*3.3+k);vec3 dy=t<.4?vec3(.98,.93,.83):t<.7?vec3(.84,.91,.98):vec3(.98,.74,.56);dy*=mix(1.,.82,step(.66,fx));dy=mix(vec3(.78,.90,.98),dy,.45+.27*k);
-        vec3 col=mix(dy,mix(vec3(.30,.25,.36),vec3(.02,.03,.10),(k+.4)/2.4),uN);
+        vec3 col=mix(dy,mix(vec3(.07,.12,.10),vec3(.012,.02,.017),(k+.4)/2.4),uN);
         vec2 wv=vec2(fx*7.,el*w*7.);vec2 wi=floor(wv);vec2 wf=abs(fract(wv)-.5);float box=step(wf.x,.26)*step(wf.y,.3)*step(1.,wi.y)*step(.06,fx)*step(fx,.94);
         float l=step(.76,h1(wi.x*3.+wi.y*17.+b*5.+k));
-        col=mix(col,vec3(.30,.50,.72),box*(1.-uN)*(.25+.22*k));col+=uN*l*box*vec3(1.,.66,.34)*(.22+.28*k);c=col;}}
+        col=mix(col,vec3(.30,.50,.72),box*(1.-uN)*(.25+.22*k));col+=uN*l*box*mix(vec3(.55,1.,.72),vec3(.9,.95,.85),step(.5,h1(wi.y+b)))*(.16+.22*k);c=col;}}
     // телебашня
     float tx=abs(az-.36),th=.31,ty=el/th;if(ty>0.&&ty<1.){float w=ty<.3?mix(.034,.008,ty/.3):mix(.0062,.0012,(ty-.3)/.7);
       if(abs(ty-.52)<.028)w=.017;if(abs(ty-.36)<.014)w=.013;
-      float legs=ty<.28?step(.35,abs(tx/w))*step(tx,w):step(tx,w);c=mix(c,mix(vec3(.50,.58,.70),vec3(.015,.02,.08),uN),legs);
-      if(abs(ty-.52)<.006)c+=step(tx,.017)*vec3(1.,.5,.25)*.8;}
-    c+=uN*vec3(1.,.15,.08)*exp(-(tx*tx+(el-th)*(el-th))*9000.)*(.5+.5*sin(uT*2.));
-    c=mix(c,mix(vec3(.80,.92,.98),vec3(.55,.30,.30),uN),exp(-abs(el)*55.)*.35);gl_FragColor=vec4(c,1.);}`, 'bg');
+      float legs=ty<.28?step(.35,abs(tx/w))*step(tx,w):step(tx,w);c=mix(c,mix(vec3(.50,.58,.70),vec3(.01,.02,.016),uN),legs);
+      if(abs(ty-.52)<.006)c+=step(tx,.017)*vec3(.3,1.,.55)*.8;}
+    c+=uN*vec3(.2,1.,.45)*exp(-(tx*tx+(el-th)*(el-th))*9000.)*(.5+.5*sin(uT*2.));
+    c=mix(c,mix(vec3(.80,.92,.98),vec3(.10,.30,.19),uN),exp(-abs(el)*55.)*.35);gl_FragColor=vec4(c,1.);}`, 'bg');
   const pRoad = prog(V, H + SKY + `uniform float uCarZ;uniform vec2 uHead;
   float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float n=dot(i,vec2(1.,57.));return mix(mix(h1(n),h1(n+1.),f.x),mix(h1(n+57.),h1(n+58.),f.x),f.y);}
-  void main(){vec2 q=vec2(wp.x,wp.z+uRoad);vec3 c=mix(vec3(.30,.335,.40),vec3(.032,.042,.085),uN)*(.82+.36*ns(q*9.))*(.85+.3*ns(q*.7));
+  void main(){vec2 q=vec2(wp.x,wp.z+uRoad);vec3 c=mix(vec3(.30,.335,.40),vec3(.03,.038,.034),uN)*(.82+.36*ns(q*9.))*(.85+.3*ns(q*.7));
     float ax=abs(wp.x),aa=.012+length(wp-uCam)*.0016;
     float dash=step(fract(q.y/6.),.5);float ln=smoothstep(.07+aa,.07-aa,abs(ax-2.1))*dash+smoothstep(.06+aa,.06-aa,abs(ax-6.2));
     c=mix(c,mix(vec3(1.,.99,.95),vec3(.82,.84,.80)*.62,uN),ln*.9);
-    if(ax>7.2){c=mix(mix(vec3(.50,.74,.30),vec3(.45,.69,.27),step(.5,fract(q.y*.25+floor(ax*.25)*.5))),vec3(.03,.06,.12),uN);}
+    if(ax>7.2){c=mix(mix(vec3(.50,.74,.30),vec3(.45,.69,.27),step(.5,fract(q.y*.25+floor(ax*.25)*.5))),vec3(.015,.03,.022),uN);}
     c=mix(c,mix(mix(vec3(.93,.16,.12),vec3(1.),step(.5,fract(q.y*.4))),vec3(.4),uN),smoothstep(.22,.17,abs(ax-7.2))*mix(1.,.5,uN));
     // фары
     for(int i=0;i<2;i++){float s=i==0?-.68:.68;vec2 l=vec2(wp.x-s*(1.+.0*s),(wp.z-uCarZ-2.2)*1.);float f=l.y;
@@ -476,19 +538,19 @@ const Scene = (() => {
     vec3 v=normalize(wp-uCam);float fr=pow(1.-abs(v.y),5.);float wet=smoothstep(.35,.75,ns(q*.45));
     vec3 rf=sky(vec3(v.x,abs(v.y)+.02*ns(q*14.),v.z));c+=rf*fr*mix(.10,.25+.6*wet,uN);
     // фонари на асфальте
-    float lz=mod(q.y,18.)-9.;c+=uN*vec3(1.,.62,.3)*exp(-(sq(ax-6.4)+lz*lz)*.16)*.2;
+    float lz=mod(q.y,18.)-9.;c+=uN*vec3(.55,1.,.7)*exp(-(sq(ax-6.4)+lz*lz)*.16)*.2;
     float sh=exp(-pow(ax/1.05,6.))*exp(-pow(abs(wp.z-uCarZ)/2.35,8.));c*=1.-.82*sh;
     float d=length(wp-uCam);c=mix(c,haze(),1.-exp(-d*d*.00016));gl_FragColor=vec4(c,mix(mix(.95,.8,uN),mix(.995,.97,uN),1.-fr));}`, 'road');
   const CAR = H + SKY + `uniform float uKind,uSpin,uClip,uHeadI,uTail;
-  vec3 env(vec3 r){vec3 c=r.y>0.?sky(r):mix(mix(vec3(.20,.22,.26),vec3(.05,.06,.10),uN),mix(vec3(.62,.70,.76),vec3(.32,.22,.20),uN),exp(r.y*9.));
-    float s=fract((r.z*1.3+r.x*.2)*1.2+uRoad*.055);c+=vec3(1.,.8,.55)*smoothstep(.1,.0,abs(s-.5))*smoothstep(.25,.5,r.y)*smoothstep(.98,.75,r.y)*mix(.25,1.1,uN);
-    c+=vec3(.55,.75,1.)*smoothstep(.07,.0,abs(r.y-.38))*.32*uN;return c;}
+  vec3 env(vec3 r){vec3 c=r.y>0.?sky(r):mix(mix(vec3(.20,.22,.26),vec3(.05,.06,.10),uN),mix(vec3(.62,.70,.76),vec3(.10,.16,.13),uN),exp(r.y*9.));
+    float s=fract((r.z*1.3+r.x*.2)*1.2+uRoad*.055);c+=vec3(.75,1.,.85)*smoothstep(.1,.0,abs(s-.5))*smoothstep(.25,.5,r.y)*smoothstep(.98,.75,r.y)*mix(.25,1.1,uN);
+    c+=vec3(.3,1.,.6)*smoothstep(.07,.0,abs(r.y-.38))*.28*uN;return c;}
   void main(){vec3 N=normalize(wn),Vv=normalize(uCam-wp);if(dot(N,Vv)<0.)N=-N;vec3 R=reflect(-Vv,N);float fr=.04+.96*pow(1.-max(dot(N,Vv),0.),5.);
     vec3 c;float ax=abs(op.x),em=0.;
     if(uKind<.5){ // кузов
       float zw=op.z>0.?1.38:-1.36;float wr=length(vec2(op.z-zw,op.y-.345));if(ax>.55&&wr<.385)discard;
       if(dot(wn,Vv)<0.){gl_FragColor=vec4(.005,.01,.012,1.);return;}
-      vec3 base=vec3(.78,.028,.022);float spec=1.;if(wn.y*(1.-2.*uClip)<-.6){base=vec3(.012);spec=.1;}
+      vec3 base=vec3(.012,.15,.068)*(.88+.24*h1(dot(floor(op*260.),vec3(1.,57.,113.))));float spec=1.25;if(wn.y*(1.-2.*uClip)<-.6){base=vec3(.012);spec=.1;}
       float arch=smoothstep(.43,.415,wr)*step(.6,ax);base=mix(base,vec3(.015,.018,.02),arch);spec*=1.-.8*arch;
       float seam=0.;if(ax>.6&&op.y>.3&&op.y<.97){seam=smoothstep(.010,.004,abs(op.z-.8))+smoothstep(.010,.004,abs(op.z+.26))+smoothstep(.010,.004,abs(op.z+1.0-max(0.,.62-op.y)*.6));}
       base*=1.-.8*clamp(seam,0.,1.);
@@ -496,7 +558,7 @@ const Scene = (() => {
       base*=1.-.7*step(1.86,op.z)*smoothstep(.008,.003,abs(op.y-.715))*step(.5,op.z);
       vec3 L=normalize(vec3(-.3,.75,.5*uDir));float df=max(dot(N,L),0.);
       c=base*(mix(.34,.10,uN)+.72*df+.30*max(N.y,0.)+.16*max(dot(N,normalize(vec3(.8,.2,.5*uDir))),0.))+env(R)*spec*(fr*.7+.07);
-      c+=uN*base*vec3(1.,.4,.25)*pow(max(dot(N,normalize(vec3(-.35,.1,-1.*uDir))),0.),2.)*.4;
+      c+=uN*base*vec3(.5,1.,.7)*pow(max(dot(N,normalize(vec3(-.35,.1,-1.*uDir))),0.),2.)*.4;
       if(op.z>1.7){float fz=op.z;
         // фара-стрела и тонкая линия через весь нос
         float lx=(ax-.30)/.5;float lamp=step(0.,lx)*step(lx,1.)*step(abs(op.y-.575-.03*lx),.012+.034*lx)*step(1.8,fz);
@@ -512,26 +574,28 @@ const Scene = (() => {
         float pl=step(ax,.24)*step(abs(op.y-.6),.045)*step(op.z,-2.12);c=mix(c,vec3(.8,.82,.78)*.5,pl);}
     }else if(uKind<1.5){ // гранёные голубые стёкла
       float df=max(dot(N,normalize(vec3(-.3,.75,.5*uDir))),0.);
-      c=mix(vec3(.10,.56,.80),vec3(.07,.42,.62),uN)*(.34+.75*df+.12*N.y)+env(R)*(fr*.8+.10);
+      c=vec3(.02,.05,.04)*(.5+.75*df+.12*N.y)+env(R)*(fr*.85+.14);
     }else if(uKind>3.5){ // крыша, стойки, зеркала
-      vec3 b2=vec3(.78,.028,.022);float df=max(dot(N,normalize(vec3(-.3,.75,.5*uDir))),0.);
-      c=b2*(mix(.34,.10,uN)+.72*df+.30*max(N.y,0.)+.16*max(dot(N,normalize(vec3(.8,.2,.5*uDir))),0.))+env(R)*(fr*.7+.07);
+      vec3 b2=vec3(.008,.011,.01);float df=max(dot(N,normalize(vec3(-.3,.75,.5*uDir))),0.);
+      c=b2*(.4+df)+env(R)*(fr*.9+.12);
     }else if(uKind>2.5){c=vec3(.016,.02,.022)+env(R)*(fr*.4+.03);
     }else{ // колесо
       float r=length(op.yz),a=atan(op.y,op.z)+uSpin;
       if(r>.262){c=vec3(.018,.022,.024)+env(R)*fr*.15;}
-      else{float sp=step(.5-.16*smoothstep(.02,.25,.27-r),abs(fract(a*9./6.28318)-.5)*1.);float rim=step(.236,r);float hub=step(r,.055);
-        float m=max(max(sp,rim),hub);c=mix(vec3(.006,.008,.009),vec3(.19,.21,.22)*(.6+.8*max(N.y,0.))+env(R)*.2,m);}
+      else{float fa=fract(a*5./6.28318);float sp=step(abs(fa-.42),.045+.02*(.27-r))+step(abs(fa-.58),.045+.02*(.27-r));float rim=step(.238,r);float hub=step(r,.06);
+        float m=min(1.,max(max(sp,rim),hub));float a0=atan(op.y,op.z);float cal=step(.12,r)*step(r,.225)*step(abs(a0-1.95),.5);
+        vec3 gap=mix(vec3(.006,.008,.009),vec3(.05,.75,.35)*(.5+.5*max(N.y,0.)),cal);
+        c=mix(gap,vec3(.36,.39,.4)*(.55+.7*max(N.y,0.))+env(R)*.35+vec3(.06)*step(.5,fract(r*60.)),m);}
     }
     float d=length(wp-uCam);c=mix(c,haze(),1.-exp(-d*d*.00012));gl_FragColor=vec4(c,1.);}`;
   const pCar = prog(V, CAR, 'car');
   const pTex = prog(V, H + `uniform sampler2D uS;uniform float uA,uDark;void main(){vec2 t=op.xy*.5+.5;vec4 tx=texture2D(uS,vec2(t.x,1.-t.y));float a=tx.a;float fc=tx.r/max(a,.01);
-    vec3 c=mix(vec3(.09,.133,.29),mix(vec3(1.,.62,.05),vec3(1.,.87,.22),smoothstep(.25,.8,t.y)),fc);gl_FragColor=vec4(c*uDark,a*uA);}`, 'tex');
+    vec3 c=mix(vec3(.012,.03,.02),mix(vec3(.08,.62,.33),vec3(.88,1.,.93),smoothstep(.2,.85,t.y)),fc);gl_FragColor=vec4(c*uDark,a*uA);}`, 'tex');
   const pGlow = prog(`attribute vec3 p;uniform mat4 uVP;uniform vec3 uC,uRt,uUp;uniform vec2 uSz;varying vec2 v;void main(){v=p.xy;gl_Position=uVP*vec4(uC+uRt*p.x*uSz.x+uUp*p.y*uSz.y,1.);}`,
     `precision highp float;varying vec2 v;uniform vec3 uCol;uniform float uFl;void main(){float r=length(v);float g=exp(-r*r*7.)*.55+exp(-r*r*70.)*1.2;g+=uFl*exp(-abs(v.y)*55.)*exp(-v.x*v.x*5.)*.55;g*=smoothstep(1.,.6,max(abs(v.x),abs(v.y)));gl_FragColor=vec4(uCol*g,1.);}`, 'glow');
-  const pPole = prog(V, `precision highp float;varying vec3 wp;uniform vec3 uCam;uniform float uN;void main(){float d=length(wp-uCam);gl_FragColor=vec4(mix(mix(vec3(.28,.34,.46),vec3(.02,.03,.08),uN),mix(vec3(.74,.88,.97),vec3(.16,.16,.27),uN),1.-exp(-d*d*.0003)),1.);}`, 'pole');
+  const pPole = prog(V, `precision highp float;varying vec3 wp;uniform vec3 uCam;uniform float uN;void main(){float d=length(wp-uCam);gl_FragColor=vec4(mix(mix(vec3(.28,.34,.46),vec3(.03,.045,.04),uN),mix(vec3(.74,.88,.97),vec3(.035,.06,.05),uN),1.-exp(-d*d*.0003)),1.);}`, 'pole');
   const pDust = prog(`attribute vec3 p;attribute vec3 n;uniform mat4 uVP;uniform vec3 uCam;uniform float uT,uRoad,uPx,uDir;varying float a;void main(){vec3 q=vec3((p.x-.5)*18.+sin(uT*.3+p.z*20.)*.4,p.y*4.+sin(uT*.5+p.x*30.)*.2,uCam.z-uDir*(1.+mod(p.z*26.+uRoad*-uDir*.6,26.)));gl_Position=uVP*vec4(q,1.);gl_PointSize=uPx*(.02+.03*n.x)/max(gl_Position.w,.3);a=smoothstep(26.,12.,gl_Position.w)*smoothstep(.4,2.,gl_Position.w);}`,
-    `precision mediump float;varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.8,.58)*smoothstep(.5,.0,r)*a*.4,1.);}`, 'dust');
+    `precision mediump float;varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(.6,1.,.75)*smoothstep(.5,.0,r)*a*.4,1.);}`, 'dust');
   // ---------- слово за машиной
   const tex = gl.createTexture();
   function drawWord() {
@@ -551,7 +615,7 @@ x.font = 'italic 900 380px "Exo 2", "Arial Black", Arial, sans-serif'; x.textAli
   function size() { const dpr = Math.min(devicePixelRatio || 1, small ? 1.4 : 1.6), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h } }
   function render(s) { // s: {mode:'in'|'out', p, t, road, mx, my}
     size(); gl.viewport(0, 0, cv.width, cv.height);
-    const as = cv.width / cv.height, tall = as < 1 ? Math.min(1.9, 1.05 / as) : 1, p = s.p; const night = s.mode === 'in' ? 0 : 1; let carZ = 0, cam, at, dir = 1, fov = .62;
+    const as = cv.width / cv.height, tall = as < 1 ? Math.min(1.9, 1.05 / as) : 1, p = s.p; const night = 1; let carZ = 0, cam, at, dir = 1, fov = .62;
     if (s.mode === 'in') {
       const a = ss(0, .34, p), b = Math.max(0, (p - .26) / .74), zc = 13.5;
       const th = mix(.62, 0, a) + s.mx * .07 * (1 - a), rad = mix(7.4, zc, a) * mix(tall, 1 + (tall - 1) * .4, a);
@@ -572,7 +636,7 @@ x.font = 'italic 900 380px "Exo 2", "Arial Black", Arial, sans-serif'; x.textAli
       set(pCar); gl.uniform1f(pCar.u('uHeadI'), headI); gl.uniform1f(pCar.u('uTail'), s.mode === 'in' ? .9 : 1.2); gl.uniform1f(pCar.u('uSpin'), spin); gl.uniform1f(pCar.u('uClip'), flip ? 1 : 0);
       const sy = flip ? -1 : 1, bob = Math.sin(s.t * 2.1) * .004;
       gl.uniform1f(pCar.u('uKind'), 2); for (const x of [-1, 1]) for (const z of [1.38, -1.36]) { gl.uniformMatrix4fv(pCar.u('uM'), false, T(x * .775, sy * R, carZ + z, x, sy, 1)); draw(wheel) }
-      gl.uniformMatrix4fv(pCar.u('uM'), false, T(0, sy * bob, carZ, 1, sy, 1)); gl.uniform1f(pCar.u('uKind'), 0); draw(body); const K = (k, m) => { gl.uniform1f(pCar.u('uKind'), k); draw(m) }; K(4, cabin); K(4, mirror); K(3, trim); K(1, glass);
+      gl.uniformMatrix4fv(pCar.u('uM'), false, T(0, sy * bob, carZ, 1, sy, 1)); gl.uniform1f(pCar.u('uKind'), 0); draw(body); const K = (k, m) => { gl.uniform1f(pCar.u('uKind'), k); draw(m) }; K(4, cabin); K(4, mirror); K(3, trim); K(3, kit); K(1, glass);
     };
     const word = flip => {
       if (s.mode !== 'in') return; const D = 6.5, fl = nrm([f[0], 0, f[2]]), cx = at[0] + fl[0] * D, cz = at[2] + fl[2] * D, dist = Math.hypot(cx - cam[0], cz - cam[2]);
@@ -593,7 +657,7 @@ x.font = 'italic 900 380px "Exo 2", "Arial Black", Arial, sans-serif'; x.textAli
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
     gl.useProgram(pGlow.p); gl.uniformMatrix4fv(pGlow.u('uVP'), false, VP); gl.uniform3fv(pGlow.u('uRt'), r); gl.uniform3fv(pGlow.u('uUp'), u);
     const glow = (c, col, w, h, fl) => { gl.uniform3fv(pGlow.u('uC'), c); gl.uniform3fv(pGlow.u('uCol'), col); gl.uniform2f(pGlow.u('uSz'), w, h); gl.uniform1f(pGlow.u('uFl'), fl); draw(quad) };
-    if (night) for (const [x, z] of poles) glow([x - Math.sign(x) * 1.15, 5.9, z], [.9, .55, .26], 1.1, 1.1, 0);
+    if (night) for (const [x, z] of poles) glow([x - Math.sign(x) * 1.15, 5.9, z], [.42, .95, .62], 1.1, 1.1, 0);
     const face = nrm(sub(cam, [0, .6, carZ + 2.2])), hd = Math.max(0, face[2]), tl = Math.max(0, -face[2]), near = s.mode === 'in' ? ss(.45, 1, p) : 0;
     gl.disable(gl.DEPTH_TEST);
     if (hd > 0) for (const x of [-.56, .56]) glow([x, .59, carZ + 2.16], [1, .93, .74].map(v => v * ((night ? .45 : .2) + .7 * near) * hd * hd), .8 + near * 1.6, .62 + near * 1.6, .7 + near);
@@ -901,15 +965,15 @@ say('ai', 'Напишите, откуда и куда нужно попасть.
 
 /* ============ скролл ============ */
 const hero = $('#top'), fin = $('#end'), pl = $('#route'), gl = $('#gl'), flash = $('#flash'), prog = $('#prog'), hz = $('#way'), tr = $('#track'), pin = innerWidth >= 900 && !RM; if (pin) hz.classList.add('pin');
-const pm = $('#pm'); let kmh = 9, hp = -1, ep = -1, mx = 0, my = 0, tx = 0, ty = 0, road = 0, lt = 0, hw = 0;
+const pm = $('#pm'); let kmh = 0, hp = -1, ep = -1, mx = 0, my = 0, tx = 0, ty = 0, road = 0, lt = 0, hw = 0;
 const measure = () => { if (pin) { hw = tr.scrollWidth - innerWidth; hz.style.height = innerHeight + hw + 'px' } }; measure(); addEventListener('resize', measure); document.fonts?.ready.then(measure);
 if (fine) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; document.documentElement.style.setProperty('--mx', e.clientX + 'px'); document.documentElement.style.setProperty('--my', e.clientY + 'px') }, { passive: true });
 function frame(t) {
   const dt = Math.min(.05, (t - lt) / 1000 || .016); lt = t; const y = scrollY, vh = innerHeight, he = hero.offsetHeight - vh, P = clamp(y / he, 0, 1), end = document.documentElement.scrollHeight - vh, E = clamp((vh - fin.getBoundingClientRect().top) / fin.offsetHeight, 0, 1);
   prog.style.transform = `scaleX(${clamp(y / end, 0, 1)})`; pm.style.transform = `translateX(${clamp(y / end, 0, 1) * (innerWidth - 34)}px)`; const ease = RM ? 1 : 1 - Math.exp(-dt * 9), hp0 = hp; if (hp < 0) { hp = P; ep = E } hp += (P - hp) * ease; ep += (E - ep) * ease; if (Math.abs(P - hp) < 1e-4) hp = P; mx += (tx - mx) * .05; my += (ty - my) * .05;
-  { const v = hp0 < 0 ? 9 : clamp(9 + Math.abs(hp - hp0) / dt * 520, 0, 220); kmh += (v - kmh) * (1 - Math.exp(-dt * 6)); if (hp < .98) { $('#kmh').textContent = Math.round(kmh); $('#ndl').style.transform = `rotate(${-120 + kmh / 220 * 240}deg)`; $('#arc').style.strokeDashoffset = 100 - kmh / 220 * 100 } }
+  { const v = hp0 < 0 ? 0 : clamp(Math.abs(hp - hp0) / dt * 520, 0, 220); kmh += (v - kmh) * (1 - Math.exp(-dt * 6)); if (hp < .98) { $('#kmh').textContent = Math.round(kmh); $('#ndl').style.transform = `rotate(${-120 + kmh / 220 * 240}deg)`; $('#arc').style.strokeDashoffset = 100 - kmh / 220 * 100 } }
   const on = y < he + 4 || hp < .999, oe = y > he + vh && fin.getBoundingClientRect().top < vh * 2; gl.style.visibility = on || oe ? 'visible' : 'hidden';
-  if (Scene && (on || oe) && !document.hidden) { if (!RM) road = (road + dt * (oe ? 9 : 2.6)) % 1800; Scene.render(oe ? { mode: 'out', p: ss(.35, 1, ep) * .9, t: RM ? 0 : t / 1000, road, mx, my } : { mode: 'in', p: hp, t: RM ? 0 : t / 1000, road, mx, my }) }
+  if (Scene && (on || oe) && !document.hidden) { if (!RM) road = (road + dt * (oe ? 9 : kmh * .06)) % 1800; Scene.render(oe ? { mode: 'out', p: ss(.35, 1, ep) * .9, t: RM ? 0 : t / 1000, road, mx, my } : { mode: 'in', p: hp, t: RM ? 0 : t / 1000, road, mx, my }) }
   const c = ss(0, .2, hp); $('#h').style.opacity = 1 - c; $('#h').style.transform = `translate3d(0,${-c * 60}px,0)`; $('#h').style.visibility = c > .99 ? 'hidden' : 'visible'; const mid = ss(.24, .34, hp) * (1 - ss(.62, .74, hp)); $('#hm').style.opacity = mid; $('#spd').style.opacity = 1 - ss(.78, .9, hp); $('#hm').style.transform = `translate3d(-50%,${(1 - ss(.24, .34, hp)) * 30}px,0)`;
   flash.style.opacity = y < he + 4 ? ss(.8, .95, hp) : 0; const a = y >= he ? 1 : ss(.93, 1, hp); pl.style.opacity = a; pl.style.transform = y < he ? `translate3d(0,${y - he}px,0) ${innerWidth > 900 ? `scale(${1 + (1 - a) * .12})` : ''}` : ''; pl.style.pointerEvents = a > .6 ? '' : 'none'; pl.style.visibility = a > 0 ? 'visible' : 'hidden';
   document.body.classList.toggle('deep', y > vh * .5); document.body.classList.toggle('lit', y > he * .9 && y < pl.offsetTop + pl.offsetHeight - 24);
